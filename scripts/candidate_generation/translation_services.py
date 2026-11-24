@@ -30,7 +30,14 @@ import arabic_reshaper
 from bidi.algorithm import get_display
 
 from scripts.candidate_generation.data_processing import parse_translation_response, is_enmt_model_available, TranslationRefusedError
+from scripts.candidate_generation.response_schemas import CandidateResponse
 from scripts.candidate_generation.log_errors import log_error_to_file
+from scripts.candidate_generation.model_config import (
+	OLLAMA_LLAMA_MODEL,
+	OLLAMA_GEMMA_MODEL,
+	OLLAMA_QWEN_MODEL,
+	OLLAMA_MISTRAL_MODEL,
+)
 from scripts.candidate_generation.translation_prompts import get_prompt, get_system_prompt
 import google.genai.types as google_genai_types
 
@@ -116,12 +123,6 @@ gemini_client = google_genai.Client(api_key=gemini_api_key)
 DEEPSEEK_MODEL = "deepseek-chat"  # points to DeepSeek-V3
 deepseek_api_key = apikey.load("CODING_DH_DEEPSEEK_KEY")
 deepseek_client = OpenAI(api_key=deepseek_api_key, base_url="https://api.deepseek.com")
-
-# Pinned Ollama model tags for reproducibility
-OLLAMA_LLAMA_MODEL   = "llama3.1:latest"
-OLLAMA_GEMMA_MODEL   = "gemma3:12b"
-OLLAMA_QWEN_MODEL    = "qwen2.5:7b"
-OLLAMA_MISTRAL_MODEL = "mistral:7b"
 
 # Initialize the EasyNMT model once
 model = EasyNMT('opus-mt')
@@ -410,6 +411,7 @@ def get_lingvanex_translation(row: pd.Series, error_file_path: str, console: Con
 					translator='lingvanex',
 					to_language=lingvanex_code,
 					from_language='en',
+					http_client='httpx',
 				)
 				translated_terms.append(result)
 			except Exception as term_err:
@@ -491,7 +493,9 @@ def get_openai_translation(row: pd.Series, error_file_path: str, console: Consol
 		# System prompt is variant-dependent; minimal returns None to mean
 		# "send no system message at all" (not an empty string, which some
 		# providers treat as a real signal).
-		openai_system_content = get_system_prompt(current_prompt_variant, term_source)
+		openai_system_content = get_system_prompt(
+			current_prompt_variant, term_source, language_name
+		)
 		if openai_system_content is None:
 			prompt_messages = [{"role": "user", "content": user_content}]
 		else:
@@ -524,6 +528,8 @@ def get_openai_translation(row: pd.Series, error_file_path: str, console: Consol
 		metadata = {
 			'translated_term': translated_term,
 			'translation_rationale': translation_rationale,
+			'parse_status': response.parse_status,
+			'raw_response': message_content,
 			'model': chat_completion.model,
 			'finish_reason': chat_completion.choices[0].finish_reason,
 			'created': chat_completion.created,
@@ -655,7 +661,9 @@ def get_deepseek_translation(row: pd.Series, error_file_path: str, console: Cons
 			existing_translations=existing_translations,
 		)
 		console.print(f"Using prompt variant: {current_prompt_variant}", style="bold cyan")
-		deepseek_system_content = get_system_prompt(current_prompt_variant, term_source)
+		deepseek_system_content = get_system_prompt(
+			current_prompt_variant, term_source, language_name
+		)
 		if deepseek_system_content is None:
 			prompt_messages = [{"role": "user", "content": user_content}]
 		else:
@@ -682,6 +690,8 @@ def get_deepseek_translation(row: pd.Series, error_file_path: str, console: Cons
 		metadata = {
 			'translated_term':      response.translated_term,
 			'translation_rationale': response.translation_rationale,
+			'parse_status':         response.parse_status,
+			'raw_response':         message_content,
 			'model':               chat_completion.model,
 			'finish_reason':       chat_completion.choices[0].finish_reason,
 			'created':             chat_completion.created,
@@ -777,7 +787,9 @@ def get_claude_translation(row: pd.Series, error_file_path: str, console: Consol
 		)
 		console.print(f"Using prompt variant: {current_prompt_variant}", style="bold cyan")
 
-		system_content = get_system_prompt(current_prompt_variant, term_source)
+		system_content = get_system_prompt(
+			current_prompt_variant, term_source, language_name
+		)
 		console.print(f"Claude user prompt: {user_content}", style="bold yellow")
 
 		# Save prompts to row for audit trail
@@ -814,6 +826,8 @@ def get_claude_translation(row: pd.Series, error_file_path: str, console: Consol
 		metadata = {
 			'translated_term': translated_term,
 			'translation_rationale': translation_rationale,
+			'parse_status': response.parse_status,
+			'raw_response': message_content,
 			'model': message.model,
 			'stop_reason': message.stop_reason,
 			'created': datetime.datetime.now().isoformat(),
@@ -998,7 +1012,9 @@ def get_gemini_translation(row: pd.Series, error_file_path: str, console: Consol
 		console.print(f"Using prompt variant: {current_prompt_variant}", style="bold cyan")
 		console.print(f"Gemini user prompt: {user_content}", style="bold yellow")
 
-		system_content = get_system_prompt(current_prompt_variant, term_source)
+		system_content = get_system_prompt(
+			current_prompt_variant, term_source, language_name
+		)
 
 		# Save prompts to row for audit trail
 		row['gemini_system_prompt'] = system_content
@@ -1030,7 +1046,7 @@ def get_gemini_translation(row: pd.Series, error_file_path: str, console: Consol
 			# Salvage the translated_term from the partial JSON, then fetch the rationale
 			# via a short follow-up call so the record stays meaningful.
 			import re as _re
-			_m = _re.search(r'"translated_term"\s*:\s*"([^"\\]*(?:\\.[^"\\]*)*)"', message_content)
+			_m = _re.search(r'"(?:candidate_term|translated_term)"\s*:\s*"([^"\\]*(?:\\.[^"\\]*)*)"', message_content)
 			if _m:
 				salvaged = _m.group(1)
 				if len(salvaged) > 300:
@@ -1044,9 +1060,15 @@ def get_gemini_translation(row: pd.Series, error_file_path: str, console: Consol
 					salvaged_term=salvaged,
 					console=console,
 				)
+				salvaged_response = CandidateResponse(
+					candidate_term=salvaged,
+					candidate_rationale=followup_rationale,
+				)
 				metadata = {
-					'translated_term': salvaged,
-					'translation_rationale': followup_rationale,
+					'translated_term': salvaged_response.translated_term,
+					'translation_rationale': salvaged_response.translation_rationale,
+					'parse_status': 'salvaged_parse_success',
+					'raw_response': message_content,
 					'model': GEMINI_MODEL,
 					'created': datetime.datetime.now().isoformat(),
 					'rationale_from_followup': True,
@@ -1062,6 +1084,8 @@ def get_gemini_translation(row: pd.Series, error_file_path: str, console: Consol
 		metadata = {
 			'translated_term': parsed.translated_term,
 			'translation_rationale': parsed.translation_rationale,
+			'parse_status': parsed.parse_status,
+			'raw_response': message_content,
 			'model': GEMINI_MODEL,
 			'created': datetime.datetime.now().isoformat(),
 		}
@@ -1160,7 +1184,9 @@ def get_ollama_translation(row: pd.Series, error_file_path: str, console: Consol
 		console.print(f"Initial prompt is {_display_text(user_content)}", style="bright_cyan")
 		console.print(f"Using Ollama model: {ollama_model} (timeout: {request_timeout}s)", style="bold cyan")
 
-		system_content = get_system_prompt(current_prompt_variant, term_source)
+		system_content = get_system_prompt(
+			current_prompt_variant, term_source, language_name
+		)
 
 		# Save prompts to row for audit trail
 		row[f'{col_prefix}_system_prompt'] = system_content
@@ -1284,6 +1310,8 @@ def get_ollama_translation(row: pd.Series, error_file_path: str, console: Consol
 			response = parse_translation_response(message_content)
 			row[f'{col_prefix}_translated_term'] = response.translated_term
 			row[f'{col_prefix}_translation_rationale'] = response.translation_rationale
+			row[f'{col_prefix}_parse_status'] = response.parse_status
+			row[f'{col_prefix}_raw_response'] = message_content
 			# Reset timeout counter on successful translation
 			consecutive_timeouts = 0
 			console.print(f"{col_prefix.capitalize()} translation: {_display_text(row[f'{col_prefix}_translated_term'])}", style="bold green")

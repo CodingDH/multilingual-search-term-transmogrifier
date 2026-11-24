@@ -11,16 +11,26 @@ This is the completed corpus for the source phrase `Digital Humanities`. It cont
 | `evaluation/` | Varies by artifact; language, service-prompt cell, pair, or summary | [`evaluation/README.md`](evaluation/README.md) |
 | `search_terms/` | One normalized query, review row, or overlap edge | [`search_terms/README.md`](search_terms/README.md) |
 
+`local_model_artifacts.csv` links the local services' stored `model_identifier`
+tags to the full Ollama manifest, model-layer, and configuration digests observed
+on the generating workstation. The linkage is retrospective: those digests were
+not written into each original response row. The installed manifest files had
+modification times immediately preceding the first stored candidate observations
+and remained unchanged when inspected on November 20, 2026. The file records
+that evidentiary basis rather than presenting the digests as originally captured
+response metadata.
+
 ## Canonical Workflow Files
 
 Use the following files when tracing the current pipeline:
 
 1. Direct evidence: all four files in `direct_services/`.
 2. LLM evidence: `{service}_{variant}_translations.csv` for the eight services and the variants `minimal`, `fluent_speaker`, `github_searcher`, and `judge`.
-3. Candidate review: `evaluation/automated_review_signals.csv`, `evaluation/review_explorer_data.csv`, and `evaluation/manual_exclusions.csv`.
-4. Disagreement analysis: `evaluation/disagreement_analysis.csv` and `evaluation/disagreement_patterns.csv`.
-5. Search-term review: `search_terms/reviewed_grouped_translated_terms.csv`.
-6. Retrieval review: private external `search_terms/digital_humanities/search_result_relevance_reviewed.csv`.
+3. Local model artifacts: `local_model_artifacts.csv`, joined to local candidate observations through `service` and `model_identifier`.
+4. Candidate review: `evaluation/automated_review_signals.csv`, `evaluation/review_explorer_data.csv`, and `evaluation/manual_exclusions.csv`.
+5. Disagreement analysis: `evaluation/disagreement_analysis.csv` and `evaluation/disagreement_patterns.csv`.
+6. Search-term review: `search_terms/reviewed_grouped_translated_terms.csv`.
+7. Retrieval review: private external `search_terms/digital_humanities/search_result_relevance_reviewed.csv`.
 
 ## Historical Observations
 

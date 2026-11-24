@@ -53,6 +53,13 @@ Prompt-invariant candidates remain in `../direct_services/`; current family meta
 
 Not every service exposes every metadata field. Blank timing or token fields are expected for providers that do not return them or for incomplete requests.
 
+Local response rows record the requested or returned model tag in
+`model_identifier` and `{service}_model`. They do not contain the immutable
+Ollama artifact digest because the original generation writer did not capture
+it. Join local rows to `../local_model_artifacts.csv` using `service` and
+`model_identifier` when artifact-level provenance is needed. The sidecar labels
+the linkage as retrospective and records when and how it was established.
+
 Load these files through `scripts.candidate_generation.translation_versions.load_translation_versions`. Its `latest`, `selected`, `as_of`, and `all_history` modes prevent preserved historical rows from being mistaken for simultaneous service outputs.
 
 ## Candidate/Rationale Pairing

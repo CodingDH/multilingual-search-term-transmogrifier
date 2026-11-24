@@ -1,15 +1,18 @@
 """
 Translation prompt variants for comparative testing.
 
-Four variants, run in this fixed order:
+Version 2 independent variants run in this fixed order:
 1. minimal: bare instruction, no system prompt, no scaffolding (baseline)
-2. fluent_speaker: asks for rationale written in the target language
-3. github_searcher: frames translation as studying GitHub communities across many languages (goal-orientation framing)
-4. judge: runs last; shows all unique translations from every prior variant and service, deduplicated by value, and asks for the best synthesis
+2. fluent_scholar: combines disciplinary and target-language authority
+3. github_searcher: frames translation as studying GitHub communities across many languages
+
+The historical fluent_speaker variant remains importable for provenance but is
+not part of future default runs. The judge remains pending until the source-label
+and source-description experiment determines its version 2 wording.
 
 System prompts
 --------------
-Each variant exposes a paired (system, user) prompt via get_system_prompt() and get_user_prompt(). For the `minimal` baseline, get_system_prompt() returns None to signal that NO system prompt should be sent. This matters: the minimal variant is the comparison point against which fluent_speaker and github_searcher earn their keep, and adding any system prompt (even a generic 'helpful assistant' framing) would pre-load behavior that the other variants are supposed to be introducing.
+Each variant exposes a paired system and user prompt. For the `minimal` baseline, get_system_prompt() returns None to signal that NO system prompt should be sent. This matters: the minimal variant is the comparison point against which fluent_scholar and github_searcher are evaluated, and adding any system prompt would introduce framing into that baseline.
 
 Per-provider handling for `minimal` (None system prompt):
   - Anthropic API: omit the `system=...` argument entirely
@@ -28,10 +31,32 @@ The point is that 'no system prompt' should be an actual absence, not an empty s
 
 # Descriptions for the LLM prompt variants only.
 PROMPT_VARIANT_DESCRIPTIONS = {
-    'minimal':         'bare instruction to an LLM with no system prompt and no scaffolding',
-    'fluent_speaker':  'LLM asked to provide its reasoning in the target language',
+    'minimal':         'bare instruction to an LLM with no system prompt and no role framing',
+    'fluent_speaker':  'historical combined scholar-language prompt retained for provenance',
+    'fluent_scholar':  'LLM framed as a scholar and fluent target-language speaker',
     'github_searcher': 'LLM framed as a researcher studying communities on GitHub across many languages',
 }
+
+PROMPT_VERSION_BY_VARIANT = {
+    'minimal': '2',
+    'fluent_speaker': '1',
+    'fluent_scholar': '2',
+    'github_searcher': '2',
+    'judge': '1',
+}
+
+DEFAULT_INDEPENDENT_VARIANTS = ('minimal', 'fluent_scholar', 'github_searcher')
+
+
+def get_prompt_metadata(variant: str) -> dict[str, str]:
+    """Return the immutable identifier and version for an active prompt variant."""
+    if variant not in PROMPT_VERSION_BY_VARIANT:
+        raise ValueError(f"Unknown prompt variant: {variant!r}")
+    version = PROMPT_VERSION_BY_VARIANT[variant]
+    return {
+        'prompt_id': f'candidate_{variant}_v{version}',
+        'prompt_version': version,
+    }
 
 # Descriptions for the machine translation baseline services.
 MT_SERVICE_DESCRIPTIONS = {
@@ -100,8 +125,12 @@ DIRECT_SERVICE_LABELS = {**MT_SERVICE_LABELS, **COMMUNITY_RESOURCE_LABELS}
 # Default scholar system prompt used by fluent_speaker and judge. The judge
 # variant carries its scholar framing inline because it also needs to inject
 # the source term and language into the system role for stronger grounding.
-_SCHOLAR_SYSTEM_PROMPT = (
+_HISTORICAL_SCHOLAR_SYSTEM_PROMPT = (
     "You are a {term_source} scholar who speaks many languages."
+)
+
+_FLUENT_SCHOLAR_SYSTEM_PROMPT = (
+    "You are a {term_source} scholar and a fluent {language_name} speaker."
 )
 
 # Goal-oriented system prompt for github_searcher. Frames the model as a
@@ -109,14 +138,18 @@ _SCHOLAR_SYSTEM_PROMPT = (
 # is the variant's core test: does goal-orientation (translate-to-find) shape
 # translation choices differently than scholarly framing (translate-for-accuracy)?
 _GITHUB_SEARCHER_SYSTEM_PROMPT = (
-    "You are a researcher studying {term_source} communities on GitHub. "
-    "Because GitHub spans many language communities, you need to translate "
-    "{term_source} into multiple languages to identify relevant activity "
-    "on the platform."
+    "You are a researcher studying {term_source} coding communities on GitHub. "
+    "Because GitHub is a global platform, you need to translate {term_source} "
+    "into {language_name} for use as a search query to identify relevant "
+    "activity across repositories, users, issues, and topics."
 )
 
 
-def get_system_prompt(variant: str, term_source: str) -> str | None:
+def get_system_prompt(
+    variant: str,
+    term_source: str,
+    language_name: str | None = None,
+) -> str | None:
     """
     Return the system prompt for a given variant, or None for `minimal`.
 
@@ -126,10 +159,13 @@ def get_system_prompt(variant: str, term_source: str) -> str | None:
     Parameters
     ----------
     variant : str
-        One of 'minimal', 'fluent_speaker', 'github_searcher', 'judge'.
+        One of 'minimal', 'fluent_speaker', 'fluent_scholar',
+        'github_searcher', or 'judge'.
     term_source : str
         The source term being translated. Used to interpolate scholar
         or corpus-builder framing for non-minimal variants.
+    language_name : str, optional
+        Target language used by the fluent-scholar and GitHub-searcher roles.
     """
     if variant not in PROMPT_VARIANTS:
         raise ValueError(
@@ -139,8 +175,20 @@ def get_system_prompt(variant: str, term_source: str) -> str | None:
     if variant == 'minimal':
         return None
     if variant == 'github_searcher':
-        return _GITHUB_SEARCHER_SYSTEM_PROMPT.format(term_source=term_source)
-    return _SCHOLAR_SYSTEM_PROMPT.format(term_source=term_source)
+        if language_name is None:
+            raise ValueError("github_searcher requires language_name")
+        return _GITHUB_SEARCHER_SYSTEM_PROMPT.format(
+            term_source=term_source,
+            language_name=language_name,
+        )
+    if variant == 'fluent_scholar':
+        if language_name is None:
+            raise ValueError("fluent_scholar requires language_name")
+        return _FLUENT_SCHOLAR_SYSTEM_PROMPT.format(
+            term_source=term_source,
+            language_name=language_name,
+        )
+    return _HISTORICAL_SCHOLAR_SYSTEM_PROMPT.format(term_source=term_source)
 
 
 # ── User prompts (variant-specific) ──────────────────────────────────────────
@@ -167,8 +215,9 @@ def get_minimal_prompt(term_source: str, language_name: str, language_code: str)
     """
     return (
         f"Translate '{term_source}' into {language_name} (ISO {language_code}). "
-        f"Reply in JSON: "
-        f'{{"translated_term": "...", "translation_rationale": "..."}}'
+        f"Provide your translation and rationale. Return ONLY valid JSON with no "
+        f"other text: "
+        f'{{"candidate_term": "...", "candidate_rationale": "..."}}'
     )
 
 
@@ -183,7 +232,21 @@ def get_fluent_speaker_prompt(term_source: str, language_name: str, language_cod
         f"language is English, write in English.) Writing in {language_name} "
         f"demonstrates deep understanding of both the language and the term.\n\n"
         f"IMPORTANT: Return ONLY valid JSON with no other text. Use this exact format:\n"
-        f'{{"translated_term": "...", "translation_rationale": "..."}}'
+        f'{{"candidate_term": "...", "candidate_rationale": "..."}}'
+    )
+
+
+def get_fluent_scholar_prompt(
+    term_source: str,
+    language_name: str,
+    language_code: str,
+) -> str:
+    """Return the matched version 2 request for the combined authority role."""
+    return (
+        f"Translate '{term_source}' into {language_name} (ISO {language_code}). "
+        f"Provide your translation and rationale in {language_name}. Return ONLY "
+        f"valid JSON with no other text: "
+        f'{{"candidate_term": "...", "candidate_rationale": "..."}}'
     )
 
 
@@ -196,11 +259,10 @@ def get_github_searcher_prompt(term_source: str, language_name: str, language_co
     scholarly framing.
     """
     return (
-        f"Translate '{term_source}' into {language_name} (ISO code: {language_code}). "
-        f"This translation will be used as a search query to find '{term_source}' "
-        f"scholarship on GitHub — including repositories, users, issues, and topics.\n\n"
-        f"IMPORTANT: Return ONLY valid JSON with no other text. Use this exact format:\n"
-        f'{{"translated_term": "...", "translation_rationale": "..."}}'
+        f"Translate '{term_source}' into {language_name} (ISO {language_code}). "
+        f"Provide your translation and rationale. Return ONLY valid JSON with no "
+        f"other text: "
+        f'{{"candidate_term": "...", "candidate_rationale": "..."}}'
     )
 
 
@@ -305,7 +367,7 @@ def get_judge_prompt(
 
     prompt += (
         "IMPORTANT: Return ONLY valid JSON with no other text. Use this exact format:\n"
-        "{\"translated_term\": \"...\", \"translation_rationale\": \"...\"}"
+        "{\"candidate_term\": \"...\", \"candidate_rationale\": \"...\"}"
     )
     return prompt
 
@@ -314,18 +376,20 @@ def get_judge_prompt(
 PROMPT_VARIANTS = {
     'minimal':          get_minimal_prompt,
     'fluent_speaker':   get_fluent_speaker_prompt,
+    'fluent_scholar':   get_fluent_scholar_prompt,
     'github_searcher':  get_github_searcher_prompt,
     'judge':            get_judge_prompt,
 }
 
 PROMPT_DESCRIPTIONS = {
     'minimal':          'Bare user instruction, no system prompt (baseline)',
-    'fluent_speaker':   'Rationale requested in the target language',
+    'fluent_speaker':   'Historical combined scholar-language prompt (version 1)',
+    'fluent_scholar':   'Scholar and fluent target-language speaker (version 2)',
     'github_searcher':  'Framing as researcher studying GitHub communities across many languages',
     'judge':            'Synthesis: all unique translations from prior variants, deduplicated by value',
 }
 
-NON_JUDGE_VARIANTS = [v for v in PROMPT_VARIANTS if v != 'judge']
+NON_JUDGE_VARIANTS = list(DEFAULT_INDEPENDENT_VARIANTS)
 
 
 def get_prompt(
@@ -344,7 +408,8 @@ def get_prompt(
     Parameters
     ----------
     variant : str
-        One of: 'minimal', 'fluent_speaker', 'github_searcher', 'judge'
+        One of: 'minimal', 'fluent_speaker', 'fluent_scholar',
+        'github_searcher', or 'judge'.
     term_source : str
         The term to translate.
     language_name : str

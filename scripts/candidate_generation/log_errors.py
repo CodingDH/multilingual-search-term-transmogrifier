@@ -34,6 +34,15 @@ def log_error_to_file(
 	error_message : str
 		The full error message from the service or exception.
 	"""
+	additional_data = dict(additional_data)
+	variant = additional_data.get("variant")
+	if variant and not additional_data.get("prompt_version"):
+		# Import locally to keep this low-level logger usable without loading the
+		# prompt module unless an LLM prompt error is actually being recorded.
+		from scripts.candidate_generation.translation_prompts import get_prompt_metadata
+
+		prompt_metadata = get_prompt_metadata(str(variant))
+		additional_data.update(prompt_metadata)
 	observed_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 	error_service = Path(error_file_path).stem.removesuffix("_translation_errors")
 	payload = {

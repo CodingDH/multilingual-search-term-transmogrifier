@@ -9,6 +9,8 @@ This package generates multilingual candidate terms and rationales from direct t
 | `translation_prompts.py` | Prompt templates, service labels, and judge evidence formatting |
 | `translation_services.py` | Direct-service and model clients |
 | `data_processing.py` | Parse and normalize service responses |
+| `response_schemas.py` | Shared strict Pydantic contracts for candidate and definition responses |
+| `response_parsing.py` | Shared strict validation and visibly flagged response recovery |
 | `log_errors.py` | Append service error observations without erasing earlier failures |
 | `translation_versions.py` | Assign `transmogrifier_id` values and select historical views |
 | `normalize_service_observation_files.py` | Preview or migrate legacy wide prompt-service CSVs to service-local schemas |
@@ -37,6 +39,19 @@ term selections, and temporary `exclude_*` flags remain in their authoritative
 files. This prevents later services in one run from duplicating all earlier
 responses. Legacy files can be audited without modification and then migrated
 atomically:
+
+All prompted candidate services request `candidate_term` and
+`candidate_rationale`. The shared Pydantic schema validates both as non-empty
+strings. Exact requested JSON is recorded as `strict_parse_success`; responses
+recovered from code fences, surrounding prose, Python-style dictionaries, or
+historical `translated_term` aliases are recorded as
+`salvaged_parse_success`. Unusable responses remain in the error history. The
+service-local CSV columns retain historical names such as
+`openai_translated_term` for compatibility with existing datasets and
+notebooks, while each new service response also records its `*_parse_status`.
+Provider-prefixed `*_raw_response` columns preserve the exact text behind
+successful strict and salvaged observations. Unusable responses continue to be
+documented through the pipeline's separate error history.
 
 ```bash
 python -m scripts.candidate_generation.normalize_service_observation_files \
@@ -68,6 +83,11 @@ The default command queries only service-prompt-language cells that do not
 already have a usable cached output. Loading a cached response is not a new
 observation and does not establish that the service would return the same value
 today.
+
+Direct services and LLM services persist each completed language group before
+continuing. If a run is interrupted, rerun the same command: cached rows are
+loaded and only missing service-prompt-language cells are requested. The single
+request active at the moment of interruption may need to be repeated.
 
 Use `--refresh-existing` only when the purpose is to observe the enabled
 services again. The pipeline re-queries every enabled cell and appends each
@@ -136,19 +156,33 @@ python -m scripts.candidate_generation.generate_translations \
   --variant minimal fluent_speaker github_searcher judge
 ```
 
-Large runs can be divided by infrastructure while preserving the same variant order:
+The single command above is the normal workflow. It generates prompt-invariant reference evidence during the first condition, reuses that evidence for later conditions, and constructs judge context only after the three independent prompts finish.
+
+Large runs may be divided by infrastructure, but do not include `judge` in either independent-generation command. A complete split run uses this order:
 
 ```bash
+# 1. Generate direct-service and Wikipedia evidence without LLM calls.
+python -m scripts.candidate_generation.generate_translations \
+  --terms "Digital Humanities" --variant minimal \
+  --no-openai --no-claude --no-gemini --no-deepseek \
+  --no-ollama --no-gemma --no-qwen --no-mistral
+
+# 2. Generate the three independent local-model conditions.
 python -m scripts.candidate_generation.generate_translations \
   --terms "Digital Humanities" --ollama-only \
-  --variant minimal fluent_speaker github_searcher judge
+  --variant minimal fluent_speaker github_searcher
 
+# 3. Generate the three independent hosted-model conditions.
 python -m scripts.candidate_generation.generate_translations \
   --terms "Digital Humanities" --api-only \
-  --variant minimal fluent_speaker github_searcher judge
+  --variant minimal fluent_speaker github_searcher
+
+# 4. Run all judges after every evidence source is available.
+python -m scripts.candidate_generation.generate_translations \
+  --terms "Digital Humanities" --variant judge
 ```
 
-`generate_translation_prompts.py` provides the older interactive interface to the same prompt experiment. Use either that interface or the explicit CLI command above, not both for the same run. The judge requires prior candidate files and must remain last.
+The final command reuses the stored direct-service files, aggregates the latest independent outputs from local and hosted models, and then calls all enabled judge models. `generate_translation_prompts.py` provides the older interactive interface to the same prompt experiment. Use either that interface or the explicit CLI commands above, not both for the same run. The judge requires prior candidate files and must remain last.
 
 ## Output Order
 

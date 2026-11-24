@@ -1,0 +1,50 @@
+{
+  "experiment_id": "dh_definitional_variability_v1",
+  "source_concept": "Digital Humanities",
+  "languages": [
+    {"code": "en", "name": "English"},
+    {"code": "fr", "name": "French"}
+  ],
+  "models": [
+    "llama", "gemma", "qwen", "mistral",
+    "openai", "claude", "gemini", "deepseek"
+  ],
+  "tasks": ["candidate_generation", "definition"],
+  "prompt_roles": [
+    "minimal",
+    "fluent_speaker",
+    "scholar",
+    "fluent_scholar",
+    "github_searcher"
+  ],
+  "translation_judge_fixed_sources": [
+    {
+      "label": "Google Translate",
+      "path": "datasets/candidate_terms/digital_humanities/direct_services/gt_translations.csv",
+      "column": "gt_translated_term"
+    },
+    {
+      "label": "EasyNMT",
+      "path": "datasets/candidate_terms/digital_humanities/direct_services/enmt_translations.csv",
+      "column": "enmt_translated_term"
+    },
+    {
+      "label": "Lingvanex",
+      "path": "datasets/candidate_terms/digital_humanities/direct_services/lingvanex_translations.csv",
+      "column": "lingvanex_translated_term"
+    },
+    {
+      "label": "Wikipedia",
+      "path": "datasets/candidate_terms/digital_humanities/direct_services/wikipedia_translations.csv",
+      "column": "wikipedia_translated_term"
+    }
+  ],
+  "repetitions": 5,
+  "generation_settings": {
+    "temperature": 0,
+    "top_p": 1,
+    "top_k": null,
+    "num_predict": 2048,
+    "seed": null
+  }
+}

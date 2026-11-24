@@ -16,6 +16,7 @@ import sys
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 from scripts.utils import get_data_directory_path, read_csv_file
 from scripts.candidate_generation.log_errors import prepare_error_log, log_error_to_file
+from scripts.candidate_generation.translation_prompts import get_prompt_metadata
 from scripts.candidate_generation.translation_versions import (
 	CANDIDATE_GENERATED_AT_COLUMN,
 	load_translation_versions,
@@ -106,7 +107,13 @@ def post_process_ollama(df: pd.DataFrame, col_prefix: str = 'ollama') -> pd.Data
 
 TRANSIENT_STATUS_CODES = {500, 408}
 
-def mark_errored_terms(df: pd.DataFrame, error_file: str, service: str, variant: str = None) -> pd.DataFrame:
+def mark_errored_terms(
+	df: pd.DataFrame,
+	error_file: str,
+	service: str,
+	variant: str = None,
+	prompt_version: str = None,
+) -> pd.DataFrame:
 	"""
 	Mark terms and languages that have previously encountered errors when translating in the DataFrame.
 
@@ -119,10 +126,10 @@ def mark_errored_terms(df: pd.DataFrame, error_file: str, service: str, variant:
 	service : str
 		A string indicating the translation service (e.g., 'gt', 'enmt', 'openai', 'ollama').
 	variant : str, optional
-		The current prompt variant (e.g. 'minimal', 'judge'). When provided and the error
-		log contains a 'variant' column, only errors for this specific variant are excluded.
-		If the error log has no 'variant' column (legacy logs), all errors apply regardless
-		of variant (backward-compatible behaviour).
+		The current prompt variant (e.g. 'minimal', 'judge').
+	prompt_version : str, optional
+		The active immutable prompt version. Historical prompted errors without this
+		field are treated as version 1, preventing them from suppressing a version 2 run.
 
 	Returns
 	--------
@@ -138,10 +145,22 @@ def mark_errored_terms(df: pd.DataFrame, error_file: str, service: str, variant:
 		# language) and 404 (model/resource not found).
 		if 'status_code' in error_df.columns:
 			error_df = error_df[~error_df['status_code'].isin(TRANSIENT_STATUS_CODES)]
-		# When the error log records variants, restrict exclusions to the current variant.
-		# Legacy logs without a variant column exclude unconditionally (old behaviour).
+		# Restrict prompted failures to the active variant and prompt version. Direct
+		# service errors have neither field and retain their historical behavior.
 		if variant is not None and 'variant' in error_df.columns:
 			error_df = error_df[error_df['variant'].astype(str) == str(variant)]
+		if prompt_version is not None and 'variant' in error_df.columns:
+			if 'prompt_version' not in error_df.columns:
+				error_df['prompt_version'] = '1'
+		else:
+			missing_version = (
+				error_df['prompt_version'].isna()
+				| error_df['prompt_version'].astype(str).str.strip().eq('')
+			)
+			error_df.loc[missing_version, 'prompt_version'] = '1'
+			error_df = error_df[
+				error_df['prompt_version'].astype(str) == str(prompt_version)
+			]
 		# Normalize term_source column — entries may be stored as a plain string
 		# (e.g. "Digital Humanities") or as a Python list-string (e.g. "['Digital Humanities']").
 		expanded_rows = []
@@ -262,6 +281,7 @@ def load_existing_translations_by_term_sources(
 	use_cached_translations: bool = True,
 	subfolder: str = "direct_services",
 	version_mode: str = "latest",
+	prompt_version: Optional[str] = None,
 ) -> pd.DataFrame:
 	"""
 	Loads existing translations from CSV files for specified term sources.
@@ -293,7 +313,15 @@ def load_existing_translations_by_term_sources(
 	for term in term_sources:
 		file_path = os.path.join(base_path, term.lower().replace(" ", "_"), subfolder, translate_file_name)
 		if os.path.exists(file_path) and use_cached_translations:
-			df = load_translation_versions(file_path, mode=version_mode)
+			load_mode = "all_history" if prompt_version is not None else version_mode
+			df = load_translation_versions(file_path, mode=load_mode)
+			if prompt_version is not None:
+				df = df[df["prompt_version"].astype(str).eq(str(prompt_version))]
+				df = select_translation_versions(
+					df,
+					mode="latest",
+					identity_columns=["language_code", "term_source"],
+				)
 			df["term_source"] = term
 			translation_col = next((c for c in translation_columns if c.endswith('_translated_term')), None)
 			filled = df[translation_col].notna().sum() if translation_col and translation_col in df.columns else '?'
@@ -373,7 +401,15 @@ def process_individual_terms(
 
 	# Mark errored terms (adds exclude_{service} flag)
 	if exclude_errors_file:
-		final_df = mark_errored_terms(final_df, exclude_errors_file, service=service_name.lower(), variant=variant)
+		final_df = mark_errored_terms(
+			final_df,
+			exclude_errors_file,
+			service=service_name.lower(),
+			variant=variant,
+			prompt_version=(
+				get_prompt_metadata(variant)["prompt_version"] if variant else None
+			),
+		)
 		if exclude_col in final_df.columns:
 			console.print(f"Excluded terms: {len(final_df[final_df[exclude_col]])}", style="bold red")
 			console.print(f"Working terms: {len(final_df[~final_df[exclude_col]])}", style="bold green")
@@ -389,6 +425,9 @@ def process_individual_terms(
 		translation_columns=translation_columns,
 		use_cached_translations=should_use_cached_translations,
 		subfolder="prompt_services",
+		prompt_version=(
+			get_prompt_metadata(variant)["prompt_version"] if variant else None
+		),
 	)
 
 	if len(existing_translations) > 0:
@@ -442,6 +481,9 @@ def process_individual_terms(
 
 				# Stamp the translation date before saving
 				translated_row[CANDIDATE_GENERATED_AT_COLUMN] = utc_observed_at()
+				if variant:
+					for field, value in get_prompt_metadata(variant).items():
+						translated_row[field] = value
 				for setting, value in generation_settings_for_service(service_name).items():
 					translated_row[setting] = value
 
@@ -551,7 +593,13 @@ def process_grouped_terms(
 	exclude_errors_file: Optional[str] = None
 ) -> pd.DataFrame:
 	"""
-	Process terms using a specified translation service, only translating terms missing translations for any language. Saves the final translations persistently to avoid redundant API calls.
+	Process missing direct-service candidates and persist each completed language immediately.
+
+	Direct services receive all requested source terms for one language as a grouped
+	row and return ``(source_term, candidate)`` pairs. Each returned group is
+	exploded back to one row per source term and appended to its historical file
+	before the next language begins. An interruption can therefore be resumed
+	without repeating completed language-service requests.
 
 	Parameters
 	----------
@@ -579,7 +627,7 @@ def process_grouped_terms(
 	Returns
 	-------
 	pd.DataFrame
-		A DataFrame with all translated terms.
+		The latest existing, newly generated, and excluded candidate rows.
 	"""
 	console.print(f"Processing terms for {service_name}", style="bold green")
 	console.print(f"Our dataframe has {len(final_df)} rows", style="bold green")
@@ -633,30 +681,56 @@ def process_grouped_terms(
 	).agg({'term_source': lambda x: list(x)}).reset_index()
 
 	if not grouped_terms.empty:
-		tqdm.pandas(desc=f"Translating missing terms using {service_name}")
-		grouped_terms = grouped_terms.progress_apply(translation_function, axis=1)
-
-		grouped_terms[translation_column] = grouped_terms[translation_column].apply(
-			lambda x: [t[1] for t in x] if isinstance(x, list) else x
+		translated_groups = []
+		progress = tqdm(
+			grouped_terms.iterrows(),
+			total=len(grouped_terms),
+			desc=f"Translating missing terms using {service_name}",
 		)
+		try:
+			for _, grouped_row in progress:
+				translated_group = translation_function(grouped_row.copy())
+				term_sources = list(translated_group['term_source'])
+				raw_candidates = translated_group.get(translation_column)
+				if isinstance(raw_candidates, list):
+					candidates = [
+						item[1] if isinstance(item, (tuple, list)) and len(item) > 1 else item
+						for item in raw_candidates
+					]
+				else:
+					candidates = [raw_candidates]
+				if len(term_sources) != len(candidates):
+					raise ValueError(
+						f"{service_name} returned {len(candidates)} candidates for "
+						f"{len(term_sources)} source terms in language "
+						f"{translated_group.get('language_code')}"
+					)
 
-		# Explode into one row per term
-		exploded_grouped_terms = grouped_terms.explode(['term_source', translation_column])
-		exploded_grouped_terms[CANDIDATE_GENERATED_AT_COLUMN] = utc_observed_at()
-		for term_source in exploded_grouped_terms.term_source.unique():
-			single_df = exploded_grouped_terms[
-				exploded_grouped_terms.term_source == term_source
-			]
-			single_path = os.path.join(
-				translate_file_path,
-				term_source.lower().replace(" ", "_"),
-				"direct_services",
-				translate_file_name,
+				translated_group['term_source'] = term_sources
+				translated_group[translation_column] = candidates
+				group_df = pd.DataFrame([translated_group]).explode(
+					['term_source', translation_column],
+					ignore_index=True,
+				)
+				group_df[CANDIDATE_GENERATED_AT_COLUMN] = utc_observed_at()
+				for term_source, single_df in group_df.groupby('term_source', sort=False):
+					single_path = os.path.join(
+						translate_file_path,
+						str(term_source).lower().replace(" ", "_"),
+						"direct_services",
+						translate_file_name,
+					)
+					save_translation_history(single_path, single_df)
+				translated_groups.append(group_df)
+		except KeyboardInterrupt:
+			console.print(
+				f"\nPaused after saving {len(translated_groups)} completed language groups. "
+				"Rerun the same command to continue with missing rows.",
+				style="bold yellow",
 			)
-			save_translation_history(
-				single_path,
-				single_df,
-			)
+			raise
+
+		exploded_grouped_terms = pd.concat(translated_groups, ignore_index=True)
 
 		# Filter excluded terms not already in existing translations
 		if not excluded_terms_df.empty and {'language_code', 'language_name', 'term_source'}.issubset(excluded_terms_df.columns):
@@ -727,7 +801,7 @@ def get_variant_output_path(base_path: str, filename: str, variant: str = 'minim
 	os.makedirs(variant_dir, exist_ok=True)
 	return os.path.join(variant_dir, f"{variant}_{filename}")
 
-def generate_initial_terms(target_terms: list, data_directory_path: str, process_dh: bool, use_gt_translate: bool, use_enmt_translate: bool, use_openai_translate: bool, use_claude_translate: bool, use_ollama_translate: bool, use_wikipedia: bool, override_wikipedia: bool, use_cached_translations: bool, return_all_data: bool = False, exclude_previous_errors: bool = False, use_gemini_translate: bool = False, use_lingvanex_translate: bool = False, use_deepseek_translate: bool = False, use_gemma_translate: bool = False, use_qwen_translate: bool = False, use_mistral_translate: bool = False, prompt_variant: str = 'minimal', term_contexts: dict = None, use_cached_direct_translations: Optional[bool] = None) -> pd.DataFrame:
+def generate_initial_terms(target_terms: list, data_directory_path: str, process_dh: bool, use_gt_translate: bool, use_enmt_translate: bool, use_openai_translate: bool, use_claude_translate: bool, use_ollama_translate: bool, use_wikipedia: bool, override_wikipedia: bool, use_cached_translations: bool, return_all_data: bool = False, exclude_previous_errors: bool = False, use_gemini_translate: bool = False, use_lingvanex_translate: bool = False, use_deepseek_translate: bool = False, use_gemma_translate: bool = False, use_qwen_translate: bool = False, use_mistral_translate: bool = False, prompt_variant: str = 'minimal', term_contexts: dict = None, use_cached_direct_translations: Optional[bool] = None, language_codes: Optional[List[str]] = None) -> pd.DataFrame:
 	"""
 	Generate a dataframe with translated terms. This function assumes you want to at the very least translate Digital Humanities.
 
@@ -755,6 +829,8 @@ def generate_initial_terms(target_terms: list, data_directory_path: str, process
 		A boolean indicating whether to return the full dataset or subset to only to existing terms. Defaults to only existing terms.
 	exclude_previous_errors: bool
 		A boolean indicating whether to exclude previous errors from the dataset. Defaults to False.
+	language_codes : list[str], optional
+		Restrict generation to these canonical language codes. The full language inventory is used when omitted.
 
 	Returns
 	-------
@@ -789,6 +865,16 @@ def generate_initial_terms(target_terms: list, data_directory_path: str, process
 	iso_languages = load_language_codes()[['language_code', 'English language name']].rename(
 		columns={'English language name': 'language_name'}
 	).reset_index(drop=True)
+	if language_codes is not None:
+		requested_codes = list(dict.fromkeys(str(code).strip() for code in language_codes if str(code).strip()))
+		available_codes = set(iso_languages['language_code'].astype(str))
+		unknown_codes = [code for code in requested_codes if code not in available_codes]
+		if unknown_codes:
+			raise ValueError(f"Unknown language code(s): {', '.join(unknown_codes)}")
+		code_order = {code: position for position, code in enumerate(requested_codes)}
+		iso_languages = iso_languages[iso_languages['language_code'].astype(str).isin(requested_codes)].copy()
+		iso_languages['_requested_order'] = iso_languages['language_code'].astype(str).map(code_order)
+		iso_languages = iso_languages.sort_values('_requested_order').drop(columns='_requested_order').reset_index(drop=True)
 	console.print(f"Language list: {len(iso_languages)} Wikimedia languages from language_codes_comprehensive.csv", style="cyan")
 
 	# Process Digital Humanities terms if required
@@ -1227,7 +1313,7 @@ def load_existing_data(file_paths: List[str], skip_existing_files: bool) -> Tupl
 		return True, [read_csv_file(path) for path in file_paths]
 	return False, []
 
-def generate_translated_terms(data_directory_path: str, target_terms: List[str], directionality_df: pd.DataFrame, gt_translate: bool, enmt_translate: bool, openai_translate: bool, claude_translate: bool, ollama_translate: bool, wikipedia_translate: bool, override_wikipedia: bool, cached_translations: bool, return_full_terms_data: bool, excluding_previous_errors: bool, prompt_variant: str = 'minimal', gemini_translate: bool = False, lingvanex_translate: bool = False, deepseek_translate: bool = False, gemma_translate: bool = False, qwen_translate: bool = False, mistral_translate: bool = False, term_contexts: dict = None, cached_direct_translations: Optional[bool] = None) -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+def generate_translated_terms(data_directory_path: str, target_terms: List[str], directionality_df: pd.DataFrame, gt_translate: bool, enmt_translate: bool, openai_translate: bool, claude_translate: bool, ollama_translate: bool, wikipedia_translate: bool, override_wikipedia: bool, cached_translations: bool, return_full_terms_data: bool, excluding_previous_errors: bool, prompt_variant: str = 'minimal', gemini_translate: bool = False, lingvanex_translate: bool = False, deepseek_translate: bool = False, gemma_translate: bool = False, qwen_translate: bool = False, mistral_translate: bool = False, term_contexts: dict = None, cached_direct_translations: Optional[bool] = None, language_codes: Optional[List[str]] = None) -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
 	"""
 	Generate translated terms for a list of target terms across all configured services.
 
@@ -1291,6 +1377,7 @@ def generate_translated_terms(data_directory_path: str, target_terms: List[str],
 		use_qwen_translate=qwen_translate, use_mistral_translate=mistral_translate,
 		prompt_variant=prompt_variant, term_contexts=term_contexts,
 		use_cached_direct_translations=cached_direct_translations,
+		language_codes=language_codes,
 	)
 	if not translated_terms_df.empty:
 		combined_processed_df, combined_grouped_df = combine_language_data(directionality_df, translated_terms_df)
@@ -1304,30 +1391,35 @@ def generate_translated_terms(data_directory_path: str, target_terms: List[str],
 if __name__ == '__main__':
 	import argparse as _argparse
 
-	_ALL_VARIANTS = ['minimal', 'fluent_speaker', 'github_searcher', 'judge']
+	_ALL_VARIANTS = [
+		'minimal', 'fluent_speaker', 'fluent_scholar', 'github_searcher', 'judge'
+	]
 
 	_parser = _argparse.ArgumentParser(
 		description="Run the translation pipeline.",
 		formatter_class=_argparse.RawDescriptionHelpFormatter,
 		epilog=(
 			"Examples:\n"
-			"  # Run all four variants for local Ollama models overnight:\n"
-			"  python generate_translations.py --terms 'Digital Humanities' --ollama-only --variant minimal fluent_speaker github_searcher judge\n\n"
-			"  # Run all four variants for API models in a second terminal:\n"
-			"  python generate_translations.py --terms 'Digital Humanities' --api-only --variant minimal fluent_speaker github_searcher judge\n\n"
+			"  # Run the complete workflow; judge must remain last:\n"
+			"  python -m scripts.candidate_generation.generate_translations --terms 'Digital Humanities' --variant minimal fluent_speaker github_searcher judge\n\n"
+			"  # Generate independent local-model evidence without running judges:\n"
+			"  python -m scripts.candidate_generation.generate_translations --terms 'Digital Humanities' --ollama-only --variant minimal fluent_speaker github_searcher\n\n"
 			"  # Run a single variant with fine-grained control:\n"
-			"  python generate_translations.py --terms 'Digital Humanities' --variant fluent_speaker --no-gt --no-enmt --no-lingvanex --no-wikipedia --no-openai --no-claude --no-gemini --no-deepseek"
+			"  python -m scripts.candidate_generation.generate_translations --terms 'Digital Humanities' --variant fluent_speaker --no-gt --no-enmt --no-lingvanex --no-wikipedia --no-openai --no-claude --no-gemini --no-deepseek"
 		),
 	)
 	_parser.add_argument('--variant', nargs='+', default=['minimal'],
 		choices=_ALL_VARIANTS, metavar='VARIANT',
 		help=(
 			'One or more prompt variants to run in sequence '
-			'(choices: minimal, fluent_speaker, github_searcher, judge; default: minimal). '
-			'E.g. --variant minimal fluent_speaker github_searcher judge'
+			'(choices: minimal, fluent_speaker, fluent_scholar, github_searcher, judge; '
+			'default: minimal). Historical fluent_speaker is retained only for provenance. '
+			'E.g. --variant minimal fluent_scholar github_searcher'
 		))
 	_parser.add_argument('--terms', nargs='+', default=['Computational Humanities'],
 		help='Target term(s) to translate (default: "Computational Humanities")')
+	_parser.add_argument('--languages', nargs='+', metavar='CODE',
+		help='Restrict the run to canonical language codes, for example: --languages en fr')
 	# ── Convenience group flags (mutually exclusive) ──────────────────────────
 	_group = _parser.add_mutually_exclusive_group()
 	_group.add_argument('--ollama-only', action='store_true',
@@ -1362,10 +1454,22 @@ if __name__ == '__main__':
 		help='Retry cells recorded in prior deterministic error logs.',
 	)
 	_args = _parser.parse_args()
+	if 'judge' in _args.variant and _args.variant[-1] != 'judge':
+		_parser.error("judge must be the final prompt variant because it depends on previously generated evidence")
 
 	local_data_directory_path = get_data_directory_path()
 	local_target_terms: list = _args.terms
 	existing_directionality_df = load_language_codes()
+	if _args.languages:
+		_requested_languages = list(dict.fromkeys(code.strip() for code in _args.languages if code.strip()))
+		_available_languages = set(existing_directionality_df['language_code'].astype(str))
+		_unknown_languages = [code for code in _requested_languages if code not in _available_languages]
+		if _unknown_languages:
+			_parser.error(f"unknown language code(s): {', '.join(_unknown_languages)}")
+		existing_directionality_df = existing_directionality_df[
+			existing_directionality_df['language_code'].astype(str).isin(_requested_languages)
+		].copy()
+		console.print(f"Selected language codes: {', '.join(_requested_languages)}", style="bold cyan")
 
 	# --ollama-only / --api-only override individual service flags
 	_skip_baselines = _args.ollama_only or _args.api_only
@@ -1424,4 +1528,5 @@ if __name__ == '__main__':
 				should_use_cached_translations
 				or (_args.refresh_existing and _variant_index > 0)
 			),
+			language_codes=_args.languages,
 		)

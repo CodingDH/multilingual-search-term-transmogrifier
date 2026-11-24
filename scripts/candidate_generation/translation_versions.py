@@ -20,6 +20,7 @@ CANDIDATE_GENERATED_AT_COLUMN = "coding_dh_generated_at_utc"
 LEGACY_CANDIDATE_DATE_COLUMN = "coding_dh_date"
 PROMPT_VARIANTS = (
     "fluent_speaker",
+    "fluent_scholar",
     "github_searcher",
     "minimal",
     "judge",
@@ -33,6 +34,8 @@ SERVICE_OBSERVATION_COLUMNS = (
     CANDIDATE_GENERATED_AT_COLUMN,
     "service",
     "prompt_variant",
+    "prompt_id",
+    "prompt_version",
     "model_identifier",
     "transmogrifier_id",
     "generation_temperature",
@@ -60,6 +63,35 @@ def normalize_candidate_timestamps(frame: pd.DataFrame) -> pd.DataFrame:
         result.loc[missing, CANDIDATE_GENERATED_AT_COLUMN] = result.loc[
             missing, LEGACY_CANDIDATE_DATE_COLUMN
         ]
+    return result
+
+
+def normalize_prompt_versions(frame: pd.DataFrame) -> pd.DataFrame:
+    """Backfill explicit version-1 provenance on historical prompted rows."""
+    result = frame.copy()
+    if "prompt_id" not in result.columns:
+        result["prompt_id"] = None
+    if "prompt_version" not in result.columns:
+        result["prompt_version"] = None
+    if "prompt_variant" not in result.columns:
+        return result
+    prompted = result["prompt_variant"].astype(str).isin(PROMPT_VARIANTS)
+    missing_version = (
+        result["prompt_version"].isna()
+        | result["prompt_version"].astype(str).str.strip().eq("")
+    )
+    result.loc[prompted & missing_version, "prompt_version"] = "1"
+    missing_id = (
+        result["prompt_id"].isna()
+        | result["prompt_id"].astype(str).str.strip().eq("")
+    )
+    fill = prompted & missing_id
+    result.loc[fill, "prompt_id"] = result.loc[fill].apply(
+        lambda row: (
+            f"candidate_{row['prompt_variant']}_v{row['prompt_version']}"
+        ),
+        axis=1,
+    )
     return result
 
 
@@ -131,6 +163,8 @@ def _version_payload(row: pd.Series) -> dict[str, str]:
         "language_code",
         "service",
         "prompt_variant",
+        "prompt_id",
+        "prompt_version",
         "model_identifier",
         CANDIDATE_GENERATED_AT_COLUMN,
         *output_columns,
@@ -152,7 +186,7 @@ def add_transmogrifier_ids(
     Consequently, the same visible output observed at two times receives two
     IDs, while replaying the exact same stored observation produces the same ID.
     """
-    result = normalize_candidate_timestamps(frame)
+    result = normalize_prompt_versions(normalize_candidate_timestamps(frame))
     if service is not None:
         result["service"] = service
     if prompt_variant is not None:
@@ -165,6 +199,10 @@ def add_transmogrifier_ids(
         result["model_identifier"] = None
     if "model_identifier" not in result.columns:
         result["model_identifier"] = None
+
+    # Context supplied by the caller may be absent from a historical file, so
+    # perform prompt-version backfilling again after applying those overrides.
+    result = normalize_prompt_versions(result)
     for current_service in result.get(
         "service", pd.Series(index=result.index, dtype="object")
     ).dropna().astype(str).unique():
@@ -264,7 +302,7 @@ def load_translation_versions(
     """Load one translation CSV and return the requested version view."""
     path = Path(path)
     frame = pd.read_csv(path, on_bad_lines="warn", converters={"language_code": str})
-    frame = normalize_candidate_timestamps(frame)
+    frame = normalize_prompt_versions(normalize_candidate_timestamps(frame))
     inferred_service, inferred_variant = infer_service_context(path)
     frame = add_transmogrifier_ids(
         frame,

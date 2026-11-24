@@ -2,15 +2,16 @@
 """
 Translation generation with multiple prompt variants for comparative testing.
 
-Four variants, run in this fixed order:
-  1. minimal          - bare instruction, no system prompt (baseline)
-  2. github_searcher  - frames translation as building a multilingual GitHub search corpus
-  3. fluent_speaker - rationale written in the target language
-  4. judge            - runs LAST; receives all unique translations from variants 1-3 and all
+Version 2 independent variants run in this fixed order:
+  1. minimal          - matched bare instruction, no system prompt (baseline)
+  2. fluent_scholar   - scholar and fluent target-language speaker
+  3. github_searcher  - frames translation as building a multilingual GitHub search corpus
+  4. judge            - runs LAST; receives all unique translations from independent variants and all
                         direct services, deduplicated by value, and synthesises the best answer
 
 The judge variant depends on the other three having run first. It can be selected alone only if
-prior output files already exist on disk; the script warns otherwise.
+    prior output files already exist on disk; the script warns otherwise. Historical
+    fluent_speaker outputs remain available but are excluded from future defaults.
 
 Non-LLM sources — MT baselines (GT, EasyNMT, Lingvanex) and the Wikipedia community
 reference — are prompt-invariant and loaded from cache for every variant after the

@@ -1,3 +1,6 @@
-error_date,error_url,status_code,term_source,language_code,wikipedia_translated_term
-2025-06-03,wikipediaapi.Wikipedia.page(humanities data science),404,humanities data science,en,
-2026-03-16,wikipediaapi.Wikipedia.page(computational humanities),404,computational humanities,en,
+error_date,error_url,status_code,term_source,language_code,wikipedia_translated_term,error_observation_id,error_service,coding_dh_generated_at_utc,error_message
+2025-06-03,wikipediaapi.Wikipedia.page(humanities data science),404,humanities data science,en,,,,,
+2026-03-16,wikipediaapi.Wikipedia.page(computational humanities),404,computational humanities,en,,,,,
+2026-11-23,wikipediaapi.Wikipedia.page(computational humanities),404,computational humanities,en,,err_7ee3c1fe7d01c5fe108d,wikipedia,2026-11-23T20:48:33.292159Z,
+2026-11-23,wikipediaapi.Wikipedia.page(computational humanities),404,computational humanities,en,,err_39f8a0138727a8a066c5,wikipedia,2026-11-23T21:58:13.247211Z,
+2026-11-23,wikipediaapi.Wikipedia.page(computational humanities),404,computational humanities,en,,err_aa54e4c003d1c5c92b57,wikipedia,2026-11-23T22:03:15.658695Z,
