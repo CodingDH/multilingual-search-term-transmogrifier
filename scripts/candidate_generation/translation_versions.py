@@ -15,6 +15,11 @@ from typing import Literal
 
 import pandas as pd
 
+from scripts.candidate_generation.prompt_registry import (
+    get_prompt_record,
+    get_versioned_prompt_record,
+)
+
 VersionMode = Literal["latest", "selected", "as_of", "all_history"]
 CANDIDATE_GENERATED_AT_COLUMN = "coding_dh_generated_at_utc"
 LEGACY_CANDIDATE_DATE_COLUMN = "coding_dh_date"
@@ -33,9 +38,7 @@ SERVICE_OBSERVATION_COLUMNS = (
     "term_source",
     CANDIDATE_GENERATED_AT_COLUMN,
     "service",
-    "prompt_variant",
     "prompt_id",
-    "prompt_version",
     "model_identifier",
     "transmogrifier_id",
     "generation_temperature",
@@ -67,14 +70,20 @@ def normalize_candidate_timestamps(frame: pd.DataFrame) -> pd.DataFrame:
 
 
 def normalize_prompt_versions(frame: pd.DataFrame) -> pd.DataFrame:
-    """Backfill explicit version-1 provenance on historical prompted rows."""
+    """Resolve prompt metadata while backfilling IDs on historical rows."""
     result = frame.copy()
     if "prompt_id" not in result.columns:
         result["prompt_id"] = None
     if "prompt_version" not in result.columns:
         result["prompt_version"] = None
     if "prompt_variant" not in result.columns:
-        return result
+        result["prompt_variant"] = None
+    has_id = result["prompt_id"].notna() & result["prompt_id"].astype(str).str.strip().ne("")
+    for index in result.index[has_id]:
+        record = get_prompt_record(str(result.at[index, "prompt_id"]))
+        result.at[index, "prompt_variant"] = record["prompt_variant"]
+        result.at[index, "prompt_version"] = record["prompt_version"]
+
     prompted = result["prompt_variant"].astype(str).isin(PROMPT_VARIANTS)
     missing_version = (
         result["prompt_version"].isna()
@@ -87,9 +96,9 @@ def normalize_prompt_versions(frame: pd.DataFrame) -> pd.DataFrame:
     )
     fill = prompted & missing_id
     result.loc[fill, "prompt_id"] = result.loc[fill].apply(
-        lambda row: (
-            f"candidate_{row['prompt_variant']}_v{row['prompt_version']}"
-        ),
+        lambda row: get_versioned_prompt_record(
+            str(row["prompt_variant"]), str(row["prompt_version"])
+        )["prompt_id"],
         axis=1,
     )
     return result
@@ -111,7 +120,9 @@ def select_service_observation_columns(
     common = [column for column in SERVICE_OBSERVATION_COLUMNS if column in frame.columns]
     owned = [
         column for column in frame.columns
-        if column.startswith(f"{normalized_service}_") and column not in common
+        if column.startswith(f"{normalized_service}_")
+        and column not in common
+        and not column.endswith(("_system_prompt", "_user_prompt"))
     ]
     generic_output = [
         column for column in ("translation", "rationale", "raw_response")
@@ -162,9 +173,7 @@ def _version_payload(row: pd.Series) -> dict[str, str]:
         "term_source",
         "language_code",
         "service",
-        "prompt_variant",
         "prompt_id",
-        "prompt_version",
         "model_identifier",
         CANDIDATE_GENERATED_AT_COLUMN,
         *output_columns,
@@ -279,7 +288,7 @@ def select_translation_versions(
 
     identity = identity_columns or [
         column
-        for column in ("term_source", "language_code", "service", "prompt_variant")
+        for column in ("term_source", "language_code", "service", "prompt_id")
         if column in result.columns
     ]
     if not identity:
@@ -298,10 +307,13 @@ def load_translation_versions(
     selected_versions: pd.DataFrame | None = None,
     service: str | None = None,
     prompt_variant: str | None = None,
+    prompt_id: str | None = None,
 ) -> pd.DataFrame:
     """Load one translation CSV and return the requested version view."""
     path = Path(path)
     frame = pd.read_csv(path, on_bad_lines="warn", converters={"language_code": str})
+    if prompt_id is not None and "prompt_id" in frame.columns:
+        frame = frame.loc[frame["prompt_id"].eq(prompt_id)].copy()
     frame = normalize_prompt_versions(normalize_candidate_timestamps(frame))
     inferred_service, inferred_variant = infer_service_context(path)
     frame = add_transmogrifier_ids(
@@ -313,12 +325,36 @@ def load_translation_versions(
         frame,
         service=service or inferred_service,
     )
+    # Prompt variant and version are registry metadata derived for analysis;
+    # only prompt_id is persisted in service observation files.
+    frame = normalize_prompt_versions(frame)
     return select_translation_versions(
         frame,
         mode,
         as_of=as_of,
         selected_versions=selected_versions,
     )
+
+
+def load_prompt_service_versions(
+    prompt_directory: str | Path,
+    service: str,
+    *,
+    mode: VersionMode = "latest",
+    prompt_variant: str | None = None,
+    prompt_id: str | None = None,
+) -> pd.DataFrame:
+    """Load a service-level prompt file and optionally select one prompt condition."""
+    prompt_directory = Path(prompt_directory)
+    path = prompt_directory / f"{service}_translations.csv"
+    if not path.exists():
+        raise FileNotFoundError(f"Prompt-service file not found: {path}")
+    frame = load_translation_versions(path, mode="all_history", service=service, prompt_id=prompt_id)
+    if prompt_id is not None:
+        frame = frame[frame["prompt_id"].astype(str).eq(str(prompt_id))]
+    elif prompt_variant is not None:
+        frame = frame[frame["prompt_variant"].astype(str).eq(str(prompt_variant))]
+    return select_translation_versions(frame, mode=mode)
 
 
 def save_translation_history(
@@ -352,17 +388,10 @@ def save_translation_history(
     new_ids = ~incoming["transmogrifier_id"].isin(existing["transmogrifier_id"])
     incoming = incoming[new_ids].copy()
     if incoming.empty:
-        if list(existing.columns) != disk_columns:
-            temporary_path = path.with_suffix(f"{path.suffix}.tmp")
-            existing.to_csv(temporary_path, index=False, quoting=csv.QUOTE_ALL)
-            temporary_path.replace(path)
         return existing.reset_index(drop=True)
 
-    combined_columns = list(existing.columns) + [
-        column for column in incoming.columns if column not in existing.columns
-    ]
-    if list(existing.columns) == disk_columns and set(incoming.columns).issubset(existing.columns):
-        incoming.reindex(columns=combined_columns).to_csv(
+    if set(incoming.columns).issubset(disk_columns):
+        incoming.reindex(columns=disk_columns).to_csv(
             path,
             mode="a",
             header=False,
@@ -372,7 +401,13 @@ def save_translation_history(
         combined = pd.concat([existing, incoming], ignore_index=True, sort=False)
         return combined.reset_index(drop=True)
 
-    combined = pd.concat([existing, incoming], ignore_index=True, sort=False)
+    persisted_existing = select_service_observation_columns(
+        existing, service=service or inferred_service
+    )
+    combined_columns = list(persisted_existing.columns) + [
+        column for column in incoming.columns if column not in persisted_existing.columns
+    ]
+    combined = pd.concat([persisted_existing, incoming], ignore_index=True, sort=False)
     combined = combined.reindex(columns=combined_columns)
     temporary_path = path.with_suffix(f"{path.suffix}.tmp")
     combined.to_csv(temporary_path, index=False, quoting=csv.QUOTE_ALL)

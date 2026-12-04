@@ -59,7 +59,10 @@ from datetime import datetime, timezone
 import pandas as pd
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from scripts.candidate_generation.translation_versions import load_translation_versions
+from scripts.candidate_generation.translation_versions import (
+    load_prompt_service_versions,
+    load_translation_versions,
+)
 
 try:
     from scripts.utils import get_data_directory_path
@@ -244,13 +247,15 @@ def _build_corroborated_terms(data_dir: str, term_slug: str) -> set[str]:
     prompt_dir = os.path.join(data_dir, "candidate_terms", term_slug, "prompt_services")
     for svc in _LLM_SERVICES_FOR_PAIRING:
         for variant in _VARIANTS_FOR_PAIRING:
-            path = os.path.join(prompt_dir, f"{svc}_{variant}_translations.csv")
+            path = os.path.join(prompt_dir, f"{svc}_translations.csv")
             if not os.path.exists(path):
                 continue
             term_col = f"{svc}_translated_term"
             rat_col  = f"{svc}_translation_rationale"
             try:
-                df = load_translation_versions(path, mode="latest")
+                df = load_prompt_service_versions(
+                    prompt_dir, svc, mode="latest", prompt_variant=variant
+                )
                 df = df[['language_code', term_col, rat_col]]
             except (ValueError, KeyError):
                 continue
@@ -300,22 +305,29 @@ def _build_term_version_ids(
     sources = [
         *(
             (
-                os.path.join(prompt_dir, f"{service}_{variant}_translations.csv"),
+                os.path.join(prompt_dir, f"{service}_translations.csv"),
                 f"{service}_translated_term",
+                service,
+                variant,
             )
             for service in _LLM_SERVICES_FOR_PAIRING
             for variant in _VARIANTS_FOR_PAIRING
         ),
-        (os.path.join(direct_dir, "gt_translations.csv"), "gt_translated_term"),
-        (os.path.join(direct_dir, "enmt_translations.csv"), "enmt_translated_term"),
-        (os.path.join(direct_dir, "lingvanex_translations.csv"), "lingvanex_translated_term"),
-        (os.path.join(direct_dir, "wikipedia_translations.csv"), "wikipedia_translated_term"),
+        (os.path.join(direct_dir, "gt_translations.csv"), "gt_translated_term", None, None),
+        (os.path.join(direct_dir, "enmt_translations.csv"), "enmt_translated_term", None, None),
+        (os.path.join(direct_dir, "lingvanex_translations.csv"), "lingvanex_translated_term", None, None),
+        (os.path.join(direct_dir, "wikipedia_translations.csv"), "wikipedia_translated_term", None, None),
     ]
-    for path, term_column in sources:
+    for path, term_column, service, variant in sources:
         if not os.path.exists(path):
             continue
         try:
-            frame = load_translation_versions(path, mode=mode)
+            if service is not None:
+                frame = load_prompt_service_versions(
+                    prompt_dir, service, mode=mode, prompt_variant=variant
+                )
+            else:
+                frame = load_translation_versions(path, mode=mode)
         except (KeyError, ValueError, pd.errors.ParserError):
             continue
         if term_column not in frame.columns:

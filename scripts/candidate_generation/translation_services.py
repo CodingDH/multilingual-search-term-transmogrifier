@@ -45,6 +45,22 @@ import google.genai.types as google_genai_types
 os.environ.setdefault("translators_default_region", "EN")
 import translators as ts_lib
 
+def _with_response_metadata(row: pd.Series, service: str, metadata: dict) -> pd.Series:
+    """Build a mixed-type row without incremental pandas dtype inference."""
+    return pd.Series({**row.to_dict(), **{f"{service}_{key}": value for key, value in metadata.items()}},
+                     index=None, dtype=object, name=row.name)
+
+
+def _capture_hosted_response(row: pd.Series, service: str, content: str | None) -> str | None:
+    """Keep unparsed response text on the attempt even if validation fails."""
+    if isinstance(content, str):
+        # Escape lone surrogates before writing UTF-8, as for Ollama responses.
+        content = content.encode("utf-8", errors="backslashreplace").decode("utf-8")
+    row[f"{service}_raw_response"] = content
+    row[f"{service}_parse_status"] = "parse_failure"
+    return content
+
+
 def _display_text(text: str) -> str:
     """Reshape and apply bidi algorithm so RTL text (Arabic, Hebrew, etc.) renders correctly in terminals."""
     if text is None:
@@ -519,7 +535,9 @@ def get_openai_translation(row: pd.Series, error_file_path: str, console: Consol
 		)
 		console.print(f"Chat completion: {chat_completion}", style="bright_cyan")
 		# Extract the response and the rationale
-		message_content = chat_completion.choices[0].message.content
+		choice = chat_completion.choices[0]
+		message_content = _capture_hosted_response(row, "openai", choice.message.content)
+		row["openai_finish_reason"] = choice.finish_reason
 		response = parse_translation_response(message_content)
 		translated_term = response.translated_term
 		translation_rationale = response.translation_rationale
@@ -539,8 +557,7 @@ def get_openai_translation(row: pd.Series, error_file_path: str, console: Consol
 		}
 
 		# Update the DataFrame row with the metadata
-		for key, value in metadata.items():
-			row["openai_" + key] = value
+		row = _with_response_metadata(row, "openai", metadata)
 	except TranslationRefusedError as e:
 		console.print(f"⚠ OpenAI declined to translate {term_source} → {language_name}: {e.rationale}", style="bold yellow")
 		row['openai_translated_term'] = None
@@ -684,7 +701,9 @@ def get_deepseek_translation(row: pd.Series, error_file_path: str, console: Cons
 			max_tokens=2048,
 		)
 		console.print(f"Chat completion: {chat_completion}", style="bright_cyan")
-		message_content = chat_completion.choices[0].message.content
+		choice = chat_completion.choices[0]
+		message_content = _capture_hosted_response(row, "deepseek", choice.message.content)
+		row["deepseek_finish_reason"] = choice.finish_reason
 		response = parse_translation_response(message_content)
 
 		metadata = {
@@ -699,8 +718,7 @@ def get_deepseek_translation(row: pd.Series, error_file_path: str, console: Cons
 			'prompt_tokens':       chat_completion.usage.prompt_tokens,
 			'completion_tokens':   chat_completion.usage.completion_tokens,
 		}
-		for key, value in metadata.items():
-			row["deepseek_" + key] = value
+		row = _with_response_metadata(row, "deepseek", metadata)
 
 	except TranslationRefusedError as e:
 		console.print(f"⚠ DeepSeek declined to translate {term_source} → {language_name}: {e.rationale}", style="bold yellow")
@@ -810,14 +828,16 @@ def get_claude_translation(row: pd.Series, error_file_path: str, console: Consol
 		message = claude_client.messages.create(**claude_create_kwargs)
 		console.print(f"Claude response: {message}", style="bright_cyan")
 
+		message_content = _capture_hosted_response(
+			row, "claude", getattr(message.content[0], "text", None) if message.content else None
+		)
+		row["claude_stop_reason"] = message.stop_reason
 		if message.stop_reason == 'max_tokens':
 			raise ValueError(
 				f"Claude response truncated (max_tokens) for {term_source} → {language_name}. "
 				"Response JSON will be incomplete."
 			)
 
-		# Extract the response
-		message_content = message.content[0].text
 		response = parse_translation_response(message_content)
 		translated_term = response.translated_term
 		translation_rationale = response.translation_rationale
@@ -837,8 +857,7 @@ def get_claude_translation(row: pd.Series, error_file_path: str, console: Consol
 		}
 
 		# Update the DataFrame row with the metadata
-		for key, value in metadata.items():
-			row["claude_" + key] = value
+		row = _with_response_metadata(row, "claude", metadata)
 	except TranslationRefusedError as e:
 		console.print(f"⚠ Claude declined to translate {term_source} → {language_name}: {e.rationale}", style="bold yellow")
 		row['claude_translated_term'] = None
@@ -883,14 +902,8 @@ def get_claude_translation(row: pd.Series, error_file_path: str, console: Consol
 	except APIError as e:
 		error_str = str(e)
 		status_code = getattr(e, 'status_code', 500)
-		# 404 means the model name is wrong/retired — infrastructure problem, not per-language.
-		if status_code == 404 or 'not_found_error' in error_str:
-			console.print(f"✗ Claude model not found — check model string in get_claude_translation: {e}", style="bold red")
-			raise Exception("Claude model not found — aborting Claude translation pass") from e
-		# Billing failure — no point continuing, every subsequent call will fail the same way.
-		if 'credit balance is too low' in error_str or 'insufficient_funds' in error_str:
-			console.print(f"✗ Claude billing error — out of credits. Stopping Claude translation pass.", style="bold red")
-			raise Exception("Claude billing error — aborting Claude translation pass") from e
+		billing = 'credit balance is too low' in error_str.lower() or 'insufficient_funds' in error_str.lower()
+		interrupted = billing or status_code in (401, 402, 403, 404, 429) or 'not_found_error' in error_str
 		console.print(f"Error translating {term_source} to {language_name} using Claude: {e}", style="bold red")
 		row['claude_translated_term'] = None
 		log_error_to_file(
@@ -902,9 +915,11 @@ def get_claude_translation(row: pd.Series, error_file_path: str, console: Consol
 				"claude_translated_term": None
 			},
 			status_code=status_code,
-			error_url="claude.messages.create - APIError",
+			error_url="claude.messages.create - ProviderInterruption" if interrupted else "claude.messages.create - APIError",
 			error_message=error_str,
 		)
+		if interrupted:
+			raise RuntimeError("Claude provider interruption; progress saved") from e
 	except Exception as e:
 		console.print(f"Unexpected error: {e}", style="bold red")
 		row['claude_translated_term'] = None
@@ -952,7 +967,7 @@ def _fetch_gemini_rationale(term_source: str, language_name: str, salvaged_term:
 		if finish_reason == 'MAX_TOKENS':
 			console.print(f"⚠ Gemini rationale follow-up also hit MAX_TOKENS for {language_name}.", style="bold yellow")
 			return "[rationale unavailable — follow-up call also hit MAX_TOKENS]"
-		return response.text.strip()
+		return (response.text or "").strip() or "[rationale unavailable: follow-up returned no text]"
 	except Exception as e:
 		console.print(f"⚠ Gemini rationale follow-up failed for {language_name}: {e}", style="bold yellow")
 		return f"[rationale unavailable — follow-up call failed: {type(e).__name__}]"
@@ -1038,15 +1053,16 @@ def get_gemini_translation(row: pd.Series, error_file_path: str, console: Consol
 		)
 		console.print(f"Gemini response: {response}", style="bright_cyan")
 
-		message_content = response.text
+		message_content = _capture_hosted_response(row, "gemini", response.text)
 		finish_reason = response.candidates[0].finish_reason.name if response.candidates else None
+		row["gemini_finish_reason"] = finish_reason
 
 		if finish_reason == 'MAX_TOKENS':
 			# Rationale was truncated (often a repetition loop on rare/extinct languages).
 			# Salvage the translated_term from the partial JSON, then fetch the rationale
 			# via a short follow-up call so the record stays meaningful.
 			import re as _re
-			_m = _re.search(r'"(?:candidate_term|translated_term)"\s*:\s*"([^"\\]*(?:\\.[^"\\]*)*)"', message_content)
+			_m = _re.search(r'"(?:candidate_term|translated_term)"\s*:\s*"([^"\\]*(?:\\.[^"\\]*)*)"', message_content or "")
 			if _m:
 				salvaged = _m.group(1)
 				if len(salvaged) > 300:
@@ -1073,9 +1089,7 @@ def get_gemini_translation(row: pd.Series, error_file_path: str, console: Consol
 					'created': datetime.datetime.now().isoformat(),
 					'rationale_from_followup': True,
 				}
-				for key, value in metadata.items():
-					row[f"gemini_{key}"] = value
-				return row
+				return _with_response_metadata(row, "gemini", metadata)
 			else:
 				raise ValueError(f"MAX_TOKENS and could not salvage translated_term for {language_name}")
 
@@ -1089,8 +1103,7 @@ def get_gemini_translation(row: pd.Series, error_file_path: str, console: Consol
 			'model': GEMINI_MODEL,
 			'created': datetime.datetime.now().isoformat(),
 		}
-		for key, value in metadata.items():
-			row[f"gemini_{key}"] = value
+		row = _with_response_metadata(row, "gemini", metadata)
 
 	except TranslationRefusedError as e:
 		console.print(f"⚠ Gemini declined to translate {term_source} → {language_name}: {e.rationale}", style="bold yellow")
@@ -1115,18 +1128,22 @@ def get_gemini_translation(row: pd.Series, error_file_path: str, console: Consol
 		)
 	except Exception as e:
 		error_str = str(e)
-		if '429' in error_str or 'quota' in error_str.lower() or 'rate' in error_str.lower():
-			console.print(f"✗ Gemini rate limit — aborting Gemini pass: {e}", style="bold red")
-			raise Exception("Gemini rate limit exceeded — aborting Gemini translation pass") from e
+		code = getattr(e, 'code', None)
+		status = str(getattr(e, 'status', '')).upper()
+		interrupted = code in (401, 402, 403, 404, 429) or status in {
+			'UNAUTHENTICATED', 'PERMISSION_DENIED', 'NOT_FOUND', 'RESOURCE_EXHAUSTED',
+		}
 		console.print(f"Error translating {term_source} to {language_name} using Gemini: {e}", style="bold red")
 		row['gemini_translated_term'] = None
 		log_error_to_file(
 			error_file_path,
 			additional_data={"term_source": term_source, "language_code": language_code, "variant": current_prompt_variant, "gemini_translated_term": None},
-			status_code=500,
-			error_url=f"gemini.models.generate_content - {type(e).__name__}",
+			status_code=code if isinstance(code, int) else 500,
+			error_url="gemini.models.generate_content - ProviderInterruption" if interrupted else f"gemini.models.generate_content - {type(e).__name__}",
 			error_message=str(e),
 		)
+		if interrupted:
+			raise RuntimeError("Gemini provider interruption; progress saved") from e
 
 	return row
 
@@ -1240,14 +1257,14 @@ def get_ollama_translation(row: pd.Series, error_file_path: str, console: Consol
 			consecutive_timeouts += 1
 			console.print(f"⚠ Ollama request timed out after {elapsed:.1f}s (limit {request_timeout}s) - skipping ({consecutive_timeouts}/{MAX_CONSECUTIVE_TIMEOUTS})", style="bold yellow")
 			console.print(f"  Language: {language_name} ({language_code}) | Model: {ollama_model}", style="dim yellow")
+			row[f'{col_prefix}_translated_term'] = None
+			row[f'{col_prefix}_translation_rationale'] = None
+			log_error_to_file(error_file_path, additional_data={"term_source": term_source, "language_code": language_code, "variant": current_prompt_variant, f"{col_prefix}_model": ollama_model, f"{col_prefix}_translated_term": None}, status_code=408, error_url="ollama.chat - Request Timeout", error_message=f"Request timed out after {request_timeout}s")
 
 			if consecutive_timeouts >= MAX_CONSECUTIVE_TIMEOUTS:
 				console.print(f"✗ Too many consecutive Ollama timeouts ({MAX_CONSECUTIVE_TIMEOUTS}). Stopping to save progress.", style="bold red")
 				raise OllamaUnresponsiveError(f"Ollama service unresponsive - stopping after {MAX_CONSECUTIVE_TIMEOUTS} consecutive timeouts")
 
-			row[f'{col_prefix}_translated_term'] = None
-			row[f'{col_prefix}_translation_rationale'] = None
-			log_error_to_file(error_file_path, additional_data={"term_source": term_source, "language_code": language_code, "variant": current_prompt_variant, f"{col_prefix}_translated_term": None}, status_code=408, error_url="ollama.chat - Request Timeout", error_message=f"Request timed out after {request_timeout}s")
 			return row, consecutive_timeouts
 
 		if timeout_error:
@@ -1261,6 +1278,7 @@ def get_ollama_translation(row: pd.Series, error_file_path: str, console: Consol
 			console.print(f"⚠ No response from Ollama", style="bold yellow")
 			row[f'{col_prefix}_translated_term'] = None
 			row[f'{col_prefix}_translation_rationale'] = None
+			log_error_to_file(error_file_path, additional_data={"term_source": term_source, "language_code": language_code, "variant": current_prompt_variant, f"{col_prefix}_model": ollama_model}, status_code=500, error_url="ollama.chat - NoResponse", error_message="Ollama returned no response object")
 			return row, consecutive_timeouts
 
 		console.print(f"Ollama response: {ollama_response}", style="bright_magenta")
@@ -1293,18 +1311,52 @@ def get_ollama_translation(row: pd.Series, error_file_path: str, console: Consol
 			f'\\u{ord(c):04x}' if 0xD800 <= ord(c) <= 0xDFFF else c
 			for c in message_content
 		)
-		row[f'{col_prefix}_content'] = message_content
-		# Use getattr for timing metadata — these fields are None when done=False and
-		# the ollama library's __getitem__ raises KeyError for None-valued fields.
-		row[f'{col_prefix}_model'] = getattr(ollama_response, 'model', None)
-		row[f'{col_prefix}_created_at'] = getattr(ollama_response, 'created_at', None)
-		row[f'{col_prefix}_total_duration'] = getattr(ollama_response, 'total_duration', None)
-		row[f'{col_prefix}_load_duration'] = getattr(ollama_response, 'load_duration', None)
-		row[f'{col_prefix}_prompt_eval_count'] = getattr(ollama_response, 'prompt_eval_count', None)
-		row[f'{col_prefix}_prompt_eval_duration'] = getattr(ollama_response, 'prompt_eval_duration', None)
-		row[f'{col_prefix}_eval_count'] = getattr(ollama_response, 'eval_count', None)
-		row[f'{col_prefix}_eval_duration'] = getattr(ollama_response, 'eval_duration', None)
-		row[f'{col_prefix}_done_reason'] = getattr(ollama_response, 'done_reason', None)
+		# Attach numeric and text metadata together to avoid pandas string inference.
+		metadata = {
+			key: getattr(ollama_response, key, None)
+			for key in (
+				"model", "created_at", "total_duration", "load_duration",
+				"prompt_eval_count", "prompt_eval_duration", "eval_count",
+				"eval_duration", "done_reason",
+			)
+		}
+		row = _with_response_metadata(
+			row, col_prefix, {**metadata, "content": message_content, "raw_response": message_content}
+		)
+		completion_metadata = {
+			f"{col_prefix}_{key}": value
+			for key, value in {**metadata, "raw_response": message_content}.items()
+		}
+
+		# Some Ollama versions report done=True even when generation stopped at
+		# num_predict. Preserve these responses as explicit length-limit errors
+		# rather than allowing the truncated JSON to look like a generic parse error.
+		if row[f'{col_prefix}_done_reason'] == 'length':
+			row[f'{col_prefix}_parse_status'] = 'parse_failure'
+			console.print(
+				f"⚠ Ollama reached the output-token limit for {language_name} "
+				f"({language_code}). The incomplete response was saved to the error log.",
+				style="bold yellow",
+			)
+			row[f'{col_prefix}_translated_term'] = None
+			row[f'{col_prefix}_translation_rationale'] = None
+			log_error_to_file(
+				error_file_path,
+				additional_data={
+					"term_source": term_source,
+					"language_code": language_code,
+					"variant": current_prompt_variant,
+					f"{col_prefix}_translated_term": None,
+					**completion_metadata,
+				},
+				status_code=400,
+				error_url="ollama.chat - OutputTokenLimit",
+				error_message=(
+					f"Ollama stopped with done_reason=length after "
+					f"{row[f'{col_prefix}_eval_count']} generated tokens"
+				),
+			)
+			return row, consecutive_timeouts
 
 		try:
 			response = parse_translation_response(message_content)
@@ -1317,6 +1369,7 @@ def get_ollama_translation(row: pd.Series, error_file_path: str, console: Consol
 			console.print(f"{col_prefix.capitalize()} translation: {_display_text(row[f'{col_prefix}_translated_term'])}", style="bold green")
 
 		except (KeyError, ValueError, SyntaxError, ValidationError) as e:
+			row[f'{col_prefix}_parse_status'] = 'parse_failure'
 			console.print(f"Error parsing Ollama response: {e}", style="bold red")
 			row[f'{col_prefix}_translated_term'] = None
 			row[f'{col_prefix}_translation_rationale'] = None
@@ -1326,7 +1379,8 @@ def get_ollama_translation(row: pd.Series, error_file_path: str, console: Consol
 					"term_source": term_source,
 					"language_code": language_code,
 					"variant": current_prompt_variant,
-					f"{col_prefix}_translated_term": None
+					f"{col_prefix}_translated_term": None,
+					**completion_metadata,
 				},
 				status_code=400,
 				error_url="ollama.chat - Parsing Error",

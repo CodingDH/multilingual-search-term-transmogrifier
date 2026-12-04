@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1510" viewBox="0 0 1480 1510" role="img" aria-labelledby="title desc"><title id="title">Evolution of prompting practices in Coding DH</title><desc id="desc">Four prompt families shown across historical prompts, revised production prompts, and parallel experimental conditions. Solid arrows indicate production revision; dashed connectors indicate experimental relationships, not a temporal sequence. Minus and plus signs mark selected historical and replacement excerpts, not a complete prompt diff. The separate judge pilot spans six language contexts and holds candidate order and source labels fixed while varying instructions for interpreting the evidence.</desc><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="#817095"/></marker></defs><rect width="1480" height="1510" fill="white"/><g font-family="EB Garamond, Garamond, serif">
+<text x="48" y="58" font-size="32" fill="#251b36" font-weight="700" >Evolution of prompting practices in Coding DH</text>
+<text x="48" y="91" font-size="18" fill="#655773" font-weight="400" >Selected prompt excerpts · production revisions and experimental branches</text>
+<text x="48" y="140" font-size="23" fill="#251b36" font-weight="700" >Historical prompts</text>
+<text x="48" y="166" font-size="16" fill="#655773" font-weight="400" >Earlier production versions</text>
+<text x="524" y="140" font-size="23" fill="#251b36" font-weight="700" >Revised production</text>
+<text x="524" y="166" font-size="16" fill="#655773" font-weight="400" >Revisions within each prompt family</text>
+<text x="1000" y="140" font-size="23" fill="#251b36" font-weight="700" >Experimental conditions</text>
+<text x="1000" y="166" font-size="16" fill="#655773" font-weight="400" >Parallel comparisons; no temporal order</text>
+<g id="family-0-historical"><rect x="48" y="198" width="432" height="195" rx="5" fill="#f1eafb" stroke="#a58ac5"/>
+<text x="65" y="229" font-size="22" fill="#251b36" font-weight="700" >Minimal</text>
+<text x="65" y="253" font-size="14" fill="#655773" font-weight="400" >p_min_01</text>
+<text x="65" y="285" font-size="18" fill="#251b36" font-weight="400" >System: No system message</text>
+<rect x="59" y="293" width="410" height="24" fill="#fae5ee"/>
+<text x="63" y="310" font-size="17" fill="#962457" font-weight="700" >−</text>
+<text x="82" y="310" font-size="18" fill="#962457" font-weight="400" >User: “Reply in JSON:”</text>
+</g>
+<g id="family-0-revised"><rect x="524" y="198" width="432" height="195" rx="5" fill="#dff8ff" stroke="#3797ae"/>
+<text x="541" y="229" font-size="22" fill="#251b36" font-weight="700" >Revised minimal</text>
+<text x="541" y="253" font-size="14" fill="#655773" font-weight="400" >p_min_02</text>
+<text x="541" y="285" font-size="18" fill="#251b36" font-weight="400" >System: No system message</text>
+<rect x="535" y="293" width="410" height="24" fill="#e3f4eb"/>
+<text x="539" y="310" font-size="17" fill="#23694e" font-weight="700" >+</text>
+<text x="558" y="310" font-size="18" fill="#23694e" font-weight="400" >User: “Provide your translation and</text>
+<rect x="535" y="318" width="410" height="24" fill="#e3f4eb"/>
+<text x="539" y="335" font-size="17" fill="#23694e" font-weight="700" >+</text>
+<text x="558" y="335" font-size="18" fill="#23694e" font-weight="400" >rationale.”</text>
+<text x="541" y="360" font-size="16" fill="#563560" font-weight="400" >Clarifies the request and JSON format.</text>
+</g>
+<path d="M480 295.5 H518" fill="none" stroke="#817095" stroke-width="1.6" marker-end="url(#arrow)"/>
+<g id="family-0-condition-0"><rect x="1000" y="251.5" width="432" height="88" rx="5" fill="#dcfaed" stroke="#419a82"/>
+<text x="1017" y="278.5" font-size="21" fill="#251b36" font-weight="700" >Minimal</text>
+<text x="1017" y="302.5" font-size="18" fill="#251b36" font-weight="400" >User: Explicit rationale request; no system</text>
+<text x="1017" y="326.5" font-size="18" fill="#251b36" font-weight="400" >role.</text>
+</g>
+<path d="M956 295.5 H978" fill="none" stroke="#817095" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M978 295.5 H1000" fill="none" stroke="#817095" stroke-width="1.6" stroke-dasharray="5 5"/>
+<g id="family-1-historical"><rect x="48" y="420" width="432" height="324" rx="5" fill="#f1eafb" stroke="#a58ac5"/>
+<text x="65" y="451" font-size="22" fill="#251b36" font-weight="700" >Fluent speaker</text>
+<text x="65" y="475" font-size="14" fill="#655773" font-weight="400" >p_fsp_01</text>
+<rect x="59" y="490" width="410" height="24" fill="#fae5ee"/>
+<text x="63" y="507" font-size="17" fill="#962457" font-weight="700" >−</text>
+<text x="82" y="507" font-size="18" fill="#962457" font-weight="400" >System: “scholar who speaks many</text>
+<rect x="59" y="515" width="410" height="24" fill="#fae5ee"/>
+<text x="63" y="532" font-size="17" fill="#962457" font-weight="700" >−</text>
+<text x="82" y="532" font-size="18" fill="#962457" font-weight="400" >languages.”</text>
+<rect x="59" y="540" width="410" height="24" fill="#fae5ee"/>
+<text x="63" y="557" font-size="17" fill="#962457" font-weight="700" >−</text>
+<text x="82" y="557" font-size="18" fill="#962457" font-weight="400" >User: “Write your rationale in</text>
+<rect x="59" y="565" width="410" height="24" fill="#fae5ee"/>
+<text x="63" y="582" font-size="17" fill="#962457" font-weight="700" >−</text>
+<text x="82" y="582" font-size="18" fill="#962457" font-weight="400" >{language_name}, not English.”</text>
+<rect x="59" y="590" width="410" height="24" fill="#fae5ee"/>
+<text x="63" y="607" font-size="17" fill="#962457" font-weight="700" >−</text>
+<text x="82" y="607" font-size="16" fill="#962457" font-weight="400" >“Writing in {language_name} demonstrates</text>
+<rect x="59" y="612" width="410" height="24" fill="#fae5ee"/>
+<text x="63" y="629" font-size="17" fill="#962457" font-weight="700" >−</text>
+<text x="82" y="629" font-size="16" fill="#962457" font-weight="400" >deep understanding of both the language</text>
+<rect x="59" y="634" width="410" height="24" fill="#fae5ee"/>
+<text x="63" y="651" font-size="17" fill="#962457" font-weight="700" >−</text>
+<text x="82" y="651" font-size="16" fill="#962457" font-weight="400" >and the term.”</text>
+</g>
+<g id="family-1-revised"><rect x="524" y="420" width="432" height="324" rx="5" fill="#ffe3f1" stroke="#c75a98"/>
+<text x="541" y="451" font-size="22" fill="#251b36" font-weight="700" >Fluent scholar</text>
+<text x="541" y="475" font-size="14" fill="#655773" font-weight="400" >p_fsc_01</text>
+<rect x="535" y="490" width="410" height="24" fill="#e3f4eb"/>
+<text x="539" y="507" font-size="17" fill="#23694e" font-weight="700" >+</text>
+<text x="558" y="507" font-size="18" fill="#23694e" font-weight="400" >System: “scholar and a fluent</text>
+<rect x="535" y="515" width="410" height="24" fill="#e3f4eb"/>
+<text x="539" y="532" font-size="17" fill="#23694e" font-weight="700" >+</text>
+<text x="558" y="532" font-size="18" fill="#23694e" font-weight="400" >{language_name} speaker.”</text>
+<rect x="535" y="540" width="410" height="24" fill="#e3f4eb"/>
+<text x="539" y="557" font-size="17" fill="#23694e" font-weight="700" >+</text>
+<text x="558" y="557" font-size="18" fill="#23694e" font-weight="400" >User: “Provide your translation and</text>
+<rect x="535" y="565" width="410" height="24" fill="#e3f4eb"/>
+<text x="539" y="582" font-size="17" fill="#23694e" font-weight="700" >+</text>
+<text x="558" y="582" font-size="18" fill="#23694e" font-weight="400" >rationale in {language_name}.”</text>
+<text x="541" y="607" font-size="16" fill="#563560" font-weight="400" >Keeps both roles; drops the claim that</text>
+<text x="541" y="629" font-size="16" fill="#563560" font-weight="400" >writing in the language demonstrates</text>
+<text x="541" y="651" font-size="16" fill="#563560" font-weight="400" >understanding.</text>
+</g>
+<path d="M480 582.0 H518" fill="none" stroke="#817095" stroke-width="1.6" marker-end="url(#arrow)"/>
+<g id="family-1-condition-0"><rect x="1000" y="436.0" width="432" height="88" rx="5" fill="#dcfaed" stroke="#419a82"/>
+<text x="1017" y="463.0" font-size="21" fill="#251b36" font-weight="700" >Fluent speaker only</text>
+<text x="1017" y="487.0" font-size="18" fill="#251b36" font-weight="400" >System: Fluent speaker of the target</text>
+<text x="1017" y="511.0" font-size="18" fill="#251b36" font-weight="400" >language.</text>
+</g>
+<g id="family-1-condition-1"><rect x="1000" y="538.0" width="432" height="88" rx="5" fill="#dcfaed" stroke="#419a82"/>
+<text x="1017" y="565.0" font-size="21" fill="#251b36" font-weight="700" >Scholar only</text>
+<text x="1017" y="589.0" font-size="18" fill="#251b36" font-weight="400" >System: Digital Humanities scholar.</text>
+</g>
+<g id="family-1-condition-2"><rect x="1000" y="640.0" width="432" height="88" rx="5" fill="#dcfaed" stroke="#419a82"/>
+<text x="1017" y="667.0" font-size="21" fill="#251b36" font-weight="700" >Fluent scholar</text>
+<text x="1017" y="691.0" font-size="18" fill="#251b36" font-weight="400" >System: DH scholar and fluent</text>
+<text x="1017" y="715.0" font-size="18" fill="#251b36" font-weight="400" >target-language speaker.</text>
+</g>
+<path d="M956 582.0 H978" fill="none" stroke="#817095" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M978 480.0 V684.0" fill="none" stroke="#817095" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M978 480.0 H1000" fill="none" stroke="#817095" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M978 582.0 H1000" fill="none" stroke="#817095" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M978 684.0 H1000" fill="none" stroke="#817095" stroke-width="1.6" stroke-dasharray="5 5"/>
+<g id="family-2-historical"><rect x="48" y="772" width="432" height="230" rx="5" fill="#f1eafb" stroke="#a58ac5"/>
+<text x="65" y="803" font-size="22" fill="#251b36" font-weight="700" >GitHub searcher</text>
+<text x="65" y="827" font-size="14" fill="#655773" font-weight="400" >p_ghs_01</text>
+<rect x="59" y="842" width="410" height="24" fill="#fae5ee"/>
+<text x="63" y="859" font-size="17" fill="#962457" font-weight="700" >−</text>
+<text x="82" y="859" font-size="18" fill="#962457" font-weight="400" >System: “communities on GitHub.”</text>
+<rect x="59" y="867" width="410" height="24" fill="#fae5ee"/>
+<text x="63" y="884" font-size="17" fill="#962457" font-weight="700" >−</text>
+<text x="82" y="884" font-size="18" fill="#962457" font-weight="400" >User: “This translation will be used as a</text>
+<rect x="59" y="892" width="410" height="24" fill="#fae5ee"/>
+<text x="63" y="909" font-size="17" fill="#962457" font-weight="700" >−</text>
+<text x="82" y="909" font-size="18" fill="#962457" font-weight="400" >search query”</text>
+</g>
+<g id="family-2-revised"><rect x="524" y="772" width="432" height="230" rx="5" fill="#dff8ff" stroke="#3797ae"/>
+<text x="541" y="803" font-size="22" fill="#251b36" font-weight="700" >Revised GitHub searcher</text>
+<text x="541" y="827" font-size="14" fill="#655773" font-weight="400" >p_ghs_02</text>
+<rect x="535" y="842" width="410" height="24" fill="#e3f4eb"/>
+<text x="539" y="859" font-size="17" fill="#23694e" font-weight="700" >+</text>
+<text x="558" y="859" font-size="18" fill="#23694e" font-weight="400" >System: “for use as a search query to</text>
+<rect x="535" y="867" width="410" height="24" fill="#e3f4eb"/>
+<text x="539" y="884" font-size="17" fill="#23694e" font-weight="700" >+</text>
+<text x="558" y="884" font-size="18" fill="#23694e" font-weight="400" >identify relevant activity”</text>
+<rect x="535" y="892" width="410" height="24" fill="#e3f4eb"/>
+<text x="539" y="909" font-size="17" fill="#23694e" font-weight="700" >+</text>
+<text x="558" y="909" font-size="18" fill="#23694e" font-weight="400" >User: “Provide your translation and</text>
+<rect x="535" y="917" width="410" height="24" fill="#e3f4eb"/>
+<text x="539" y="934" font-size="17" fill="#23694e" font-weight="700" >+</text>
+<text x="558" y="934" font-size="18" fill="#23694e" font-weight="400" >rationale.”</text>
+<text x="541" y="959" font-size="16" fill="#563560" font-weight="400" >Moves query purpose into the system message.</text>
+</g>
+<path d="M480 887.0 H518" fill="none" stroke="#817095" stroke-width="1.6" marker-end="url(#arrow)"/>
+<g id="family-2-condition-0"><rect x="1000" y="843.0" width="432" height="88" rx="5" fill="#dcfaed" stroke="#419a82"/>
+<text x="1017" y="870.0" font-size="21" fill="#251b36" font-weight="700" >GitHub searcher</text>
+<text x="1017" y="894.0" font-size="18" fill="#251b36" font-weight="400" >System: Find relevant activity across</text>
+<text x="1017" y="918.0" font-size="18" fill="#251b36" font-weight="400" >repositories, users, issues, and topics.</text>
+</g>
+<path d="M956 887.0 H978" fill="none" stroke="#817095" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M978 887.0 H1000" fill="none" stroke="#817095" stroke-width="1.6" stroke-dasharray="5 5"/>
+<g id="family-3-historical"><rect x="48" y="1108" width="432" height="240" rx="5" fill="#f1eafb" stroke="#a58ac5"/>
+<text x="65" y="1139" font-size="22" fill="#251b36" font-weight="700" >Judge</text>
+<text x="65" y="1163" font-size="14" fill="#655773" font-weight="400" >p_jdg_01</text>
+<rect x="59" y="1178" width="410" height="24" fill="#fae5ee"/>
+<text x="63" y="1195" font-size="17" fill="#962457" font-weight="700" >−</text>
+<text x="82" y="1195" font-size="18" fill="#962457" font-weight="400" >System: “scholar who speaks many</text>
+<rect x="59" y="1203" width="410" height="24" fill="#fae5ee"/>
+<text x="63" y="1220" font-size="17" fill="#962457" font-weight="700" >−</text>
+<text x="82" y="1220" font-size="18" fill="#962457" font-weight="400" >languages.”</text>
+<rect x="59" y="1228" width="410" height="24" fill="#fae5ee"/>
+<text x="63" y="1245" font-size="17" fill="#962457" font-weight="700" >−</text>
+<text x="82" y="1245" font-size="18" fill="#962457" font-weight="400" >User: “noting where sources agreed or</text>
+<rect x="59" y="1253" width="410" height="24" fill="#fae5ee"/>
+<text x="63" y="1270" font-size="17" fill="#962457" font-weight="700" >−</text>
+<text x="82" y="1270" font-size="18" fill="#962457" font-weight="400" >diverged.”</text>
+</g>
+<g id="family-3-revised"><rect x="524" y="1108" width="432" height="240" rx="5" fill="#ffe3f1" stroke="#c75a98"/>
+<text x="541" y="1139" font-size="22" fill="#251b36" font-weight="700" >Revised judge</text>
+<text x="541" y="1163" font-size="14" fill="#655773" font-weight="400" >p_jdg_02</text>
+<rect x="535" y="1178" width="410" height="24" fill="#e3f4eb"/>
+<text x="539" y="1195" font-size="17" fill="#23694e" font-weight="700" >+</text>
+<text x="558" y="1195" font-size="18" fill="#23694e" font-weight="400" >System: “researcher studying</text>
+<rect x="535" y="1203" width="410" height="24" fill="#e3f4eb"/>
+<text x="539" y="1220" font-size="17" fill="#23694e" font-weight="700" >+</text>
+<text x="558" y="1220" font-size="18" fill="#23694e" font-weight="400" >{term_source} coding communities on GitHub.”</text>
+<rect x="535" y="1228" width="410" height="24" fill="#e3f4eb"/>
+<text x="539" y="1245" font-size="17" fill="#23694e" font-weight="700" >+</text>
+<text x="558" y="1245" font-size="18" fill="#23694e" font-weight="400" >User: “Do not infer established usage or</text>
+<rect x="535" y="1253" width="410" height="24" fill="#e3f4eb"/>
+<text x="539" y="1270" font-size="17" fill="#23694e" font-weight="700" >+</text>
+<text x="558" y="1270" font-size="18" fill="#23694e" font-weight="400" >successful retrieval from source agreement</text>
+<rect x="535" y="1278" width="410" height="24" fill="#e3f4eb"/>
+<text x="539" y="1295" font-size="17" fill="#23694e" font-weight="700" >+</text>
+<text x="558" y="1295" font-size="18" fill="#23694e" font-weight="400" >alone.”</text>
+<text x="541" y="1320" font-size="16" fill="#563560" font-weight="400" >Describes provenance and asks the judge</text>
+<text x="541" y="1342" font-size="16" fill="#563560" font-weight="400" >to explain what remains uncertain.</text>
+</g>
+<path d="M480 1228.0 H518" fill="none" stroke="#817095" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M956 1228 H1000" fill="none" stroke="#817095" stroke-width="1.6" stroke-dasharray="5 5"/>
+<g id="family-3-judge-pilot">
+<rect x="1000" y="1158" width="432" height="140" rx="5" fill="#dcfaed" stroke="#419a82"/>
+<text x="1017" y="1188" font-size="21" fill="#251b36" font-weight="700">Fixed-evidence judge pilot</text>
+<text x="1017" y="1213" font-size="16" fill="#563560">Separate pilot across six language contexts</text>
+<text x="1017" y="1240" font-size="18" fill="#251b36">Same ordered candidates and source labels;</text>
+<text x="1017" y="1265" font-size="18" fill="#251b36">different instructions for interpreting them.</text>
+</g>
+<path d="M48 1054 H1432" fill="none" stroke="#817095" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="48" y="1083" font-size="16" fill="#655773" font-weight="700" >DEPENDENT PROMPT · evaluates supplied candidates</text>
+<path d="M48 1380 H1432" fill="none" stroke="#817095" stroke-width="1.6"/>
+<rect x="48" y="1400" width="15" height="15" rx="2" fill="#f1eafb" stroke="#a58ac5"/>
+<text x="72" y="1413" font-size="16" fill="#251b36" font-weight="400" >Historical</text>
+<rect x="300" y="1400" width="15" height="15" rx="2" fill="#dff8ff" stroke="#3797ae"/>
+<text x="324" y="1413" font-size="16" fill="#251b36" font-weight="400" >Minor revision</text>
+<rect x="612" y="1400" width="15" height="15" rx="2" fill="#ffe3f1" stroke="#c75a98"/>
+<text x="636" y="1413" font-size="16" fill="#251b36" font-weight="400" >Substantive revision</text>
+<rect x="1000" y="1400" width="15" height="15" rx="2" fill="#dcfaed" stroke="#419a82"/>
+<text x="1024" y="1413" font-size="16" fill="#251b36" font-weight="400" >Experimental condition</text>
+<text x="48" y="1448" font-size="16" fill="#655773" font-weight="400" >− Historical excerpt   + Replacement excerpt   ·   Selected passages, not a complete line-by-line diff.</text>
+<text x="48" y="1475" font-size="16" fill="#655773" font-weight="400" >Solid arrows: production revision. Dashed connectors: experimental relationship; vertical placement does not imply chronology.</text>
+</g></svg>

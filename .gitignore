@@ -12,3 +12,5 @@ datasets/metadata_files/cldr-cache/
 docs/
 .vscode/
 .claude/
+
+/html_files/prompt_comparison_data.json

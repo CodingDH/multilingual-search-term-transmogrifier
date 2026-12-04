@@ -137,9 +137,11 @@ def _to_result(model_response, parse_status: ParseStatus) -> ParsedModelResponse
     return ParsedModelResponse(parse_status=parse_status, **values)
 
 
-def parse_model_response(raw_response: str, task_type: str) -> ParsedModelResponse:
+def parse_model_response(raw_response: str | None, task_type: str) -> ParsedModelResponse:
     """Apply exact JSON validation first, then a visibly flagged recovery pass."""
     model = _response_model(task_type)
+    if not isinstance(raw_response, str) or not raw_response.strip():
+        return ParsedModelResponse(parse_status="parse_failure", parse_error="Model response contained no text")
     try:
         return _to_result(
             model.model_validate_json(raw_response.strip()), "strict_parse_success"

@@ -44,16 +44,34 @@ Term-specific data live under `datasets/candidate_terms/{term_slug}/`. A complet
 
 In the future, we might rerun existing experiments to capture changes in generated terminology or model behavior over time. Therefore, candidate-term files are append-preserving historical sources. Each row records `coding_dh_generated_at_utc` and has a unique `transmogrifier_id` derived from its source term, language code, service, prompt condition, model identifier, observation timestamp, and named service output. Two identical visible responses observed at different times therefore remain separate evidence.
 
-To ensure that we can identify the latest observation for a given source term, language, service, and prompt condition, we provide a helper function
-`scripts.candidate_generation.translation_versions.load_translation_versions` with `mode="latest"`; `selected`, `as_of`, and `all_history` support reviewed or longitudinal analysis. The identifier applies to generated candidate
-observations, not to the language registry. Language metadata continues to use `language_code` and `project_language_code` as stable entity keys.
+To ensure that we can identify the latest observation for a given source term, language, service, and prompt condition, we provide a helper function `scripts.candidate_generation.translation_versions.load_translation_versions` with `mode="latest"`; `selected`, `as_of`, and `all_history` support reviewed or longitudinal analysis. The identifier applies to generated candidate observations, not to the language registry. Language metadata continues to use `language_code` and `project_language_code` as stable entity keys.
 
-Review timestamps are separate from generation timestamps. Search-term and
-retrieval-review interfaces write `coding_dh_reviewed_at_utc` only when a
-reviewer confirms or changes a decision. A later revision creates another
-review observation downstream rather than mutating the candidate's generation
-time. Search utilization is not stored as a property of a term; each GitHub
-search execution records when a particular reviewed term was used.
+Review timestamps are separate from generation timestamps. Search-term and retrieval-review interfaces write `coding_dh_reviewed_at_utc` only when a reviewer confirms or changes a decision. A later revision creates another review observation downstream rather than mutating the candidate's generation time. Search utilization is not stored as a property of a term; each GitHub search execution records when a particular reviewed term was used.
+
+## Selecting Prompt Observations
+
+A `prompt_id` identifies a version of the instructions; a `transmogrifier_id` identifies one saved observation. Repeating a prompt can create a new observation without changing the prompt ID.
+
+```mermaid
+flowchart TD
+    A["Choose a source term"] --> B{"Which instructions?"}
+    B -->|Historical DH| H["Original production prompt set"]
+    B -->|Revised DH| R["Revised production prompt set"]
+    B -->|Custom| C["Exact prompt IDs"]
+    H --> P["Filter to the source term and selected prompt IDs"]
+    R --> P
+    C --> P
+    P --> G["Group by prompt ID, service, and language code"]
+    G --> Q{"Which observation?"}
+    Q -->|Current| L["Latest saved observation"]
+    Q -->|Earlier view| T["Latest observation at or before a UTC cutoff"]
+    Q -->|Exact reproduction| S["Pinned checkout or explicit transmogrifier IDs"]
+    L --> O["Retain the selected observation ID and timestamp"]
+    T --> O
+    S --> O
+```
+
+The historical DH set uses `p_min_01`, `p_fsp_01`, `p_ghs_01`, and `p_jdg_01`. The revised set uses `p_min_02`, `p_fsc_01`, `p_ghs_02`, and `p_jdg_02`. Fluent scholar replaces fluent speaker in the revised set. These sets identify instructions, not execution runs. The revised judge can have both pre- and post-repair observations under `p_jdg_02`. The latest analysis view does not substitute an older candidate when the selected observation has no usable output. The [DHQ paper notebooks](public_docs/papers/translation-to-transmogrification/notebooks/README.md) instead use a pinned checkout.
 
 ## Research Outputs
 
@@ -62,6 +80,7 @@ This shared repository supports multiple publications and analyses. Publication-
 | Research output | Status | Documentation |
 | --- | --- | --- |
 | *From Translation to Transmogrification: Exploring Multilingual Metadata and the Limits of AI-Augmented Translation in Digital Humanities* | Forthcoming article | [Translation to Transmogrification](public_docs/papers/translation-to-transmogrification/README.md) |
+| *From Defining to Prompting Digital Humanities* | DH2027 submission | [DH2027 paper materials](public_docs/papers/dh2027/README.md) |
 | Comparative analysis of multilingual translation and rationale embeddings | In development | [Multilingual translation embeddings](public_docs/papers/multilingual-translation-embeddings/README.md) |
 
 ## Documentation

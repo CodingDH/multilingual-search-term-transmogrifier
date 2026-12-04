@@ -2,15 +2,23 @@
 
 This directory isolates controlled candidate-generation and definition repetitions from canonical pipeline output under `datasets/candidate_terms/`. Experimental observations must not participate in routine latest-version selection.
 
-The experiment-specific analysis is [`notebooks/01_experiment_analysis.ipynb`](notebooks/01_experiment_analysis.ipynb). One `experiment_id` identifies the study; models and repetitions accumulate within that experiment without separate pilot or batch labels. The notebook keeps model identity visible throughout staged normalization, descriptive length measures, lexical similarity, local text-reuse alignment, masking, and semantic analysis. Masked and unmasked TF-IDF comparisons use one vocabulary and set of inverse-document-frequency weights. Fightin' Words and Dunning log-likelihood are reserved for adequately repeated aggregated corpora rather than interpreted as pairwise similarity. Shared pipeline notebooks remain in the repository-level `notebooks/` directory.
+The notebooks follow the paper’s analytical order, not execution chronology:
 
-Build the multilingual embedding comparison from the locally cached model:
+1. [Prompt Version Comparisons: genealogy and production revisions](notebooks/01_Prompt_Version_Comparisons.ipynb)
+2. [Repeatability and Prompt Sensitivity: within-role and between-role variation](notebooks/02_Repeatability_and_Prompt_Sensitivity.ipynb)
+3. [From Translating to Defining DH: matched rationales, then generated definitions versus Heppler](notebooks/04_From_Translating_to_Defining_DH.ipynb)
+
+The [Production Judge Pilot](notebooks/03_Production_Judge_Pilot.ipynb) supports Experiment 1; it is not a fourth paper experiment.
+
+One `experiment_id` identifies the study; models and repetitions accumulate within that experiment without separate pilot or batch labels. The repeatability notebook keeps model identity visible throughout staged normalization, descriptive length measures, lexical similarity, local text-reuse alignment, masking, and semantic analysis. Masked and unmasked TF-IDF comparisons use one vocabulary and set of inverse-document-frequency weights. Fightin' Words and Dunning log-likelihood are reserved for adequately repeated aggregated corpora rather than interpreted as pairwise similarity. Shared pipeline notebooks remain in the repository-level `notebooks/` directory.
+
+Build the English-target embedding comparison from the locally cached multilingual model:
 
 ```bash
 python -m scripts.experiments.dh_definitional_variability.build_embedding_analysis
 ```
 
-The script compares matched translation and definition rationales, then locates each rationale's nearest definitions in `datasets/dayofquotes_full.csv`. It writes vectors, row metadata, nearest-neighbor tables, summary similarities, truncation flags, and model provenance under `datasets/derived/embeddings/`. Existing derived artifacts are preserved unless `--force` is supplied explicitly.
+The script embeds only English-target rationales, compares matched translation and definition rationales, and locates each rationale's nearest definitions in `datasets/dayofquotes_full.csv`. It writes vectors, row metadata, nearest-neighbor tables, summary similarities, truncation flags, and model provenance under `datasets/derived/embeddings/`. Add `--force` to replace older artifacts that included French-target rows. The original experiment outputs remain unchanged.
 
 Preview the complete experiment without writing files:
 

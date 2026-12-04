@@ -1,0 +1,4 @@
+error_observation_id,error_service,coding_dh_generated_at_utc,error_date,error_url,status_code,error_message,term_source,language_code
+err_9b57b4b4d365be067829,pipeline_errors,2026-11-26T02:48:03.216091Z,2026-11-26,"Llama translation failed: Invalid value '<ArrowStringArray>
+['Déááèé èçèáàèé']
+Length: 1, dtype: str' for dtype 'float64'",500,,Llama,

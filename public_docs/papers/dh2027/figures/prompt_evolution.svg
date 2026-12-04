@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1220" viewBox="0 0 1480 1220" role="img" aria-labelledby="title desc">
+  <title id="title">Evolution of prompting practices in Coding DH</title>
+  <desc id="desc">Historical and revised production prompts alongside experimental conditions. A divider separates the judge, which consumes candidate evidence, from independent prompts.</desc>
+  <rect width="1480" height="1220" fill="white" />
+  <text x="48" y="57" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#251b36">Evolution of prompting practices in Coding DH</text>
+  <text x="48" y="110" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#251b36">Historical prompts</text>
+  <text x="524" y="110" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#251b36">Revised production</text>
+  <text x="1000" y="110" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#251b36">Experimental conditions</text>
+  <path d="M48 827 H1432" fill="none" stroke="#817095" stroke-width="2" stroke-dasharray="7 6" />
+  <text x="48" y="817" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#251b36">Dependent prompt: evaluates supplied candidates</text>
+  <path d="M480 235.0 H524" fill="none" stroke="#817095" stroke-width="2" />
+  <path d="M956 235.0 H978" fill="none" stroke="#817095" stroke-width="2" stroke-dasharray="5 4" />
+  <path d="M978 235.0 V235.0" fill="none" stroke="#817095" stroke-width="2" stroke-dasharray="5 4" />
+  <path d="M978 235.0 H1000" fill="none" stroke="#817095" stroke-width="2" stroke-dasharray="5 4" />
+  <rect x="1000" y="191.0" width="432" height="88" rx="8" fill="#dcfaed" stroke="#419a82" stroke-width="1.5" />
+  <text x="1017" y="218.0" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#251b36">Minimal</text>
+  <text x="1017" y="244.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">User: Explicit rationale request; no system</text>
+  <text x="1017" y="267.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">role.</text>
+  <rect x="48" y="155.0" width="432" height="160" rx="8" fill="#f1eafb" stroke="#a58ac5" stroke-width="1.5" />
+  <text x="65" y="185.0" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#251b36">Minimal</text>
+  <text x="65" y="208.0" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#251b36">p_min_01</text>
+  <text x="65" y="235.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">System: No system message</text>
+  <text x="65" y="262.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">User: “Reply in JSON:”</text>
+  <rect x="524" y="155.0" width="432" height="173" rx="8" fill="#dff8ff" stroke="#3797ae" stroke-width="1.5" />
+  <text x="541" y="185.0" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#251b36">Revised minimal</text>
+  <text x="541" y="208.0" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#251b36">p_min_02</text>
+  <text x="541" y="235.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">System: No system message</text>
+  <text x="541" y="262.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">User: “Provide your translation and</text>
+  <text x="541" y="285.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">rationale.”</text>
+  <path d="M480 476.0 H524" fill="none" stroke="#817095" stroke-width="2" />
+  <path d="M956 476.0 H978" fill="none" stroke="#817095" stroke-width="2" stroke-dasharray="5 4" />
+  <path d="M978 379.0 V573.0" fill="none" stroke="#817095" stroke-width="2" stroke-dasharray="5 4" />
+  <path d="M978 379.0 H1000" fill="none" stroke="#817095" stroke-width="2" stroke-dasharray="5 4" />
+  <rect x="1000" y="335.0" width="432" height="88" rx="8" fill="#dcfaed" stroke="#419a82" stroke-width="1.5" />
+  <text x="1017" y="362.0" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#251b36">Fluent speaker only</text>
+  <text x="1017" y="388.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">System: Fluent speaker of the target</text>
+  <text x="1017" y="411.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">language.</text>
+  <path d="M978 476.0 H1000" fill="none" stroke="#817095" stroke-width="2" stroke-dasharray="5 4" />
+  <rect x="1000" y="432.0" width="432" height="88" rx="8" fill="#dcfaed" stroke="#419a82" stroke-width="1.5" />
+  <text x="1017" y="459.0" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#251b36">Scholar only</text>
+  <text x="1017" y="485.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">System: Digital Humanities scholar.</text>
+  <path d="M978 573.0 H1000" fill="none" stroke="#817095" stroke-width="2" stroke-dasharray="5 4" />
+  <rect x="1000" y="529.0" width="432" height="88" rx="8" fill="#dcfaed" stroke="#419a82" stroke-width="1.5" />
+  <text x="1017" y="556.0" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#251b36">Fluent scholar</text>
+  <text x="1017" y="582.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">System: DH scholar and fluent</text>
+  <text x="1017" y="605.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">target-language speaker.</text>
+  <rect x="48" y="382.0" width="432" height="239" rx="8" fill="#f1eafb" stroke="#a58ac5" stroke-width="1.5" />
+  <text x="65" y="412.0" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#251b36">Fluent speaker</text>
+  <text x="65" y="435.0" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#251b36">p_fsp_01</text>
+  <text x="65" y="462.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">System: “scholar who speaks many</text>
+  <text x="65" y="485.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">languages.”</text>
+  <text x="65" y="512.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">User: “Write your rationale in</text>
+  <text x="65" y="535.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">{language_name}, not English.”</text>
+  <rect x="524" y="382.0" width="432" height="239" rx="8" fill="#ffe3f1" stroke="#c75a98" stroke-width="1.5" />
+  <text x="541" y="412.0" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#251b36">Fluent scholar</text>
+  <text x="541" y="435.0" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#251b36">p_fsc_01</text>
+  <text x="541" y="462.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">System: “scholar and a fluent</text>
+  <text x="541" y="485.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">{language_name} speaker.”</text>
+  <text x="541" y="512.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">User: “Provide your translation and</text>
+  <text x="541" y="535.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">rationale in {language_name}.”</text>
+  <path d="M480 717.0 H524" fill="none" stroke="#817095" stroke-width="2" />
+  <path d="M956 717.0 H978" fill="none" stroke="#817095" stroke-width="2" stroke-dasharray="5 4" />
+  <path d="M978 717.0 V717.0" fill="none" stroke="#817095" stroke-width="2" stroke-dasharray="5 4" />
+  <path d="M978 717.0 H1000" fill="none" stroke="#817095" stroke-width="2" stroke-dasharray="5 4" />
+  <rect x="1000" y="673.0" width="432" height="88" rx="8" fill="#dcfaed" stroke="#419a82" stroke-width="1.5" />
+  <text x="1017" y="700.0" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#251b36">GitHub searcher</text>
+  <text x="1017" y="726.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">System: Find relevant activity across</text>
+  <text x="1017" y="749.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">repositories, users, issues, and topics.</text>
+  <rect x="48" y="637.0" width="432" height="160" rx="8" fill="#f1eafb" stroke="#a58ac5" stroke-width="1.5" />
+  <text x="65" y="667.0" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#251b36">GitHub searcher</text>
+  <text x="65" y="690.0" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#251b36">p_ghs_01</text>
+  <text x="65" y="717.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">System: “communities on GitHub.”</text>
+  <text x="65" y="744.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">User: “This translation will be used as a</text>
+  <text x="65" y="767.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">search query”</text>
+  <rect x="524" y="637.0" width="432" height="181" rx="8" fill="#dff8ff" stroke="#3797ae" stroke-width="1.5" />
+  <text x="541" y="667.0" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#251b36">Revised GitHub searcher</text>
+  <text x="541" y="690.0" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#251b36">p_ghs_02</text>
+  <text x="541" y="717.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">System: “for use as a search query to</text>
+  <text x="541" y="740.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">identify relevant activity”</text>
+  <text x="541" y="767.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">User: “Provide your translation and</text>
+  <text x="541" y="790.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">rationale.”</text>
+  <path d="M480 998.0 H524" fill="none" stroke="#817095" stroke-width="2" />
+  <path d="M956 998.0 H978" fill="none" stroke="#817095" stroke-width="2" stroke-dasharray="5 4" />
+  <path d="M978 901.0 V1095.0" fill="none" stroke="#817095" stroke-width="2" stroke-dasharray="5 4" />
+  <path d="M978 901.0 H1000" fill="none" stroke="#817095" stroke-width="2" stroke-dasharray="5 4" />
+  <rect x="1000" y="857.0" width="432" height="88" rx="8" fill="#dcfaed" stroke="#419a82" stroke-width="1.5" />
+  <text x="1017" y="884.0" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#251b36">Labels only</text>
+  <text x="1017" y="910.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">Candidate list with source names.</text>
+  <path d="M978 998.0 H1000" fill="none" stroke="#817095" stroke-width="2" stroke-dasharray="5 4" />
+  <rect x="1000" y="954.0" width="432" height="88" rx="8" fill="#dcfaed" stroke="#419a82" stroke-width="1.5" />
+  <text x="1017" y="981.0" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#251b36">Initial source descriptions</text>
+  <text x="1017" y="1007.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">Same candidates, with descriptions of the</text>
+  <text x="1017" y="1030.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">sources.</text>
+  <path d="M978 1095.0 H1000" fill="none" stroke="#817095" stroke-width="2" stroke-dasharray="5 4" />
+  <rect x="1000" y="1051.0" width="432" height="88" rx="8" fill="#dcfaed" stroke="#419a82" stroke-width="1.5" />
+  <text x="1017" y="1078.0" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#251b36">Revised label descriptions</text>
+  <text x="1017" y="1104.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">Adds explicit limits on what agreement and</text>
+  <text x="1017" y="1127.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">query framing can establish.</text>
+  <rect x="48" y="904.0" width="432" height="188" rx="8" fill="#f1eafb" stroke="#a58ac5" stroke-width="1.5" />
+  <text x="65" y="934.0" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#251b36">Judge</text>
+  <text x="65" y="957.0" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#251b36">p_jdg_01</text>
+  <text x="65" y="984.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">System: “scholar who speaks many</text>
+  <text x="65" y="1007.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">languages.”</text>
+  <text x="65" y="1034.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">User: “noting where sources agreed or</text>
+  <text x="65" y="1057.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">diverged.”</text>
+  <rect x="524" y="904.0" width="432" height="218" rx="8" fill="#ffe3f1" stroke="#c75a98" stroke-width="1.5" />
+  <text x="541" y="934.0" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#251b36">Revised judge</text>
+  <text x="541" y="957.0" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#251b36">p_jdg_02</text>
+  <text x="541" y="978" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">System: “researcher studying</text>
+  <text x="541" y="1011.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">User: “Do not infer established usage or</text>
+  <text x="541" y="1034.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">successful retrieval from source agreement</text>
+  <text x="541" y="1057.0" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#251b36">alone.”</text>
+  <rect x="48" y="1171" width="24" height="24" rx="8" fill="#f1eafb" stroke="#a58ac5" stroke-width="1.5" />
+  <text x="82" y="1190" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#251b36">Historical</text>
+  <rect x="275" y="1171" width="24" height="24" rx="8" fill="#dff8ff" stroke="#3797ae" stroke-width="1.5" />
+  <text x="309" y="1190" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#251b36">Minor revision</text>
+  <rect x="560" y="1171" width="24" height="24" rx="8" fill="#ffe3f1" stroke="#c75a98" stroke-width="1.5" />
+  <text x="594" y="1190" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#251b36">Substantive revision</text>
+  <rect x="898" y="1171" width="24" height="24" rx="8" fill="#dcfaed" stroke="#419a82" stroke-width="1.5" />
+  <text x="932" y="1190" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#251b36">Experimental condition</text>
+  <text x="541" y="312" font-family="Arial, sans-serif" font-size="17" fill="#563560">Clarifies the request and JSON format.</text>
+  <text x="65" y="562" font-family="Arial, sans-serif" font-size="17" fill="#962457">“Writing in {language_name} demonstrates</text>
+  <text x="65" y="583" font-family="Arial, sans-serif" font-size="17" fill="#962457">deep understanding of both the language</text>
+  <text x="65" y="604" font-family="Arial, sans-serif" font-size="17" fill="#962457">and the term.”</text>
+  <text x="541" y="568" font-family="Arial, sans-serif" font-size="17" fill="#563560">Keeps both roles; drops the claim that</text>
+  <text x="541" y="589" font-family="Arial, sans-serif" font-size="17" fill="#563560">writing in the language demonstrates</text>
+  <text x="541" y="610" font-family="Arial, sans-serif" font-size="17" fill="#563560">understanding.</text>
+  <text x="541" y="813" font-family="Arial, sans-serif" font-size="17" fill="#563560">Moves query purpose into the system message.</text>
+  <text x="541" y="1000" font-family="Arial, sans-serif" font-size="18" fill="#251b36">{term_source} coding communities on GitHub.”</text>
+  <text x="541" y="1085" font-family="Arial, sans-serif" font-size="17" fill="#563560">Describes provenance and asks the judge</text>
+  <text x="541" y="1106" font-family="Arial, sans-serif" font-size="17" fill="#563560">to explain what remains uncertain.</text>
+</svg>

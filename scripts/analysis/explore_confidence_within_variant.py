@@ -46,7 +46,11 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
 from scripts.utils import get_data_directory_path, get_language_family, read_csv_file
 from scripts.review.apply_review_filters import enforce_translation_rationale_pairing
 from scripts.analysis.compare_translations import analyze_differences
-from scripts.candidate_generation.translation_versions import load_translation_versions
+from scripts.candidate_generation.translation_versions import (
+    load_prompt_service_versions,
+    load_translation_versions,
+    select_translation_versions,
+)
 
 console = Console()
 
@@ -173,17 +177,58 @@ def score_row_confidence(
     }
 
 
+DH_HISTORICAL_PROMPT_IDS = {
+    "minimal": "p_min_01",
+    "fluent_speaker": "p_fsp_01",
+    "github_searcher": "p_ghs_01",
+    "judge": "p_jdg_01",
+}
+
+
+DH_PROMPT_SETS = {
+    "historical": DH_HISTORICAL_PROMPT_IDS,
+    "revised": {
+        "minimal": "p_min_02",
+        "fluent_scholar": "p_fsc_01",
+        "github_searcher": "p_ghs_02",
+        "judge": "p_jdg_02",
+    },
+}
+
+
+def resolve_analysis_prompts(variants, *, prompt_set=None, prompt_ids=None):
+    """Return role/ID pairs from a named set, explicit IDs, or legacy roles."""
+    from scripts.candidate_generation.prompt_registry import get_prompt_record
+
+    if prompt_set is not None and prompt_ids is not None:
+        raise ValueError("Choose a prompt set or explicit prompt IDs, not both.")
+    if prompt_set is not None:
+        if prompt_set not in DH_PROMPT_SETS:
+            raise ValueError(f"Unknown DH prompt set: {prompt_set!r}")
+        return list(DH_PROMPT_SETS[prompt_set].items())
+    if prompt_ids is not None:
+        if not prompt_ids:
+            raise ValueError("Provide at least one prompt ID.")
+        selected = [(get_prompt_record(pid)["prompt_variant"], pid) for pid in prompt_ids]
+        if len({role for role, _ in selected}) != len(selected):
+            raise ValueError("Choose one prompt ID per role; compare versions in separate evaluations.")
+        return selected
+    return [(role, None) for role in variants]
+
+
 def load_variant_df(
     data_directory_path: str,
     term_slug: str,
     variant: str,
+    *,
+    prompt_id: str | None = None,
+    as_of: str | pd.Timestamp | None = None,
+    observation_ids: list[str] | None = None,
 ) -> Optional[pd.DataFrame]:
     """
     Build the full per-variant DataFrame by merging per-service files.
 
-    Loads all direct_services/ and prompt_services/ files whose names contain
-    the variant name (for prompt services) or are variant-invariant (for direct
-    services), then merges them on (language_code, term_source).
+    Loads prompt-invariant direct services and one immutable prompt condition per LLM, then merges on (language_code, term_source). Existing Digital Humanities analyses default to the historical prompt IDs.
 
     Before returning, ``enforce_translation_rationale_pairing`` is applied so
     that every LLM service column pair (``{svc}_translated_term`` /
@@ -199,12 +244,34 @@ def load_variant_df(
     data_directory_path : str
     term_slug : str
     variant : str
+    prompt_id : str, optional
+        Explicit registry ID for the requested role, overriding the historical default. A role with multiple observed IDs requires explicit selection.
+
+    as_of : str or Timestamp, optional
+        UTC cutoff for selecting observations, including direct-service observations.
+    observation_ids : list of str, optional
+        Exact LLM observation IDs for an explicit prompt. Direct services remain latest.
 
     Returns
     -------
     pd.DataFrame with all available services merged together for this
     term/variant, or None if no data found.
     """
+    from scripts.candidate_generation.prompt_registry import get_prompt_record
+
+    if as_of is not None and observation_ids is not None:
+        raise ValueError("Choose a cutoff or exact observation IDs, not both.")
+    if observation_ids is not None:
+        if not prompt_id or not observation_ids:
+            raise ValueError("Exact observation selection requires a prompt ID and at least one observation ID.")
+        requested = set(observation_ids)
+    else:
+        requested = None
+    if prompt_id is None and term_slug == "digital_humanities":
+        prompt_id = DH_HISTORICAL_PROMPT_IDS.get(variant)
+    if prompt_id is not None and get_prompt_record(prompt_id)["prompt_variant"] != variant:
+        raise ValueError(f"Prompt {prompt_id!r} does not belong to role {variant!r}")
+
     term_dir = os.path.join(
         data_directory_path, 'candidate_terms', term_slug
     )
@@ -213,7 +280,7 @@ def load_variant_df(
 
     def _load(path: str) -> Optional[pd.DataFrame]:
         try:
-            return load_translation_versions(path, mode="latest")
+            return load_translation_versions(path, mode="as_of" if as_of is not None else "latest", as_of=as_of)
         except Exception as e:
             console.print(f"  ⚠ Could not load {path}: {e}", style="dim yellow")
             return None
@@ -228,15 +295,48 @@ def load_variant_df(
                 if df is not None:
                     frames.append(df)
 
-    # Prompt services — load only files that match this variant
+    # Prompt services store all prompt conditions together and are filtered
+    # through registry-derived prompt metadata at read time.
     prompt_dir = os.path.join(term_dir, 'prompt_services')
+    observed_ids = set()
+    found_observations = set()
     if os.path.isdir(prompt_dir):
-        for fname in sorted(os.listdir(prompt_dir)):
-            if fname.endswith('.csv') and variant in fname:
-                df = _load(os.path.join(prompt_dir, fname))
-                if df is not None:
-                    frames.append(df)
+        for service in LLM_SERVICES:
+            fname = f'{service}_translations.csv'
+            if not os.path.exists(os.path.join(prompt_dir, fname)):
+                continue
+            try:
+                df = load_prompt_service_versions(
+                    prompt_dir, service, mode='all_history', prompt_variant=variant, prompt_id=prompt_id
+                )
+            except Exception as exc:
+                if prompt_id is not None or as_of is not None:
+                    raise ValueError(f"Could not load selected observations from {fname}") from exc
+                console.print(f"  ⚠ Could not load {fname}: {exc}", style="dim yellow")
+                continue
+            if requested is not None:
+                df = df.loc[df["transmogrifier_id"].isin(requested)].copy()
+                found_observations.update(df["transmogrifier_id"])
+            else:
+                df = select_translation_versions(
+                    df, mode="as_of" if as_of is not None else "latest", as_of=as_of
+                )
+            if df.empty:
+                continue
+            observed_ids.update(df["prompt_id"].dropna().unique())
+            if len(observed_ids) > 1:
+                raise ValueError(f"Multiple prompt IDs for {variant!r}: {sorted(observed_ids)}. Pass prompt_id explicitly.")
+            if df.duplicated(join_cols).any():
+                raise ValueError(f"Duplicate analysis keys in {fname} for {variant!r}")
+            df = df.rename(columns={key: f"{service}_{key}" for key in (
+                "prompt_id", "prompt_variant", "prompt_version", "transmogrifier_id",
+                "model_identifier", "coding_dh_generated_at_utc",
+            )})
+            frames.append(df)
 
+    if requested is not None and requested != found_observations:
+        missing = sorted(requested - found_observations)
+        raise ValueError(f"Observation IDs not found for prompt {prompt_id!r}: {missing}")
     if not frames:
         return None
 
@@ -382,6 +482,10 @@ def run_confidence_evaluation(
     target_terms: List[str],
     variants: List[str] = ALL_VARIANTS,
     output_dir: Optional[str] = None,
+    *,
+    prompt_set: str | None = None,
+    prompt_ids: list[str] | None = None,
+    as_of: str | pd.Timestamp | None = None,
 ) -> Tuple[pd.DataFrame, pd.DataFrame]:
     """
     Run confidence scoring for all term/variant combinations.
@@ -407,12 +511,18 @@ def run_confidence_evaluation(
     all_scored = []
     summaries = []
 
+    if prompt_set is not None and any(t.strip().casefold() != "digital humanities" for t in target_terms):
+        raise ValueError("Named historical and revised sets apply only to Digital Humanities.")
+    if (prompt_set is not None or prompt_ids is not None or as_of is not None) and output_dir is None:
+        raise ValueError("Provide a separate output_dir for an explicit observation selection.")
+    selections = resolve_analysis_prompts(variants, prompt_set=prompt_set, prompt_ids=prompt_ids)
+
     for term in target_terms:
         term_slug = term.lower().replace(' ', '_')
         console.print(f"\n📊 Scoring: {term}", style="bold cyan")
 
-        for variant in variants:
-            df = load_variant_df(data_directory_path, term_slug, variant)
+        for variant, prompt_id in selections:
+            df = load_variant_df(data_directory_path, term_slug, variant, prompt_id=prompt_id, as_of=as_of)
             if df is None:
                 console.print(f"  ⚠ No data for variant '{variant}' — skipping", style="dim yellow")
                 continue
@@ -488,6 +598,10 @@ def main():
         '--output-dir', default=None,
         help='Output directory (default: data_dir/candidate_terms/{term}/evaluation/)'
     )
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument('--prompt-set', choices=('historical', 'revised'))
+    selection.add_argument('--prompt-ids', nargs='+', help='One registry ID per prompt role')
+    parser.add_argument('--as-of', help='Select the latest observation at or before this UTC timestamp')
     args = parser.parse_args()
 
     data_dir = get_data_directory_path()
@@ -496,6 +610,9 @@ def main():
         target_terms=args.term,
         variants=args.variants,
         output_dir=args.output_dir,
+        prompt_set=args.prompt_set,
+        prompt_ids=args.prompt_ids,
+        as_of=args.as_of,
     )
 
 

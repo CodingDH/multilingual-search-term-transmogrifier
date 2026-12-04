@@ -194,3 +194,7 @@ Rebuilding the queue preserves decisions from that reviewed file by normalized s
 
 - These tools rely on browser-side JavaScript and `localStorage`. If a page seems to remember stale decisions, clear the page's local storage or reload the saved CSV explicitly.
 - Keep downloaded filenames exact where possible. Several scripts look for the reviewed filenames listed above.
+
+## Prompt Comparison Explorer
+
+[Prompt Comparison Explorer](prompt_comparison_explorer.md) compares saved historical and revised DH outputs without changing review decisions. Regenerate its local JSON with `python -m scripts.review.export_prompt_comparison`.

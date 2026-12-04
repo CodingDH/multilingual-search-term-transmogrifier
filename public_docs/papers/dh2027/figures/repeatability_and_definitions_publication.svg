@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="790" viewBox="0 0 1480 790" role="img" aria-labelledby="title desc">
+<title id="title">Repeatability and definition experiments</title>
+<desc id="desc">The same English and French design yields 400 candidate-generation observations and 400 definition observations. English-target rationales are paired across tasks, while English-target definitions are compared separately with 791 historical Day of DH definitions.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#817095"/></marker></defs>
+<rect width="1480" height="790" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#251b36">
+<text x="48" y="58" font-size="33" font-weight="700">Repeatability and definition experiments</text>
+<rect x="48" y="90" width="1384" height="112" rx="8" fill="#f1eafb" stroke="#a58ac5" stroke-width="2"/>
+<text x="70" y="125" font-size="25" font-weight="700">Shared design: “Digital Humanities”</text>
+<text x="70" y="156" font-size="22" font-weight="400">2 target languages (English and French) × 5 prompt roles × 8 LLMs × 5 repetitions per task</text>
+<text x="70" y="183" font-size="19" font-weight="400">Minimal · Fluent speaker only · Scholar only · Fluent scholar · GitHub searcher</text>
+<path d="M382 202 V247" fill="none" stroke="#817095" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1098 202 V247" fill="none" stroke="#817095" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="48" y="250" width="668" height="147" rx="8" fill="#dff8ff" stroke="#3797ae" stroke-width="2"/>
+<rect x="764" y="250" width="668" height="147" rx="8" fill="#ffe3f1" stroke="#c75a98" stroke-width="2"/>
+<text x="70" y="285" font-size="26" font-weight="700">1. Repeatability and stability</text>
+<text x="70" y="324" font-size="23" font-weight="700">400 candidate-generation observations</text>
+<text x="70" y="354" font-size="21" font-weight="400">Candidate terms and their rationales</text>
+<text x="70" y="382" font-size="20" font-weight="400">Compare repetitions within roles and outputs across roles.</text>
+<text x="786" y="285" font-size="26" font-weight="700">2. From translating to defining DH</text>
+<text x="786" y="324" font-size="23" font-weight="700">400 definition observations</text>
+<text x="786" y="354" font-size="21" font-weight="400">Generated definitions and their rationales</text>
+<text x="786" y="382" font-size="20" font-weight="400">Adapt the five prompt roles to ask for definitions.</text>
+<path d="M300 397 V460" fill="none" stroke="#817095" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M890 397 V429 H492 V460" fill="none" stroke="#817095" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="48" y="463" width="668" height="204" rx="8" fill="#f1eafb" stroke="#a58ac5" stroke-width="2"/>
+<text x="70" y="499" font-size="25" font-weight="700">Compare rationales across tasks</text>
+<text x="70" y="538" font-size="22" font-weight="400">Translation rationale ↔ definition rationale</text>
+<text x="70" y="576" font-size="21" font-weight="400">English-target observations matched by model,</text>
+<text x="70" y="605" font-size="21" font-weight="400">prompt role, and repetition.</text>
+<text x="70" y="643" font-size="20" font-weight="400">What does asking for a definition make explicit?</text>
+<path d="M1110 397 V460" fill="none" stroke="#817095" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="764" y="463" width="668" height="204" rx="8" fill="#dcfaed" stroke="#419a82" stroke-width="2"/>
+<text x="786" y="499" font-size="25" font-weight="700">Situate generated definitions historically</text>
+<text x="786" y="538" font-size="22" font-weight="400">English-target definition ↔ Day of DH definition</text>
+<text x="786" y="576" font-size="21" font-weight="400">791 English-language definitions in Heppler’s</text>
+<text x="786" y="605" font-size="21" font-weight="400">historical corpus (2009–2014).</text>
+<text x="786" y="643" font-size="20" font-weight="400">Compare the definitions themselves, not their rationales.</text>
+<text x="48" y="729" font-size="19" font-weight="400">Counts refer to successful independent observations. Judge runs are not included.</text>
+</g>
+</svg>

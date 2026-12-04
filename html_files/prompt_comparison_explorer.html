@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt Comparison Explorer</title>
+<style>
+  
+  :root {
+    --bg:      #f5f8ff;
+    --surface: #ffffff;
+    --surface2:#eef2ff;
+    --border:  #c8d4f0;
+    --text:    #0f1833;
+    --muted:   #566490;
+    --accent:  #1a56db;   /* blue — primary interactive */
+    --accent2: #6b30cc;   /* purple */
+    --accent3: #007a9e;   /* teal */
+    --REVIEW_HIGH: #c0180c;
+    --REVIEW_MED:  #c07000;
+    --CLEAN:       #007a50;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, #c8d4f018 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, #c8d4f010 40px);
+  }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, #eef2ff 0%, #f0ebff 100%);
+    border-bottom: 2px solid var(--accent);
+    box-shadow: 0 2px 12px #1a56db20;
+    padding: 16px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; position: sticky; top: 0; z-index: 100;
+  }
+  header h1 {
+    font-size: 18px; font-weight: 700; white-space: nowrap;
+    background: linear-gradient(90deg, #1a56db, #6b30cc, #007a9e);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    text-shadow: none;
+  }
+  .header-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+  .stat-pill { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 3px 12px; font-size: 12px; color: var(--muted); }
+  .stat-pill span { color: var(--text); font-weight: 600; }
+
+  /* ── Controls bar ── */
+  #controls { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  #controls label { font-size: 12px; color: var(--muted); }
+  #controls input[type=file] { display: none; }
+  .btn {
+    background: linear-gradient(135deg, #1a56db, #6b30cc);
+    color: #fff; border: none; border-radius: 6px; padding: 7px 14px;
+    font-size: 13px; cursor: pointer; font-weight: 600;
+    transition: opacity .15s, box-shadow .15s;
+    box-shadow: 0 2px 8px #1a56db30;
+  }
+  .btn:hover { opacity: .9; box-shadow: 0 4px 14px #1a56db50; }
+  .btn-ghost {
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow: none;
+  }
+  .btn-ghost:hover { border-color: var(--accent2); color: var(--accent2); box-shadow: 0 2px 8px #6b30cc20; }
+  .btn-sm { padding: 4px 10px; font-size: 12px; }
+  #search-input {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; color: var(--text); padding: 6px 12px; font-size: 13px; width: 220px;
+  }
+  #search-input:focus { outline: none; border-color: var(--accent2); box-shadow: 0 0 0 3px #6b30cc15; }
+  select {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; color: var(--text); padding: 6px 10px; font-size: 13px; cursor: pointer;
+  }
+  select:focus { outline: none; border-color: var(--accent2); }
+  .sep { width: 1px; height: 28px; background: var(--border); }
+
+  /* ── Layout ── */
+  #app { display: flex; height: calc(100vh - 116px); overflow: hidden; }
+  #sidebar { width: 260px; flex-shrink: 0; overflow-y: auto; border-right: 1px solid var(--border); background: var(--surface); }
+  #main { flex: 1; overflow-y: auto; padding: 20px 24px; }
+
+  /* ── Sidebar nav ── */
+  .sidebar-header {
+    padding: 12px 16px; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0; color: var(--accent2); border-bottom: 1px solid var(--border);
+  }
+  .nav-item { padding: 9px 16px; cursor: pointer; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; transition: background .1s; }
+  .nav-item:hover { background: var(--surface2); }
+  .nav-item.active { background: #eef2ff; border-left: 3px solid var(--accent); padding-left: 13px; }
+  .nav-lang { font-weight: 600; font-size: 13px; }
+  .nav-code { font-size: 11px; color: var(--muted); background: var(--bg); padding: 1px 5px; border-radius: 4px; font-family: monospace; }
+  .nav-badge { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 10px; margin-left: auto; flex-shrink: 0; }
+  .nav-check { font-size: 13px; color: var(--accent); margin-left: 4px; }
+  .nav-new { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 10px; background: #ecfdf5; color: #059669; border: 1px solid #6ee7b7; flex-shrink: 0; }
+  .new-date-pill { font-size: 11px; color: #059669; background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 4px; padding: 1px 7px; font-weight: 600; display: inline-block; margin-left: 6px; vertical-align: middle; }
+  .nav-divider {
+    padding: 4px 16px; font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0; color: var(--accent3); background: var(--surface2);
+    border-bottom: 1px solid var(--border); border-top: 1px solid var(--border);
+  }
+  /* ── Card ── */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
+  .card-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+  .lang-title { font-size: 22px; font-weight: 700; color: var(--text); }
+  .lang-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .tier-badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; white-space: nowrap; }
+  .card-section { margin-bottom: 16px; }
+  .section-label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0;
+    color: var(--accent3); margin-bottom: 8px;
+  }
+
+  /* ── Flag detail rows ── */
+  .flag-detail { background: var(--surface2); border-radius: 6px; padding: 8px 12px; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .flag-detail strong { color: var(--text); }
+
+  /* ── Cluster panel ── */
+  .cluster-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .cluster-panel-header { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .cluster-row { display: grid; grid-template-columns: 10px 1fr auto auto auto auto; align-items: center; gap: 10px; padding: 9px 14px; cursor: pointer; border-bottom: 1px solid var(--border); transition: background .12s; border-left: 3px solid transparent; }
+  .cluster-row:last-child { border-bottom: none; }
+  .cluster-row:hover { background: var(--surface2); }
+  .cluster-row.selected { background: color-mix(in srgb, var(--cl-bg) 80%, var(--surface)); border-left-color: var(--cl-color); }
+  .cluster-swatch { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .cluster-term { font-size: 14px; font-weight: 600; color: var(--text); word-break: break-word; }
+  .cluster-row.selected .cluster-term { color: var(--cl-color); }
+  .cluster-bar-wrap { width: 120px; background: var(--border); border-radius: 3px; height: 5px; flex-shrink: 0; }
+  .cluster-bar { height: 5px; border-radius: 3px; }
+  .cluster-count { font-size: 11px; color: var(--muted); white-space: nowrap; font-family: monospace; }
+  .cluster-check { font-size: 14px; font-weight: 700; color: var(--cl-color); text-align: center; }
+  .cluster-term-meta { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; align-items: center; }
+  .baseline-cluster-badge { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0; background: var(--surface2); border: 1px solid var(--border); color: var(--muted); padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+  /* ── Rationale matrix ── */
+  .rat-matrix-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+  .rat-matrix { border-collapse: collapse; width: 100%; min-width: 700px; }
+  .rat-matrix th { background: var(--surface2); color: var(--accent2); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0; padding: 8px 12px; border: 1px solid var(--border); white-space: nowrap; position: sticky; top: 0; z-index: 2; }
+  .rat-matrix th.row-header { position: sticky; left: 0; z-index: 3; background: var(--surface2); min-width: 120px; }
+  .rat-matrix td { border: 1px solid var(--border); padding: 0; vertical-align: top; }
+  .rat-matrix td.row-header { background: var(--surface2); padding: 10px 12px; font-size: 11px; font-weight: 700; color: var(--accent2); text-transform: uppercase; letter-spacing: 0; white-space: nowrap; position: sticky; left: 0; z-index: 1; }
+  .rat-cell { height: 160px; overflow-y: auto; padding: 10px 12px; font-size: 12px; color: var(--text); line-height: 1.6; background: var(--surface); cursor: pointer; transition: background .1s, border-left .1s; border-left: 3px solid transparent; }
+  .rat-cell:hover { background: var(--surface2); }
+  .rat-cell.expanded { height: auto; min-height: 160px; }
+  .rat-cell.cluster-selected { border-left-color: var(--cell-color, var(--accent)); background: color-mix(in srgb, var(--cell-bg, #eef2ff) 60%, var(--surface)); }
+  .rat-cell.empty { color: var(--muted); font-style: italic; opacity: .45; cursor: default; }
+  .rat-cell.unpaired-match { background: #f7f7f7; border-top: 2px solid #bbb; cursor: default; }
+  .unpaired-badge { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #ebebeb; color: #666; border: 1px solid #ccc; margin-top: 5px; display: inline-block; }
+  .rat-term { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--border); word-break: break-word; }
+  .rat-rationale { font-size: 11px; color: var(--muted); line-height: 1.55; }
+  .rat-md p { margin: 0 0 6px; }
+  body { min-height:100vh; }
+  header { position:static; }
+  #app { height:auto; min-height:65vh; overflow:visible; }
+  #sidebar { align-self:flex-start; position:sticky; top:0; max-height:100vh; }
+  #main { min-width:0; overflow:visible; }
+  .nav-item { width:100%; text-align:left; background:var(--surface); border:0; border-bottom:1px solid var(--border); color:inherit; font:inherit; }
+  .nav-lang { overflow-wrap:anywhere; min-width:0; }
+  .version-counts { display:flex; flex-wrap:wrap; gap:6px; }
+  .cluster-row { grid-template-columns:10px minmax(0,1fr) auto auto; cursor:default; }
+  .cluster-swatch { background:var(--accent); }
+  .revised .cluster-swatch { background:var(--accent3); }
+  .cluster-row.combined { grid-template-columns:minmax(0,1fr) 120px minmax(0,230px); }
+  .combined .cluster-bar-wrap { display:flex; overflow:hidden; }
+  .bar-old { background:var(--accent); }
+  .bar-new { background:var(--accent3); }
+  .cluster-count { white-space:normal; }
+  .baseline-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr)); gap:6px; }
+  .baseline-grid p { overflow-wrap:anywhere; }
+  .rat-matrix { table-layout:fixed; min-width:calc(var(--columns) * 165px); }
+  .rat-cell { height:auto; min-height:160px; cursor:default; overflow-wrap:anywhere; }
+  .rat-cell details { margin-top:5px; }
+  .rat-cell summary, .prompt-wording summary { cursor:pointer; color:var(--accent); }
+  .rat-rationale, .prompt-wording p { white-space:pre-wrap; overflow-wrap:anywhere; }
+  .prompt-wording { margin:0 0 8px; }
+  .tag { font-size:11px; color:var(--muted); }
+  .match-badge { display:inline-flex; margin:0 0 6px; padding:2px 8px; border:1px solid; border-radius:12px; font-size:11px; font-weight:600; }
+  .match-same { background:#eaf7f1; color:#176044; border-color:#9acdb8; }
+  .match-changed { background:#fff5e7; color:#824900; border-color:#e4bf86; }
+  .match-missing { background:#f2f4f7; color:#47526a; border-color:#c7ceda; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+  @media (max-width:680px) {
+    #app { display:block; }
+    #sidebar { position:static; width:auto; max-height:170px; border-bottom:1px solid var(--border); }
+    #main, header, #controls { padding:12px; }
+    header h1 { white-space:normal; }
+    .cluster-bar-wrap { display:none; }
+    .cluster-row { grid-template-columns:10px minmax(0,1fr) auto; }
+    .cluster-row.combined { grid-template-columns:minmax(0,1fr); gap:3px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Translation Review Explorer</h1>
+  <div class="header-stats" id="header-stats"></div>
+  <label>Load comparison JSON <input id="file" type="file" accept=".json,application/json"></label>
+  <span id="message" class="tag" role="status">No data loaded</span>
+</header>
+<div id="controls">
+  <input id="search" type="search" placeholder="Search language or code" aria-label="Language or code" disabled>
+  <input id="terms" type="search" placeholder="Search candidates" aria-label="Search candidates" disabled>
+  <input id="rationales" type="search" placeholder="Search rationales" aria-label="Search rationales" disabled>
+  <select id="comparison" aria-label="Prompt comparison" disabled></select>
+  <select id="model" aria-label="Model service" disabled></select>
+  <select id="status" aria-label="Candidate form" disabled><option>All forms</option><option>Same form</option><option>Changed form</option><option>Missing candidate</option></select>
+</div>
+<div id="app">
+  <aside id="sidebar"><div class="sidebar-header">Languages</div><nav id="languages" aria-label="Languages"></nav></aside>
+  <main id="main"><div id="results"></div></main>
+</div>
+<script>
+  const byId = id => document.getElementById(id);
+  const node = (tag, value, cls) => {
+    const element = document.createElement(tag);
+    if (value !== undefined) element.textContent = value;
+    if (cls) element.className = cls;
+    return element;
+  };
+  const file = byId('file'), comparison = byId('comparison'), model = byId('model');
+  const status = byId('status'), search = byId('search'), message = byId('message');
+  const languages = byId('languages'), results = byId('results');
+  const terms = byId('terms'), rationales = byId('rationales'), stats = byId('header-stats');
+  let data, selected = '';
+  const selectOptions = (element, values) => element.replaceChildren(...values.map(value => node('option', value)));
+
+  function clusters(rows) {
+    const list = node('div', undefined, 'cluster-panel');
+    const counts = new Map();
+    for (const row of rows) {
+      for (const side of ['old', 'new']) {
+        const candidate = row[side]?.candidate?.trim();
+        if (!candidate) continue;
+        const form = row[side + '_form'];
+        const group = counts.get(form) ?? {term: candidate, old: 0, new: 0, retained: 0};
+        group[side]++;
+        if (side === 'new' && row.old_form === row.new_form) group.retained++;
+        counts.set(form, group);
+      }
+    }
+    if (!counts.size) list.append(node('p', 'No saved candidates', 'flag-detail'));
+    for (const {term, old, new: revised, retained} of [...counts.values()].sort((a, b) => (b.old + b.new) - (a.old + a.new))) {
+      const line = node('div', undefined, 'cluster-row combined');
+      const label = node('span', term, 'cluster-term');
+      label.dir = 'auto';
+      const track = node('div', undefined, 'cluster-bar-wrap');
+      track.setAttribute('aria-hidden', 'true');
+      for (const [side, count] of [['old', old], ['new', revised]]) {
+        const bar = node('span', undefined, 'bar-' + side);
+        bar.style.width = (100 * count / (2 * rows.length)) + '%';
+        track.append(bar);
+      }
+      line.append(label, track, node('span',
+        'Historical ' + old + ' · Revised ' + revised + ' · Same model ' + retained, 'cluster-count'));
+      list.append(line);
+    }
+    return list;
+  }
+
+  function panel(title, promptId, rows, side) {
+    const section = node('section', undefined, side === 'new' ? 'card-section revised' : 'card-section');
+    section.append(node('h3', title + ' rationale matrix · ' + promptId, 'section-label'));
+    const prompt = data.prompts[promptId];
+    const wording = node('details', undefined, 'prompt-wording');
+    wording.append(node('summary', 'Prompt wording'));
+    if (prompt.system_prompt_template) wording.append(node('p', 'System: ' + prompt.system_prompt_template));
+    wording.append(node('p', 'User: ' + prompt.user_prompt_template));
+    section.append(wording);
+    const wrap = node('div', undefined, 'rat-matrix-wrap');
+    wrap.tabIndex = 0;
+    wrap.setAttribute('aria-label', title + ' rationale matrix');
+    const table = node('table', undefined, 'rat-matrix');
+    table.style.setProperty('--columns', rows.length);
+    const headers = table.createTHead().insertRow();
+    const values = table.createTBody().insertRow();
+    for (const row of rows) {
+      const header = node('th', row.service);
+      header.scope = 'col';
+      headers.append(header);
+      const attempt = row[side];
+      const content = node('div', undefined, 'rat-cell');
+      const candidate = node('p', attempt?.candidate?.trim() || (attempt ? 'No candidate' : 'No saved attempt'), 'rat-term');
+      candidate.dir = 'auto';
+      const matchStyle = {'Same form': 'same', 'Changed form': 'changed'}[row.status] ?? 'missing';
+      const badge = node('span', row.status, 'match-badge match-' + matchStyle);
+      badge.title = 'Compares candidate text across prompts for this model, not the rationale.';
+      content.append(candidate, badge);
+      for (const signal of row.flags[side]) {
+        content.append(node('p', signal.replaceAll('_', ' ') + ' · ' + row.flag_changes[signal], 'flag-detail'));
+      }
+      if (attempt?.rationale?.trim()) {
+        const rationale = node('p', attempt.rationale.trim(), 'rat-rationale');
+        rationale.dir = 'auto';
+        content.append(rationale);
+      } else {
+        content.append(node('p', 'No saved rationale', 'tag'));
+      }
+      if (attempt?.model || attempt?.timestamp) {
+        const meta = node('details');
+        meta.append(node('summary', 'Observation'), node('p', [attempt.model, attempt.timestamp].filter(Boolean).join(' · '), 'tag'));
+        content.append(meta);
+      }
+      values.insertCell().append(content);
+    }
+    wrap.append(table);
+    section.append(wrap);
+    return section;
+  }
+
+  function render() {
+    if (!data) return;
+    const pair = data.comparisons[comparison.selectedIndex];
+    const query = search.value.trim().toLowerCase();
+    const termQuery = terms.value.trim().toLowerCase();
+    const rationaleQuery = rationales.value.trim().toLowerCase();
+    const serviceRows = pair.rows.filter(row => model.value === 'All models' || row.service === model.value);
+    stats.replaceChildren(...[['Historical', 'old'], ['Revised', 'new']].map(([label, side]) =>
+      node('span', label + ': ' + serviceRows.filter(row => row[side]?.candidate?.trim()).length.toLocaleString() +
+        ' candidates · ' + serviceRows.filter(row => row[side]).length.toLocaleString() + ' saved', 'stat-pill')));
+    const filtered = serviceRows.filter(row =>
+      (!termQuery || ['old', 'new'].some(side => row[side]?.candidate?.toLowerCase().includes(termQuery))) &&
+      (!rationaleQuery || ['old', 'new'].some(side => row[side]?.rationale?.toLowerCase().includes(rationaleQuery))) &&
+      (status.value === 'All forms' || row.status === status.value) &&
+      (row.name + ' ' + row.code).toLowerCase().includes(query));
+    const visible = new Map(filtered.map(row => [row.code, row.name]));
+    if (!visible.has(selected)) selected = visible.keys().next().value ?? '';
+    const sidebar = byId('sidebar');
+    const scroll = sidebar.scrollTop;
+    languages.replaceChildren(...[...visible].map(([code, name]) => {
+      const button = node('button', undefined, 'nav-item' + (code === selected ? ' active' : ''));
+      button.append(node('span', name, 'nav-lang'), node('span', code, 'nav-code'));
+      button.setAttribute('aria-current', String(code === selected));
+      button.onclick = () => {
+        selected = code;
+        render();
+        languages.querySelector('[aria-current="true"]')?.focus({preventScroll:true});
+      };
+      return button;
+    }));
+    sidebar.scrollTop = scroll;
+    results.replaceChildren();
+    if (!selected) {
+      results.append(node('p', 'No matching languages'));
+      return;
+    }
+    const rows = filtered.filter(row => row.code === selected);
+    const card = node('article', undefined, 'card');
+    const heading = node('div', undefined, 'card-header');
+    heading.append(node('h2', visible.get(selected), 'lang-title'), node('span', selected, 'nav-code'));
+    card.append(heading);
+    const counts = node('div', undefined, 'version-counts flag-detail');
+    for (const [label, side] of [['Historical', 'old'], ['Revised', 'new']]) {
+      const saved = rows.filter(row => row[side]).length;
+      const candidates = rows.filter(row => row[side]?.candidate?.trim()).length;
+      counts.append(node('span', label + ': ' + candidates + ' candidates · ' + saved + '/' + rows.length + ' saved'));
+    }
+    for (const label of ['Same form', 'Changed form', 'Missing candidate']) {
+      counts.append(node('span', label + ': ' + rows.filter(row => row.status === label).length));
+    }
+    card.append(counts);
+    const clusterSection = node('section', undefined, 'card-section');
+    clusterSection.append(node('h3', 'Candidate form clusters across both runs', 'section-label'), clusters(rows));
+    card.append(clusterSection);
+    const baseline = node('section', undefined, 'card-section');
+    baseline.append(node('h3', 'Baseline terms (non-LLM)', 'section-label'));
+    const sources = node('div', undefined, 'baseline-grid');
+    for (const label of ['Wikipedia', 'Google Translate', 'EasyNMT', 'Lingvanex']) {
+      const entry = node('div', undefined, 'flag-detail');
+      const value = node('p', data.baselines[selected]?.[label] || 'No saved term');
+      value.dir = 'auto';
+      entry.append(node('strong', label), value);
+      sources.append(entry);
+    }
+    baseline.append(sources);
+    const flags = node('section', undefined, 'card-section');
+    flags.append(node('h3', 'Historical corpus review flags', 'section-label'));
+    const signals = data.historical_flags[selected];
+    flags.append(node('p', signals === undefined ? 'No historical review record' :
+      (signals.replaceAll('_', ' ') || 'No historical flags'), 'flag-detail'));
+    const changes = node('section', undefined, 'card-section');
+    changes.append(node('h3', 'Recomputed flag changes by model', 'section-label'));
+    for (const state of ['Persistent', 'Newly flagged', 'No longer flagged', 'Not comparable']) {
+      const entries = rows.flatMap(row => Object.entries(row.flag_changes)
+        .filter(([, change]) => change === state)
+        .map(([signal]) => row.service + ': ' + signal.replaceAll('_', ' ')));
+      if (entries.length) {
+        const detail = node('details', undefined, 'flag-detail');
+        detail.append(node('summary', state + ' · ' + entries.length), node('p', entries.join(' · ')));
+        changes.append(detail);
+      }
+    }
+    if (changes.children.length === 1) changes.append(node('p', 'No flags triggered in the visible attempts', 'flag-detail'));
+    card.append(baseline, flags, changes);
+    const historical = panel('Historical', pair.historical, rows, 'old');
+    const revised = panel('Revised', pair.revised, rows, 'new');
+    const matrices = [historical, revised].map(section => section.querySelector('.rat-matrix-wrap'));
+    for (const [index, matrix] of matrices.entries()) {
+      matrix.addEventListener('scroll', () => { matrices[1 - index].scrollLeft = matrix.scrollLeft; });
+    }
+    card.append(historical, revised);
+    results.append(card);
+  }
+
+  file.addEventListener('change', async () => {
+    try {
+      if (!file.files.length) return;
+      const loaded = JSON.parse(await file.files[0].text());
+      if (!Array.isArray(loaded.comparisons) || !loaded.comparisons.length || !loaded.prompts ||
+          !loaded.comparisons.every(pair => Array.isArray(pair.rows) && loaded.prompts[pair.historical] && loaded.prompts[pair.revised])) {
+        throw new Error('Not a prompt comparison export');
+      }
+      if (loaded.schema_version !== 2) throw new Error('Comparison data is outdated. Export a new snapshot.');
+      data = loaded;
+      selectOptions(comparison, data.comparisons.map(pair => pair.label));
+      selectOptions(model, ['All models', ...new Set(data.comparisons.flatMap(pair => pair.rows.map(row => row.service)))]);
+      status.selectedIndex = 0;
+      search.value = terms.value = rationales.value = '';
+      selected = '';
+      for (const control of [comparison, model, status, search, terms, rationales]) control.disabled = false;
+      message.textContent = file.files[0].name;
+      render();
+    } catch (error) {
+      message.textContent = error.message;
+    }
+  });
+  for (const control of [comparison, model, status]) control.addEventListener('change', render);
+  for (const input of [search, terms, rationales]) input.addEventListener('input', render);
+</script>
+</body>
+</html>

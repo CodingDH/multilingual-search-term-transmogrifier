@@ -35,7 +35,10 @@ from scripts.utils import get_data_directory_path, get_language_family
 from scripts.review.apply_review_filters import enforce_translation_rationale_pairing
 from scripts.analysis.explore_confidence_within_variant import load_variant_df
 from scripts.review.translation_classifier import curate_translation
-from scripts.candidate_generation.translation_versions import load_translation_versions
+from scripts.candidate_generation.translation_versions import (
+    load_prompt_service_versions,
+    load_translation_versions,
+)
 
 VARIANTS = ['minimal', 'fluent_speaker', 'github_searcher', 'judge']
 
@@ -196,11 +199,13 @@ def build_review_data(
         for svc, term_col in LLM_TERM_COLS.items():
             paired_col   = f'{svc}_term_{variant}'
             unpaired_col = f'{svc}_term_unpaired_{variant}'
-            raw_path = os.path.join(prompt_dir, f'{svc}_{variant}_translations.csv')
+            raw_path = os.path.join(prompt_dir, f'{svc}_translations.csv')
             if not os.path.exists(raw_path) or paired_col not in export.columns:
                 continue
             try:
-                raw_df = load_translation_versions(raw_path, mode="latest")[
+                raw_df = load_prompt_service_versions(
+                    prompt_dir, svc, mode="latest", prompt_variant=variant
+                )[
                     ['language_code', term_col]
                 ]
             except (ValueError, KeyError):

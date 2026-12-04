@@ -42,13 +42,15 @@ def file_sha256(path: Path) -> str:
 
 
 def load_rationales(output_dir: Path, experiment_id: str) -> pd.DataFrame:
-    """Load successful rationales from one matched experiment batch."""
+    """Load successful English-target rationales from one experiment."""
     files = sorted(output_dir.glob("*.csv"))
     if not files:
         raise FileNotFoundError(f"No model output CSVs found in {output_dir}")
     frame = pd.concat([pd.read_csv(path) for path in files], ignore_index=True)
     frame = frame[
-        frame["experiment_id"].eq(experiment_id) & frame["status"].eq("success")
+        frame["experiment_id"].eq(experiment_id)
+        & frame["status"].eq("success")
+        & frame["target_language_code"].eq("en")
     ].copy()
     frame["rationale_text"] = frame["candidate_rationale"].fillna(
         frame["definition_rationale"]
@@ -70,6 +72,8 @@ def load_rationales(output_dir: Path, experiment_id: str) -> pd.DataFrame:
     if missing:
         raise ValueError(f"Experiment outputs lack required columns: {missing}")
     result = frame[required].reset_index(drop=True)
+    if result.empty:
+        raise ValueError(f"No successful English-target rationales for {experiment_id}")
     if result["rationale_text"].fillna("").str.strip().eq("").any():
         raise ValueError("Successful experiment rows include empty rationales")
     return result
@@ -316,6 +320,7 @@ def main() -> None:
     provenance = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "experiment_id": args.experiment_id,
+        "target_language_codes": ["en"],
         "embedding_model": args.model,
         "embedding_dimension": int(rationale_embeddings.shape[1]),
         "model_max_sequence_length": int(model.max_seq_length),

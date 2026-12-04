@@ -1,2 +1,124 @@
-error_date,error_url,status_code,error_message,term_source,language_code,variant,claude_translated_term
-2026-05-20,claude.messages.create - TranslationRefused,400,"Eteocypriot is an extinct, undeciphered language attested only in a small corpus of inscriptions from ancient Cyprus (circa 600-300 BCE) written in the Cypriot syllabary. The language remains largely unintelligible, with no known descendants and no established vocabulary for modern concepts. Since Eteocypriot cannot be read or understood, and has no words for 'digital' or 'humanities' (concepts that postdate the language by over two millennia), it is impossible to provide a meaningful translation. No GitHub users, repositories, or scholarship would exist using Eteocypriot terminology. An empty string is returned as no valid translation exists.",Digital Humanities,ecy,github_searcher,
+error_date,error_url,status_code,error_message,term_source,language_code,variant,claude_translated_term,prompt_id,error_observation_id,error_service,coding_dh_generated_at_utc
+2026-05-20,claude.messages.create - TranslationRefused,400,"Eteocypriot is an extinct, undeciphered language attested only in a small corpus of inscriptions from ancient Cyprus (circa 600-300 BCE) written in the Cypriot syllabary. The language remains largely unintelligible, with no known descendants and no established vocabulary for modern concepts. Since Eteocypriot cannot be read or understood, and has no words for 'digital' or 'humanities' (concepts that postdate the language by over two millennia), it is impossible to provide a meaningful translation. No GitHub users, repositories, or scholarship would exist using Eteocypriot terminology. An empty string is returned as no valid translation exists.",Digital Humanities,ecy,github_searcher,,p_ghs_01,,,
+2026-11-25,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate..., combining traditional', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,arw,fluent_scholar,,p_fsc_01,err_3e195af80c0ab1c62f08,claude,2026-11-25T01:37:48.683315Z
+2026-11-25,claude.messages.create - ParseError,400,Claude response truncated (max_tokens) for Digital Humanities → Kom. Response JSON will be incomplete.,Digital Humanities,bkm,fluent_scholar,,p_fsc_01,err_e23361d7e6e2ef63cd1f,claude,2026-11-25T01:52:07.817923Z
+2026-11-25,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...ᝓᝐᝓᝃ\u1754 ᝈ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,bku,fluent_scholar,,p_fsc_01,err_ffc77518c1eda28b89eb,claude,2026-11-25T01:52:21.058790Z
+2026-11-25,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...ɛ́ɓɛ́ɓɛ́ɓɛ́', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,bmq,fluent_scholar,,p_fsc_01,err_cac069c4625f3f851a46,claude,2026-11-25T01:53:59.034930Z
+2026-11-25,claude.messages.create - ParseError,400,Claude response truncated (max_tokens) for Digital Humanities → Chakma. Response JSON will be incomplete.,Digital Humanities,ccp,fluent_scholar,,p_fsc_01,err_88e06fc9be67555164ba,claude,2026-11-25T02:02:33.327399Z
+2026-11-25,claude.messages.create - ParseError,400,Claude response truncated (max_tokens) for Digital Humanities → Ekajuk. Response JSON will be incomplete.,Digital Humanities,eka,fluent_scholar,,p_fsc_01,err_7244d01abacd15551cb8,claude,2026-11-25T02:20:02.558262Z
+2026-11-25,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...ᜠᜪᜥ᜴ ᜦᜠᜪ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,hnn,fluent_scholar,,p_fsc_01,err_07832b2292f0dc0c673c,claude,2026-11-25T02:40:58.199089Z
+2026-11-25,claude.messages.create - ParseError,400,Claude response truncated (max_tokens) for Digital Humanities → Jju. Response JSON will be incomplete.,Digital Humanities,kaj,fluent_scholar,,p_fsc_01,err_51035397809f635ff404,claude,2026-11-25T02:51:25.549755Z
+2026-11-25,claude.messages.create - ParseError,400,Claude response truncated (max_tokens) for Digital Humanities → Koro. Response JSON will be incomplete.,Digital Humanities,kfo,fluent_scholar,,p_fsc_01,err_1409c09e9a699cb76247,claude,2026-11-25T02:54:33.736769Z
+2026-11-25,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...aft\' semantic compound', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,lab,fluent_scholar,,p_fsc_01,err_a7ab641ec60adc65705f,claude,2026-11-25T03:07:24.091849Z
+2026-11-25,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...ꓫꓵ ꓬꓰ ꓫꓵꓺ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,lis,fluent_scholar,,p_fsc_01,err_701fc8d5284bb007a58d,claude,2026-11-25T03:11:46.666519Z
+2026-11-25,claude.messages.create - General Exception,500,list index out of range,Digital Humanities,lol,fluent_scholar,,p_fsc_01,err_1cbb44bb442a24329992,claude,2026-11-25T03:14:10.575966Z
+2026-11-25,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{""candidate_ter... kɔ̀ɔ̀ nɔ̀ɔ̀ k', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,mua,fluent_scholar,,p_fsc_01,err_c65d3968a8a662401954,claude,2026-11-25T03:29:50.490610Z
+2026-11-25,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...ng technology nung mung', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,njo,fluent_scholar,,p_fsc_01,err_6f4891e1bbbe4db2f161,claude,2026-11-25T03:37:40.387386Z
+2026-11-25,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...ࠉࠋࠬࠉࠟࠋ ࠄ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,smp,fluent_scholar,,p_fsc_01,err_87946ca5ea25b3e48867,claude,2026-11-25T04:06:29.600629Z
+2026-11-25,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...ꕮꕊ ꔳꕩꕮ ꗏꔤ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,vai,fluent_scholar,,p_fsc_01,err_b21414fa85c210f3c7ba,claude,2026-11-25T04:28:34.233482Z
+2026-11-25,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...\' 𐊭𐊰𐊸𐊣𐊵', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,xcr,fluent_scholar,,p_fsc_01,err_9a5a90105178fc50165e,claude,2026-11-25T04:33:22.740335Z
+2026-11-25,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...wona knowledge, culture', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,zun,fluent_scholar,,p_fsc_01,err_4d13e2a791205a373346,claude,2026-11-25T04:40:32.985243Z
+2026-11-25,claude.messages.create - General Exception,500,"Invalid value '251' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,arw,fluent_scholar,,p_fsc_01,err_3b3f72bbbb4f503b6984,claude,2026-11-25T17:52:05.496604Z
+2026-11-25,claude.messages.create - ParseError,400,Claude response truncated (max_tokens) for Digital Humanities → Kom. Response JSON will be incomplete.,Digital Humanities,bkm,fluent_scholar,,p_fsc_01,err_75bdb14a60a9c2270ab3,claude,2026-11-25T17:52:24.037490Z
+2026-11-25,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...ᝓᝐᝓᝃ\u1754 ᝈ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,bku,fluent_scholar,,p_fsc_01,err_17d13e7dba6df2563ee5,claude,2026-11-25T17:52:33.471451Z
+2026-11-25,claude.messages.create - ParseError,400,Claude response truncated (max_tokens) for Digital Humanities → Bomu. Response JSON will be incomplete.,Digital Humanities,bmq,fluent_scholar,,p_fsc_01,err_d14d59915b25c6da7741,claude,2026-11-25T17:52:57.955199Z
+2026-11-25,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...𑄃𑄬𑄖𑄴 𑄃', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,ccp,fluent_scholar,,p_fsc_01,err_52978e2ab1415459a7b1,claude,2026-11-25T17:53:25.854833Z
+2026-11-25,claude.messages.create - General Exception,500,"Invalid value '469' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,eka,fluent_scholar,,p_fsc_01,err_81014b6b983bf9b1afde,claude,2026-11-25T17:53:35.680960Z
+2026-11-25,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate... ᜰᜥ᜴ ᜩᜠᜦᜠ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,hnn,fluent_scholar,,p_fsc_01,err_a5d3da3dc7713e8c4d7a,claude,2026-11-25T17:53:43.443144Z
+2026-11-25,claude.messages.create - General Exception,500,"Invalid value '385' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,kaj,fluent_scholar,,p_fsc_01,err_ca00e086cc0fef1e2404,claude,2026-11-25T17:53:53.907476Z
+2026-11-25,claude.messages.create - General Exception,500,"Invalid value '539' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,kfo,fluent_scholar,,p_fsc_01,err_a3535974363d851c63f0,claude,2026-11-25T17:54:06.073596Z
+2026-11-25,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate..., TE-MI-NI \'knowledge-', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,lab,fluent_scholar,,p_fsc_01,err_97e5b1a49bd2ecffa688,claude,2026-11-25T17:54:12.380865Z
+2026-11-25,claude.messages.create - General Exception,500,"Invalid value '476' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,lis,fluent_scholar,,p_fsc_01,err_6cb20c24058bb8f653b3,claude,2026-11-25T17:54:21.145150Z
+2026-11-25,claude.messages.create - General Exception,500,'NoneType' object has no attribute 'strip',Digital Humanities,lol,fluent_scholar,,p_fsc_01,err_1496f104a240cd83f0ff,claude,2026-11-25T17:54:24.964609Z
+2026-11-25,claude.messages.create - General Exception,500,"Invalid value '631' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,mua,fluent_scholar,,p_fsc_01,err_808d7558204a07bbff77,claude,2026-11-25T17:54:37.730204Z
+2026-11-25,claude.messages.create - General Exception,500,"Invalid value '269' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,njo,fluent_scholar,,p_fsc_01,err_22768ed0327b9e4742cd,claude,2026-11-25T17:54:47.532809Z
+2026-11-25,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...ࠀࠍࠔࠀࠉࠉࠄ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,smp,fluent_scholar,,p_fsc_01,err_5089f04815070f405379,claude,2026-11-25T17:54:57.422042Z
+2026-11-25,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...ꕊꔧ ꗏ ꔳꕩ ꕘ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,vai,fluent_scholar,,p_fsc_01,err_e82e6223dd9857f32478,claude,2026-11-25T17:55:03.380271Z
+2026-11-25,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...𐊫 𐊭𐊫𐊵𐊪', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,xcr,fluent_scholar,,p_fsc_01,err_042e4a635bdfa18a26a2,claude,2026-11-25T17:55:09.472292Z
+2026-11-25,claude.messages.create - General Exception,500,"Invalid value '341' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,zun,fluent_scholar,,p_fsc_01,err_d39c319c76d69370b86c,claude,2026-11-25T17:55:17.747162Z
+2026-11-26,claude.messages.create - General Exception,500,"Invalid value '312' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,ae,github_searcher,,p_ghs_02,err_4965ae96a9fcebd28564,claude,2026-11-26T02:46:56.908960Z
+2026-11-26,claude.messages.create - General Exception,500,"Invalid value '323' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,aeb,github_searcher,,p_ghs_02,err_7e15e14ac215623207a3,claude,2026-11-26T02:47:10.520301Z
+2026-11-26,claude.messages.create - General Exception,500,"Invalid value '261' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,af,github_searcher,,p_ghs_02,err_7514fc70e892ffe39cde,claude,2026-11-26T02:47:26.143634Z
+2026-11-26,claude.messages.create - General Exception,500,"Invalid value '281' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,afh,github_searcher,,p_ghs_02,err_6b8b3df4bf0471314de1,claude,2026-11-26T02:47:42.613953Z
+2026-11-26,claude.messages.create - General Exception,500,"Invalid value '373' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,agq,github_searcher,,p_ghs_02,err_25aec96facac868ef922,claude,2026-11-26T02:47:57.041466Z
+2026-11-26,claude.messages.create - General Exception,500,"Invalid value '401' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,aii,github_searcher,,p_ghs_02,err_abc71137bb1ffd2b7e6e,claude,2026-11-26T02:48:09.710577Z
+2026-11-26,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...ᝓᝐᝓᝃ\u1754 ᝈ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,bku,fluent_scholar,,p_fsc_01,err_84e7cd62e4fea6848ee2,claude,2026-11-26T20:05:01.041587Z
+2026-11-26,claude.messages.create - ParseError,400,Claude response truncated (max_tokens) for Digital Humanities → Bomu. Response JSON will be incomplete.,Digital Humanities,bmq,fluent_scholar,,p_fsc_01,err_cc649aad979c68645136,claude,2026-11-26T20:05:28.931131Z
+2026-11-26,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...ᜲᜨᜠᜲ ᜰᜥ᜴', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,hnn,fluent_scholar,,p_fsc_01,err_1fd4c5998a941799969b,claude,2026-11-26T20:06:08.612462Z
+2026-11-26,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate..., TE-MI-NI \'knowledge-', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,lab,fluent_scholar,,p_fsc_01,err_ed9ddd98328b06e2daf8,claude,2026-11-26T20:06:45.085582Z
+2026-11-26,claude.messages.create - ParseError,400,Model response contained no text,Digital Humanities,lol,fluent_scholar,,p_fsc_01,err_f8c263c201e458cfe923,claude,2026-11-26T20:06:59.546216Z
+2026-11-26,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate... nɔ̀ɔ̀ kɔ̀ɔ̀ mb', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,mua,fluent_scholar,,p_fsc_01,err_ef41d9e41c40b110904d,claude,2026-11-26T20:07:11.430353Z
+2026-11-26,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...ࠟࠌࠓࠅࠍ ࠔࠄ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,smp,fluent_scholar,,p_fsc_01,err_b000012390023b9b8a6f,claude,2026-11-26T20:07:34.677631Z
+2026-11-26,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...ꕩꕮ ꗏꔤ ꕪ ꕉ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,vai,fluent_scholar,,p_fsc_01,err_4475e9c47528f60cf8a3,claude,2026-11-26T20:07:45.116184Z
+2026-11-26,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...ital\' 𐊭𐊰𐊸𐊣', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,xcr,fluent_scholar,,p_fsc_01,err_d2fc602d2be5b32e9062,claude,2026-11-26T20:07:51.700405Z
+2026-11-26,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate... humanities\' ʔa:wona,', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,zun,fluent_scholar,,p_fsc_01,err_253a58cbb7e21df94fa7,claude,2026-11-26T20:08:01.423633Z
+2026-11-27,claude.messages.create - ParseError,400,Model response contained no text,Digital Humanities,akz,github_searcher,,p_ghs_02,err_48860ccf701513d20c10,claude,2026-11-27T04:13:03.568308Z
+2026-11-27,claude.messages.create - ParseError,400,Model response contained no text,Digital Humanities,bmq,github_searcher,,p_ghs_02,err_e0ab61b58942ffba0412,claude,2026-11-27T04:26:52.796994Z
+2026-11-27,claude.messages.create - ParseError,400,Model response contained no text,Digital Humanities,btv,github_searcher,,p_ghs_02,err_4c62f8b41d86460e67ec,claude,2026-11-27T04:29:20.862684Z
+2026-11-27,claude.messages.create - ParseError,400,Model response contained no text,Digital Humanities,den,github_searcher,,p_ghs_02,err_2e0e52740b74b3a6843c,claude,2026-11-27T04:41:56.263361Z
+2026-11-27,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...of modern technological', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,elx,github_searcher,,p_ghs_02,err_843ed3bb2d7f52bfb0d9,claude,2026-11-27T04:47:05.243738Z
+2026-11-27,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...is modern term would be', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,ett,github_searcher,,p_ghs_02,err_096a9f240154afb7a8d6,claude,2026-11-27T04:48:23.631461Z
+2026-11-27,claude.messages.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  ""candidate...gaay ḵ\'aadgaay ḵ\'', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,hai,github_searcher,,p_ghs_02,err_42cf02dcda7696d6d722,claude,2026-11-27T05:01:09.934928Z
+2026-11-27,claude.messages.create - ParseError,400,Model response contained no text,Digital Humanities,lab,github_searcher,,p_ghs_02,err_27014ee6ced78d3faadb,claude,2026-11-27T05:26:17.354214Z
+2026-11-27,claude.messages.create - ParseError,400,Claude response truncated (max_tokens) for Digital Humanities → Kwasio. Response JSON will be incomplete.,Digital Humanities,nmg,github_searcher,,p_ghs_02,err_210eb7fd8b3c0a27b2e1,claude,2026-11-27T05:51:16.085011Z
+2026-11-27,claude.messages.create - ParseError,400,Model response contained no text,Digital Humanities,snf,github_searcher,,p_ghs_02,err_d8158685615c2a77a303,claude,2026-11-27T06:13:18.255495Z

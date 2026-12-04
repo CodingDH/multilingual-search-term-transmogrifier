@@ -25,7 +25,7 @@ response metadata.
 Use the following files when tracing the current pipeline:
 
 1. Direct evidence: all four files in `direct_services/`.
-2. LLM evidence: `{service}_{variant}_translations.csv` for the eight services and the variants `minimal`, `fluent_speaker`, `github_searcher`, and `judge`.
+2. LLM evidence: `{service}_translations.csv` for eight services, with each row linked to a condition through `prompt_id` and the central prompt registry.
 3. Local model artifacts: `local_model_artifacts.csv`, joined to local candidate observations through `service` and `model_identifier`.
 4. Candidate review: `evaluation/automated_review_signals.csv`, `evaluation/review_explorer_data.csv`, and `evaluation/manual_exclusions.csv`.
 5. Disagreement analysis: `evaluation/disagreement_analysis.csv` and `evaluation/disagreement_patterns.csv`.

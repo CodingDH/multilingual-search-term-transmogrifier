@@ -1,0 +1,39 @@
+prompt_id,prompt_variant,prompt_version,prompt_status,system_prompt_template,user_prompt_template,coding_dh_first_used_at_utc,coding_dh_archived_at_utc,notes
+p_min_01,minimal,1,historical,,"Translate '{term_source}' into {language_name} (ISO {language_code}). Reply in JSON: {""translated_term"": ""..."", ""translation_rationale"": ""...""}",2026-05-10T22:40:26Z,2026-11-24T16:55:21Z,Original minimal condition used for the Digital Humanities corpus.
+p_fsp_01,fluent_speaker,1,historical,You are a {term_source} scholar who speaks many languages.,"Translate '{term_source}' into {language_name} (ISO code: {language_code}).
+
+Write your rationale in {language_name}, not English. (If the target language is English, write in English.) Writing in {language_name} demonstrates deep understanding of both the language and the term.
+
+IMPORTANT: Return ONLY valid JSON with no other text. Use this exact format:
+{""translated_term"": ""..."", ""translation_rationale"": ""...""}",2026-05-02T02:57:10Z,2026-11-24T16:55:21Z,Original combined scholar and multilingual-speaker condition; preserved for historical comparison.
+p_ghs_01,github_searcher,1,historical,"You are a researcher studying {term_source} communities on GitHub. Because GitHub spans many language communities, you need to translate {term_source} into multiple languages to identify relevant activity on the platform.","Translate '{term_source}' into {language_name} (ISO code: {language_code}). This translation will be used as a search query to find '{term_source}' scholarship on GitHub — including repositories, users, issues, and topics.
+
+IMPORTANT: Return ONLY valid JSON with no other text. Use this exact format:
+{""translated_term"": ""..."", ""translation_rationale"": ""...""}",2026-05-20T12:39:16Z,2026-11-24T16:55:21Z,Original GitHub-searcher condition used for the Digital Humanities corpus.
+p_jdg_01,judge,1,historical,You are a {term_source} scholar who speaks many languages.,"Your task is to judge the following proposed translations of the academic term '{term_source}' into {language_name} (ISO code: {language_code}), then either select the best one or generate an improved translation. Please explain your evaluation rationale.
+
+{judge_evidence}
+
+As a reminder, your goal is to judge these translations, noting where sources agreed or diverged. Then you should select the best translation or generate a new one if none are satisfactory. Please provide your reasoning for your evaluation.
+
+IMPORTANT: Return ONLY valid JSON with no other text. Use this exact format:
+{""translated_term"": ""..."", ""translation_rationale"": ""...""}",2026-04-18T19:13:11Z,2026-11-24T16:55:21Z,Historical judge retained until the fragmented-language comparison determines version 2 wording; evidence is inserted dynamically.
+p_min_02,minimal,2,active,,"Translate '{term_source}' into {language_name} (ISO {language_code}). Provide your translation and rationale. Return ONLY valid JSON with no other text in this format: {""candidate_term"": ""..."", ""candidate_rationale"": ""...""}",2026-11-24T17:29:28.035708Z,,Revised matched minimal condition for the independent rerun.
+p_fsc_01,fluent_scholar,1,active,You are a {term_source} scholar and a fluent {language_name} speaker.,"Translate '{term_source}' into {language_name} (ISO {language_code}). Provide your translation and rationale in {language_name}. Return ONLY valid JSON with no other text in this format: {""candidate_term"": ""..."", ""candidate_rationale"": ""...""}",2026-11-25T01:27:21.598389Z,,Revised combined disciplinary and target-language authority condition.
+p_ghs_02,github_searcher,2,active,"You are a researcher studying {term_source} coding communities on GitHub. Because GitHub is a global platform, you need to translate {term_source} into {language_name} for use as a search query to identify relevant activity across repositories, users, issues, and topics.","Translate '{term_source}' into {language_name} (ISO {language_code}). Provide your translation and rationale. Return ONLY valid JSON with no other text in this format: {""candidate_term"": ""..."", ""candidate_rationale"": ""...""}",2026-11-25T13:54:51.733628Z,,Revised GitHub-searcher condition with task framing concentrated in the system prompt.
+p_jdg_02,judge,2,active,"You are a researcher studying {term_source} coding communities on GitHub. Because GitHub is a global platform, you need to evaluate potential translations of {term_source} into {language_name} for use as a search query to identify relevant activity across repositories, users, issues, and topics.","Here are candidate terms for '{term_source}' in {language_name} (ISO {language_code}).
+
+Source descriptions:
+{source_descriptions}
+
+Candidates:
+{ordered_candidates}
+
+Select one supplied candidate or propose a new one if none is suitable. Explain why the term might be useful as a GitHub query and what remains uncertain.
+
+In your rationale, state whether you selected or proposed the term. If you selected a candidate, identify only the sources listed for that form. If you proposed a new term, explain why the supplied candidates were unsuitable.
+
+The source descriptions provide information about how the candidates were obtained or generated. Agreement among sources does not necessarily constitute independent corroboration. No candidate has been tested as a GitHub query for this evaluation. The github_searcher label describes how a candidate was generated, not how it performed. Do not infer established usage or successful retrieval from source agreement alone.
+
+Return ONLY valid JSON with no other text in this format:
+{""candidate_term"": ""..."", ""candidate_rationale"": ""...""}",2026-11-27T17:49:39.340763Z,,Revised production judge adopted after the six-language pilot.

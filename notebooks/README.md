@@ -4,6 +4,12 @@ The numbered notebooks document the analytical sequence used to inspect the lang
 
 For the article-specific subset, figures, and reported claims, see the [*Translation to Transmogrification* artifact guide](../public_docs/papers/translation-to-transmogrification/README.md).
 
+## Prompt Versions
+
+Notebook 04 retains the historical Digital Humanities prompt set: `p_min_01`, `p_fsp_01`, `p_ghs_01`, and `p_jdg_01`. The shared wide analysis loader, `load_variant_df`, defaults to those IDs for Digital Humanities where available. For revised analysis, pass an explicit ID, for example `load_variant_df(DATA_DIR, TERM_SLUG, "minimal", prompt_id="p_min_02")`. The loader selects the latest observation within that ID per service and language, not the latest prompt across roles or versions. Its per-service provenance columns retain the selected prompt and observation IDs.
+
+Use the [Prompt Version Comparisons experiment notebook](../experiments/dh_definitional_variability/notebooks/01_Prompt_Version_Comparisons.ipynb) for matched historical versus revised comparisons. Derived review, evaluation, and search exports do not automatically change when new prompt observations arrive; they require separate version selection and rebuilding.
+
 ## Notebook Sequence
 
 | Notebook | Purpose | Principal inputs |

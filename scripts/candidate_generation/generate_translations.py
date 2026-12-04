@@ -6,7 +6,11 @@ import warnings
 from typing import List, Tuple, Callable, Optional
 import ast
 import inspect
+import math
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from threading import Event
 import datetime
+from pathlib import Path
 
 # Related third-party imports
 import pandas as pd
@@ -15,8 +19,12 @@ from tqdm import tqdm
 import sys
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 from scripts.utils import get_data_directory_path, read_csv_file
-from scripts.candidate_generation.log_errors import prepare_error_log, log_error_to_file
+from scripts.candidate_generation.log_errors import prepare_error_log, log_error_to_file, observation_write_lock
 from scripts.candidate_generation.translation_prompts import get_prompt_metadata
+from scripts.candidate_generation.prompt_registry import (
+	get_versioned_prompt_record,
+	record_prompt_first_use,
+)
 from scripts.candidate_generation.translation_versions import (
 	CANDIDATE_GENERATED_AT_COLUMN,
 	load_translation_versions,
@@ -97,11 +105,9 @@ def post_process_ollama(df: pd.DataFrame, col_prefix: str = 'ollama') -> pd.Data
 	tqdm.pandas(desc="Selecting translated terms")
 	df = df.progress_apply(lambda row: extract_ollama_translated_term(row, col_prefix), axis=1)
 
-	# Treat empty strings the same as NaN throughout
-	df[term_col] = df[term_col].replace('', None)
-	df[translation_col] = df[translation_col].replace('', None)
-	# Backfill: if the primary term is missing but the extraction column has a value, use it
-	df.loc[df[term_col].isna() & df[translation_col].notna(), term_col] = df[translation_col]
+	# Keep extracted text for inspection, but only validated terms are candidates.
+	df[translation_col] = df[translation_col].astype("string").replace("", pd.NA)
+	df[term_col] = df[term_col].astype("string").replace("", pd.NA)
 
 	return df
 
@@ -112,7 +118,7 @@ def mark_errored_terms(
 	error_file: str,
 	service: str,
 	variant: str = None,
-	prompt_version: str = None,
+	prompt_id: str = None,
 ) -> pd.DataFrame:
 	"""
 	Mark terms and languages that have previously encountered errors when translating in the DataFrame.
@@ -127,9 +133,9 @@ def mark_errored_terms(
 		A string indicating the translation service (e.g., 'gt', 'enmt', 'openai', 'ollama').
 	variant : str, optional
 		The current prompt variant (e.g. 'minimal', 'judge').
-	prompt_version : str, optional
-		The active immutable prompt version. Historical prompted errors without this
-		field are treated as version 1, preventing them from suppressing a version 2 run.
+	prompt_id : str, optional
+		The active immutable prompt identifier. Historical prompted errors without
+		this field are resolved to their version 1 registry identifier.
 
 	Returns
 	--------
@@ -149,18 +155,19 @@ def mark_errored_terms(
 		# service errors have neither field and retain their historical behavior.
 		if variant is not None and 'variant' in error_df.columns:
 			error_df = error_df[error_df['variant'].astype(str) == str(variant)]
-		if prompt_version is not None and 'variant' in error_df.columns:
-			if 'prompt_version' not in error_df.columns:
-				error_df['prompt_version'] = '1'
-		else:
-			missing_version = (
-				error_df['prompt_version'].isna()
-				| error_df['prompt_version'].astype(str).str.strip().eq('')
-			)
-			error_df.loc[missing_version, 'prompt_version'] = '1'
-			error_df = error_df[
-				error_df['prompt_version'].astype(str) == str(prompt_version)
-			]
+		if prompt_id is not None and 'variant' in error_df.columns:
+			if 'prompt_id' not in error_df.columns:
+				error_df['prompt_id'] = None
+			missing_id = error_df['prompt_id'].isna() | error_df['prompt_id'].astype(str).str.strip().eq('')
+			for index in error_df.index[missing_id]:
+				historical_variant = str(error_df.at[index, 'variant'])
+				try:
+					error_df.at[index, 'prompt_id'] = get_versioned_prompt_record(
+						historical_variant, '1'
+					)['prompt_id']
+				except ValueError:
+					continue
+			error_df = error_df[error_df['prompt_id'].astype(str).eq(str(prompt_id))]
 		# Normalize term_source column — entries may be stored as a plain string
 		# (e.g. "Digital Humanities") or as a Python list-string (e.g. "['Digital Humanities']").
 		expanded_rows = []
@@ -281,7 +288,7 @@ def load_existing_translations_by_term_sources(
 	use_cached_translations: bool = True,
 	subfolder: str = "direct_services",
 	version_mode: str = "latest",
-	prompt_version: Optional[str] = None,
+	prompt_id: Optional[str] = None,
 ) -> pd.DataFrame:
 	"""
 	Loads existing translations from CSV files for specified term sources.
@@ -313,10 +320,15 @@ def load_existing_translations_by_term_sources(
 	for term in term_sources:
 		file_path = os.path.join(base_path, term.lower().replace(" ", "_"), subfolder, translate_file_name)
 		if os.path.exists(file_path) and use_cached_translations:
-			load_mode = "all_history" if prompt_version is not None else version_mode
+			load_mode = "all_history" if prompt_id is not None else version_mode
 			df = load_translation_versions(file_path, mode=load_mode)
-			if prompt_version is not None:
-				df = df[df["prompt_version"].astype(str).eq(str(prompt_version))]
+			if prompt_id is not None:
+				df = df[df["prompt_id"].astype(str).eq(str(prompt_id))]
+				if translation_col := next((c for c in translation_columns if c.endswith('_translated_term')), None):
+					prefix = translation_col.removesuffix('_translated_term')
+					if prefix in {'llama', 'gemma', 'qwen', 'mistral'} and translation_col in df:
+						parse_status = df.get(f'{prefix}_parse_status', pd.Series('', index=df.index))
+						df.loc[~parse_status.isin({'strict_parse_success', 'salvaged_parse_success'}), translation_col] = None
 				df = select_translation_versions(
 					df,
 					mode="latest",
@@ -342,6 +354,7 @@ def process_individual_terms(
 	post_process_function: Optional[Callable[[pd.DataFrame], pd.DataFrame]] = None,
 	exclude_errors_file: Optional[str] = None,
 	variant: Optional[str] = None,
+	stop_requested: Optional[Event] = None,
 ) -> pd.DataFrame:
 	"""
 	Translate terms using a service that operates row-by-row (one language per call).
@@ -406,8 +419,8 @@ def process_individual_terms(
 			exclude_errors_file,
 			service=service_name.lower(),
 			variant=variant,
-			prompt_version=(
-				get_prompt_metadata(variant)["prompt_version"] if variant else None
+			prompt_id=(
+				get_prompt_metadata(variant)["prompt_id"] if variant else None
 			),
 		)
 		if exclude_col in final_df.columns:
@@ -425,8 +438,8 @@ def process_individual_terms(
 		translation_columns=translation_columns,
 		use_cached_translations=should_use_cached_translations,
 		subfolder="prompt_services",
-		prompt_version=(
-			get_prompt_metadata(variant)["prompt_version"] if variant else None
+		prompt_id=(
+			get_prompt_metadata(variant)["prompt_id"] if variant else None
 		),
 	)
 
@@ -462,6 +475,10 @@ def process_individual_terms(
 
 		try:
 			for _, row in tqdm(missing_terms_df.iterrows(), total=len(missing_terms_df), desc=f"Translating missing terms using {service_name}"):
+				if stop_requested is not None and stop_requested.is_set():
+					break
+				# Service responses add both text and numeric metadata to this row.
+				row = row.astype(object)
 				if _fn_accepts_ct:
 					result = translation_function(row, consecutive_timeouts)
 				else:
@@ -479,13 +496,13 @@ def process_individual_terms(
 					row_df = post_process_function(row_df)
 					translated_row = row_df.iloc[0]
 
-				# Stamp the translation date before saving
-				translated_row[CANDIDATE_GENERATED_AT_COLUMN] = utc_observed_at()
-				if variant:
-					for field, value in get_prompt_metadata(variant).items():
-						translated_row[field] = value
-				for setting, value in generation_settings_for_service(service_name).items():
-					translated_row[setting] = value
+				# Assemble provenance and request settings without re-inferring the row dtype.
+				translated_row = pd.Series({
+					**translated_row.to_dict(),
+					CANDIDATE_GENERATED_AT_COLUMN: utc_observed_at(),
+					**(get_prompt_metadata(variant) if variant else {}),
+					**generation_settings_for_service(service_name),
+				}, dtype=object)
 
 				# Append translated row to the per-term file immediately
 				term_slug = str(translated_row.get('term_source', '')).lower().replace(' ', '_')
@@ -504,10 +521,13 @@ def process_individual_terms(
 					)]
 				)
 				save_df = save_df.drop(columns=_cols_to_drop, errors='ignore')
-				save_translation_history(
-					save_path,
-					save_df,
-				)
+				with observation_write_lock:
+					save_translation_history(save_path, save_df)
+					if variant:
+						record_prompt_first_use(
+							translated_row['prompt_id'],
+							translated_row[CANDIDATE_GENERATED_AT_COLUMN],
+						)
 
 				translated_rows.append(translated_row)
 
@@ -879,11 +899,16 @@ def generate_initial_terms(target_terms: list, data_directory_path: str, process
 
 	# Process Digital Humanities terms if required
 	if process_dh:
-		dh_df_path = os.path.join(data_directory_path, "metadata_files", "en.Digital humanities.json")
-		dh_df = pd.DataFrame([json.load(open(dh_df_path, 'r', encoding='utf-8-sig'))])
+		dh_df_path = (
+			Path(__file__).resolve().parents[2]
+			/ "historic_materials"
+			/ "en.Digital humanities.json"
+		)
+		with dh_df_path.open('r', encoding='utf-8-sig') as historic_file:
+			dh_df = pd.DataFrame([json.load(historic_file)])
 		dh_df = dh_df.melt()
 		dh_df.columns = ['language_code', 'term']
-		merged_dh = pd.merge(dh_df, iso_languages, on='language_code', how='outer')
+		merged_dh = pd.merge(iso_languages, dh_df, on='language_code', how='left')
 		merged_dh['term_source'] = 'Digital Humanities'
 
 	# Generate a dataframe with all the terms to translate in all ISO 639-1 languages
@@ -1054,18 +1079,25 @@ def generate_initial_terms(target_terms: list, data_directory_path: str, process
 			f'{prefix}_system_prompt', f'{prefix}_user_prompt',
 		]
 
-	def _run_ollama_model(model_tag: str, col_prefix: str, file_prefix: str, error_file: str) -> None:
+	ollama_delay = float(os.environ.get("CODING_DH_OLLAMA_DELAY", "0.25"))
+	if not math.isfinite(ollama_delay) or ollama_delay < 0:
+		raise ValueError("CODING_DH_OLLAMA_DELAY must be a finite, nonnegative number")
+	parallel_services = prompt_variant != "judge" and os.environ.get("CODING_DH_SERIAL_LLM", "0") != "1"
+	stop_requested = Event() if parallel_services else None
+
+	def _run_ollama_model(final_df, model_tag: str, col_prefix: str, file_prefix: str, error_file: str) -> pd.DataFrame:
 		"""Run one Ollama model and write col_prefix_* columns directly — no rename needed."""
-		nonlocal final_df
+		if stop_requested is not None and stop_requested.is_set():
+			return final_df
 		try:
 			raw = process_individual_terms(
 				translate_file_path=terms_file_path,
-				translate_file_name=f"{file_prefix}_{prompt_variant}_translations.csv",
+				translate_file_name=f"{file_prefix}_translations.csv",
 				translation_columns=_ollama_cols(col_prefix),
 				final_df=final_df,
 				translation_function=lambda row, ct=0, _p=col_prefix: get_ollama_translation(
 					row, error_file, console, prompt_variant, term_contexts,
-					ollama_model=model_tag, request_delay=2.0, request_timeout=240,
+					ollama_model=model_tag, request_delay=ollama_delay, request_timeout=240,
 					consecutive_timeouts=ct, col_prefix=_p,
 				),
 				service_name=file_prefix.capitalize(),
@@ -1074,123 +1106,178 @@ def generate_initial_terms(target_terms: list, data_directory_path: str, process
 				post_process_function=lambda df, _p=col_prefix: post_process_ollama(df, _p),
 				exclude_errors_file=error_file if exclude_previous_errors else None,
 				variant=prompt_variant,
+				stop_requested=stop_requested,
 			)
 		except OllamaUnresponsiveError:
 			console.print(f"✗ {file_prefix} stopped early — Ollama unresponsive. Progress saved; rerun to continue.", style="bold red")
-			return
+			raise
 		new_cols = [c for c in raw.columns if c.startswith(f'{col_prefix}_')]
 		final_df = _merge_translations(final_df, raw[['language_code', 'term_source'] + new_cols], ['language_code', 'term_source'])
 		term_col = f'{col_prefix}_translated_term'
 		if term_col in final_df.columns:
 			console.print(f"Languages with {file_prefix} translations: {final_df[term_col].notna().sum()}", style="bright_magenta")
+		return final_df
 
-	# Translate using Llama (local Ollama)
-	if use_ollama_translate:
-		_run_ollama_model(OLLAMA_LLAMA_MODEL, 'llama', 'llama', llama_error_file)
-		console.print(f"Size of dataset currently {len(final_df)}", style="bright_cyan")
+	def run_local(final_df):
+		def run_ollama_model(*args):
+			nonlocal final_df
+			final_df = _run_ollama_model(final_df, *args)
+		# Translate using Llama (local Ollama)
+		if use_ollama_translate:
+			run_ollama_model(OLLAMA_LLAMA_MODEL, 'llama', 'llama', llama_error_file)
+			console.print(f"Size of dataset currently {len(final_df)}", style="bright_cyan")
 
-	# Translate using Gemma (local Ollama)
-	if use_gemma_translate:
-		_run_ollama_model(OLLAMA_GEMMA_MODEL, 'gemma', 'gemma', gemma_error_file)
-		console.print(f"Size of dataset currently {len(final_df)}", style="bright_cyan")
+		# Translate using Gemma (local Ollama)
+		if use_gemma_translate:
+			run_ollama_model(OLLAMA_GEMMA_MODEL, 'gemma', 'gemma', gemma_error_file)
+			console.print(f"Size of dataset currently {len(final_df)}", style="bright_cyan")
 
-	# Translate using Qwen (local Ollama)
-	if use_qwen_translate:
-		_run_ollama_model(OLLAMA_QWEN_MODEL, 'qwen', 'qwen', qwen_error_file)
-		console.print(f"Size of dataset currently {len(final_df)}", style="bright_cyan")
+		# Translate using Qwen (local Ollama)
+		if use_qwen_translate:
+			run_ollama_model(OLLAMA_QWEN_MODEL, 'qwen', 'qwen', qwen_error_file)
+			console.print(f"Size of dataset currently {len(final_df)}", style="bright_cyan")
 
-	# Translate using Mistral (local Ollama)
-	if use_mistral_translate:
-		_run_ollama_model(OLLAMA_MISTRAL_MODEL, 'mistral', 'mistral', mistral_error_file)
-		console.print(f"Size of dataset currently {len(final_df)}", style="bright_cyan")
+		# Translate using Mistral (local Ollama)
+		if use_mistral_translate:
+			run_ollama_model(OLLAMA_MISTRAL_MODEL, 'mistral', 'mistral', mistral_error_file)
+			console.print(f"Size of dataset currently {len(final_df)}", style="bright_cyan")
+		return final_df
 
-	# Translate the terms using OpenAI
+	def run_openai(final_df):
+		# Translate the terms using OpenAI
+		if use_openai_translate:
+			final_openai_translations = process_individual_terms(
+				translate_file_path=terms_file_path,
+				translate_file_name="openai_translations.csv",
+				translation_columns=['openai_translated_term', 'openai_completion_tokens', 'openai_created', 'openai_finish_reason',
+				'openai_model', 'openai_prompt_tokens', 'openai_total_tokens',
+				'openai_translation_rationale', 'openai_translation'],
+				final_df=final_df,
+				translation_function=lambda row: get_openai_translation(row, openai_error_file, console, prompt_variant, term_contexts),
+				service_name="OpenAI",
+				should_use_cached_translations=use_cached_translations,
+				should_override_wikipedia=override_wikipedia,
+				exclude_errors_file=openai_error_file if exclude_previous_errors else None,
+				variant=prompt_variant,
+				stop_requested=stop_requested,
+			)
+
+			# Extract all columns that include 'openai'
+			openai_cols  = [col for col in final_openai_translations.columns.tolist() if 'openai' in col]
+			# Merge results back
+			final_df = _merge_translations(final_df, final_openai_translations[['language_code', 'term_source'] + openai_cols], ['language_code', 'term_source'])
+			console.print(f"Number of languages with OpenAI translations: {len(final_df[final_df.openai_translated_term.notna()])}", style="bright_magenta")
+			console.print(f"Size of dataset currently {len(final_df)}", style="bright_cyan")
+		return final_df
+
+	def run_claude(final_df):
+		# Translate the terms using Claude
+		if use_claude_translate:
+			final_claude_translations = process_individual_terms(
+				translate_file_path=terms_file_path,
+				translate_file_name="claude_translations.csv",
+				translation_columns=['claude_translated_term', 'claude_output_tokens', 'claude_created', 'claude_stop_reason',
+				'claude_model', 'claude_input_tokens', 'claude_total_tokens',
+				'claude_translation_rationale', 'claude_translation'],
+				final_df=final_df,
+				translation_function=lambda row: get_claude_translation(row, claude_error_file, console, prompt_variant, term_contexts),
+				service_name="Claude",
+				should_use_cached_translations=use_cached_translations,
+				should_override_wikipedia=override_wikipedia,
+				exclude_errors_file=claude_error_file if exclude_previous_errors else None,
+				variant=prompt_variant,
+				stop_requested=stop_requested,
+			)
+
+			# Extract all columns that include 'claude'
+			claude_cols = [col for col in final_claude_translations.columns.tolist() if 'claude' in col]
+			# Merge results back
+			final_df = _merge_translations(final_df, final_claude_translations[['language_code', 'term_source'] + claude_cols], ['language_code', 'term_source'])
+			console.print(f"Number of languages with Claude translations: {len(final_df[final_df.claude_translated_term.notna()])}", style="bright_magenta")
+			console.print(f"Size of dataset currently {len(final_df)}", style="bright_cyan")
+		return final_df
+
+	def run_gemini(final_df):
+		# Translate the terms using Gemini (gemini-2.0-flash, top-ranked LLM per Kraus et al. 2025)
+		if use_gemini_translate:
+			final_gemini_translations = process_individual_terms(
+				translate_file_path=terms_file_path,
+				translate_file_name="gemini_translations.csv",
+				translation_columns=['gemini_translated_term', 'gemini_translation_rationale', 'gemini_model', 'gemini_created'],
+				final_df=final_df,
+				translation_function=lambda row: get_gemini_translation(row, gemini_error_file, console, prompt_variant, term_contexts),
+				service_name="Gemini",
+				should_use_cached_translations=use_cached_translations,
+				should_override_wikipedia=override_wikipedia,
+				exclude_errors_file=gemini_error_file if exclude_previous_errors else None,
+				variant=prompt_variant,
+				stop_requested=stop_requested,
+			)
+			gemini_cols = [col for col in final_gemini_translations.columns.tolist() if 'gemini' in col]
+			final_df = _merge_translations(final_df, final_gemini_translations[['language_code', 'term_source'] + gemini_cols], ['language_code', 'term_source'])
+			console.print(f"Number of languages with Gemini translations: {len(final_df[final_df.gemini_translated_term.notna()])}", style="bright_magenta")
+			console.print(f"Size of dataset currently {len(final_df)}", style="bright_cyan")
+		return final_df
+
+	def run_deepseek(final_df):
+		# Translate the terms using DeepSeek (deepseek-chat / DeepSeek-V3)
+		if use_deepseek_translate:
+			final_deepseek_translations = process_individual_terms(
+				translate_file_path=terms_file_path,
+				translate_file_name="deepseek_translations.csv",
+				translation_columns=['deepseek_translated_term', 'deepseek_completion_tokens', 'deepseek_created',
+				'deepseek_finish_reason', 'deepseek_model', 'deepseek_prompt_tokens', 'deepseek_total_tokens',
+				'deepseek_translation_rationale', 'deepseek_translation'],
+				final_df=final_df,
+				translation_function=lambda row: get_deepseek_translation(row, deepseek_error_file, console, prompt_variant, term_contexts),
+				service_name="DeepSeek",
+				should_use_cached_translations=use_cached_translations,
+				should_override_wikipedia=override_wikipedia,
+				exclude_errors_file=deepseek_error_file if exclude_previous_errors else None,
+				variant=prompt_variant,
+				stop_requested=stop_requested,
+			)
+			deepseek_cols = [col for col in final_deepseek_translations.columns.tolist() if 'deepseek' in col]
+			final_df = _merge_translations(final_df, final_deepseek_translations[['language_code', 'term_source'] + deepseek_cols], ['language_code', 'term_source'])
+			console.print(f"Number of languages with DeepSeek translations: {len(final_df[final_df.deepseek_translated_term.notna()])}", style="bright_magenta")
+			console.print(f"Size of dataset currently {len(final_df)}", style="bright_cyan")
+		return final_df
+
+	lanes = [(run_local, ('llama', 'gemma', 'qwen', 'mistral'))]
 	if use_openai_translate:
-		final_openai_translations = process_individual_terms(
-			translate_file_path=terms_file_path,
-			translate_file_name=f"openai_{prompt_variant}_translations.csv",
-			translation_columns=['openai_translated_term', 'openai_completion_tokens', 'openai_created', 'openai_finish_reason',
-			'openai_model', 'openai_prompt_tokens', 'openai_total_tokens',
-			'openai_translation_rationale', 'openai_translation'],
-			final_df=final_df,
-			translation_function=lambda row: get_openai_translation(row, openai_error_file, console, prompt_variant, term_contexts),
-			service_name="OpenAI",
-			should_use_cached_translations=use_cached_translations,
-			should_override_wikipedia=override_wikipedia,
-			exclude_errors_file=openai_error_file if exclude_previous_errors else None,
-			variant=prompt_variant,
-		)
-
-		# Extract all columns that include 'openai'
-		openai_cols  = [col for col in final_openai_translations.columns.tolist() if 'openai' in col]
-		# Merge results back
-		final_df = _merge_translations(final_df, final_openai_translations[['language_code', 'term_source'] + openai_cols], ['language_code', 'term_source'])
-		console.print(f"Number of languages with OpenAI translations: {len(final_df[final_df.openai_translated_term.notna()])}", style="bright_magenta")
-		console.print(f"Size of dataset currently {len(final_df)}", style="bright_cyan")
-
-	# Translate the terms using Claude
+		lanes.append((run_openai, ('openai',)))
 	if use_claude_translate:
-		final_claude_translations = process_individual_terms(
-			translate_file_path=terms_file_path,
-			translate_file_name=f"claude_{prompt_variant}_translations.csv",
-			translation_columns=['claude_translated_term', 'claude_output_tokens', 'claude_created', 'claude_stop_reason',
-			'claude_model', 'claude_input_tokens', 'claude_total_tokens',
-			'claude_translation_rationale', 'claude_translation'],
-			final_df=final_df,
-			translation_function=lambda row: get_claude_translation(row, claude_error_file, console, prompt_variant, term_contexts),
-			service_name="Claude",
-			should_use_cached_translations=use_cached_translations,
-			should_override_wikipedia=override_wikipedia,
-			exclude_errors_file=claude_error_file if exclude_previous_errors else None,
-			variant=prompt_variant,
-		)
-
-		# Extract all columns that include 'claude'
-		claude_cols = [col for col in final_claude_translations.columns.tolist() if 'claude' in col]
-		# Merge results back
-		final_df = _merge_translations(final_df, final_claude_translations[['language_code', 'term_source'] + claude_cols], ['language_code', 'term_source'])
-		console.print(f"Number of languages with Claude translations: {len(final_df[final_df.claude_translated_term.notna()])}", style="bright_magenta")
-		console.print(f"Size of dataset currently {len(final_df)}", style="bright_cyan")
-
-	# Translate the terms using Gemini (gemini-2.0-flash, top-ranked LLM per Kraus et al. 2025)
+		lanes.append((run_claude, ('claude',)))
 	if use_gemini_translate:
-		final_gemini_translations = process_individual_terms(
-			translate_file_path=terms_file_path,
-			translate_file_name=f"gemini_{prompt_variant}_translations.csv",
-			translation_columns=['gemini_translated_term', 'gemini_translation_rationale', 'gemini_model', 'gemini_created'],
-			final_df=final_df,
-			translation_function=lambda row: get_gemini_translation(row, gemini_error_file, console, prompt_variant, term_contexts),
-			service_name="Gemini",
-			should_use_cached_translations=use_cached_translations,
-			should_override_wikipedia=override_wikipedia,
-			exclude_errors_file=gemini_error_file if exclude_previous_errors else None,
-			variant=prompt_variant,
-		)
-		gemini_cols = [col for col in final_gemini_translations.columns.tolist() if 'gemini' in col]
-		final_df = _merge_translations(final_df, final_gemini_translations[['language_code', 'term_source'] + gemini_cols], ['language_code', 'term_source'])
-		console.print(f"Number of languages with Gemini translations: {len(final_df[final_df.gemini_translated_term.notna()])}", style="bright_magenta")
-		console.print(f"Size of dataset currently {len(final_df)}", style="bright_cyan")
-
-	# Translate the terms using DeepSeek (deepseek-chat / DeepSeek-V3)
+		lanes.append((run_gemini, ('gemini',)))
 	if use_deepseek_translate:
-		final_deepseek_translations = process_individual_terms(
-			translate_file_path=terms_file_path,
-			translate_file_name=f"deepseek_{prompt_variant}_translations.csv",
-			translation_columns=['deepseek_translated_term', 'deepseek_completion_tokens', 'deepseek_created',
-			'deepseek_finish_reason', 'deepseek_model', 'deepseek_prompt_tokens', 'deepseek_total_tokens',
-			'deepseek_translation_rationale', 'deepseek_translation'],
-			final_df=final_df,
-			translation_function=lambda row: get_deepseek_translation(row, deepseek_error_file, console, prompt_variant, term_contexts),
-			service_name="DeepSeek",
-			should_use_cached_translations=use_cached_translations,
-			should_override_wikipedia=override_wikipedia,
-			exclude_errors_file=deepseek_error_file if exclude_previous_errors else None,
-			variant=prompt_variant,
-		)
-		deepseek_cols = [col for col in final_deepseek_translations.columns.tolist() if 'deepseek' in col]
-		final_df = _merge_translations(final_df, final_deepseek_translations[['language_code', 'term_source'] + deepseek_cols], ['language_code', 'term_source'])
-		console.print(f"Number of languages with DeepSeek translations: {len(final_df[final_df.deepseek_translated_term.notna()])}", style="bright_magenta")
-		console.print(f"Size of dataset currently {len(final_df)}", style="bright_cyan")
+		lanes.append((run_deepseek, ('deepseek',)))
+
+	if parallel_services:
+		keys = ['language_code', 'term_source']
+
+		def run_lane(run, prefixes, source):
+			try:
+				result = run(source)
+				columns = [c for c in result if c.startswith(tuple(f'{p}_' for p in prefixes))]
+				return result[keys + columns]
+			except BaseException:
+				stop_requested.set()
+				raise
+
+		with ThreadPoolExecutor(max_workers=len(lanes)) as executor:
+			pending = [executor.submit(run_lane, run, prefixes, final_df.copy()) for run, prefixes in lanes]
+			try:
+				for future in as_completed(pending):
+					final_df = _merge_translations(final_df, future.result(), keys)
+			except BaseException:
+				stop_requested.set()
+				for future in pending:
+					future.cancel()
+				raise
+	else:
+		for run, _ in lanes:
+			final_df = run(final_df)
 
 	console.print(f"Columns of final_df currently after getting all terms: {final_df.columns}", style="bright_cyan")
 
@@ -1401,7 +1488,7 @@ if __name__ == '__main__':
 		epilog=(
 			"Examples:\n"
 			"  # Run the complete workflow; judge must remain last:\n"
-			"  python -m scripts.candidate_generation.generate_translations --terms 'Digital Humanities' --variant minimal fluent_speaker github_searcher judge\n\n"
+			"  python -m scripts.candidate_generation.generate_translations --terms 'Digital Humanities' --variant minimal fluent_scholar github_searcher judge\n\n"
 			"  # Generate independent local-model evidence without running judges:\n"
 			"  python -m scripts.candidate_generation.generate_translations --terms 'Digital Humanities' --ollama-only --variant minimal fluent_speaker github_searcher\n\n"
 			"  # Run a single variant with fine-grained control:\n"
@@ -1512,7 +1599,7 @@ if __name__ == '__main__':
 				from scripts.candidate_generation.generate_translation_prompts import aggregate_variant_translations
 				_judge_contexts = aggregate_variant_translations(local_data_directory_path, local_target_terms)
 			if not _judge_contexts:
-				print("⚠ No prior variant outputs found — run minimal/fluent_speaker/github_searcher first.")
+				print("⚠ No prior variant outputs found — run minimal/fluent_scholar/github_searcher first.")
 				continue
 		combined_translated_df, combined_processed_df, combined_grouped_df = generate_translated_terms(
 			local_data_directory_path, local_target_terms, existing_directionality_df,

@@ -47,7 +47,7 @@ from rich.table import Table
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 from scripts.utils import get_data_directory_path, get_language_family
 from scripts.analysis.compare_translations import analyze_differences
-from scripts.analysis.explore_confidence_within_variant import load_variant_df
+from scripts.analysis.explore_confidence_within_variant import load_variant_df, resolve_analysis_prompts
 
 console = Console()
 
@@ -132,6 +132,10 @@ def run_across_variant_evaluation(
     target_terms: List[str],
     variants: List[str] = ALL_VARIANTS,
     output_dir: Optional[str] = None,
+    *,
+    prompt_set: str | None = None,
+    prompt_ids: list[str] | None = None,
+    as_of: str | pd.Timestamp | None = None,
 ) -> Tuple[pd.DataFrame, pd.DataFrame]:
     """
     For each (language × service), compare translations across prompt variants.
@@ -158,13 +162,19 @@ def run_across_variant_evaluation(
     """
     all_rows = []
 
+    if prompt_set is not None and any(t.strip().casefold() != "digital humanities" for t in target_terms):
+        raise ValueError("Named historical and revised sets apply only to Digital Humanities.")
+    if (prompt_set is not None or prompt_ids is not None or as_of is not None) and output_dir is None:
+        raise ValueError("Provide a separate output_dir for an explicit observation selection.")
+    selections = resolve_analysis_prompts(variants, prompt_set=prompt_set, prompt_ids=prompt_ids)
+
     for term in target_terms:
         term_slug = term.lower().replace(' ', '_')
         console.print(f"\n📊 Cross-variant scoring: {term}", style="bold cyan")
 
         variant_dfs: Dict[str, pd.DataFrame] = {}
-        for variant in variants:
-            df = load_variant_df(data_directory_path, term_slug, variant)
+        for variant, prompt_id in selections:
+            df = load_variant_df(data_directory_path, term_slug, variant, prompt_id=prompt_id, as_of=as_of)
             if df is not None:
                 variant_dfs[variant] = df
                 console.print(f"  ✓ Loaded {len(df)} rows for '{variant}'", style="green")
@@ -271,6 +281,10 @@ def main():
     parser.add_argument('--term', nargs='+', default=['Digital Humanities'])
     parser.add_argument('--variants', nargs='+', default=ALL_VARIANTS, choices=ALL_VARIANTS)
     parser.add_argument('--output-dir', default=None)
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument('--prompt-set', choices=('historical', 'revised'))
+    selection.add_argument('--prompt-ids', nargs='+', help='One registry ID per prompt role')
+    parser.add_argument('--as-of', help='Select the latest observation at or before this UTC timestamp')
     args = parser.parse_args()
 
     data_dir = get_data_directory_path()
@@ -279,6 +293,9 @@ def main():
         target_terms=args.term,
         variants=args.variants,
         output_dir=args.output_dir,
+        prompt_set=args.prompt_set,
+        prompt_ids=args.prompt_ids,
+        as_of=args.as_of,
     )
 
 

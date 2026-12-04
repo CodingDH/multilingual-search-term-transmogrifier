@@ -18,7 +18,7 @@ class TranslationRefusedError(ValueError):
 		super().__init__(rationale)
 		self.rationale = rationale
 
-def parse_translation_response(message_content: str) -> TranslationResponse:
+def parse_translation_response(message_content: str | None) -> TranslationResponse:
 	"""
 	Validate a production candidate response through the shared Pydantic parser.
 

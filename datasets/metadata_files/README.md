@@ -9,6 +9,7 @@ Project-level metadata about the languages, scripts, families, and service-suppo
 | Tier | Files |
 | --- | --- |
 | Primary dataset | `language_codes_comprehensive.csv` |
+| Prompt registry | `prompt_registry.csv` |
 | Derived from primary | `language_scripts_long.csv`, `iso_639_set5.csv` |
 | Per-pair editorial decisions | `family_reconciliation.csv`, `language_family_assignments.json` |
 | Service-support snapshots | `service_language_code_support.csv`, `service_language_code_support.backup_*.csv` |
@@ -17,6 +18,23 @@ Project-level metadata about the languages, scripts, families, and service-suppo
 | Cached upstream source data | `cldr-cache/`, `glottolog-cache/`, `iso_639_choices_directionality_wikimedia.csv` |
 | Analysis artifacts | `source_overlap_venn.csv` |
 | Legacy / superseded | `iso_639_choices.csv`, `iso_639_extended_choices.csv` |
+
+## `prompt_registry.csv`
+
+The prompt registry assigns immutable short identifiers to the exact system and
+user templates used by candidate-generation conditions. Candidate and error
+observations store `prompt_id`; prompt variant, version, wording, status, and
+first-use dates are resolved through this registry. A wording change requires a
+new registry row and `prompt_id`. Repeating an unchanged prompt creates a new
+observation under the existing identifier.
+
+Historical prompts remain in the registry after archival, with
+`coding_dh_archived_at_utc` recording the explicit transition rather than
+inferring it from a replacement prompt's first use. A blank
+`coding_dh_first_used_at_utc` identifies an active prompt that has not yet
+produced a successful stored observation. The pipeline populates that field
+atomically after the first successful candidate is saved rather than assigning
+a planned date.
 
 The build script is `scripts/language_metadata/generate_language_codes.py`; see [scripts/language_metadata/README.md](../../scripts/language_metadata/README.md) for the orchestration, and [notebooks/01_language_exploration.ipynb](../../notebooks/01_language_exploration.ipynb) for analytical context on every column documented here.
 

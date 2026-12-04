@@ -5,6 +5,8 @@ from __future__ import annotations
 import os
 import hashlib
 import json
+from functools import wraps
+from threading import Lock
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import List, Optional
@@ -13,6 +15,19 @@ import pandas as pd
 
 from scripts.utils import read_csv_file
 
+observation_write_lock = Lock()
+
+
+def _serialize_error_write(function):
+	"""Prevent overlapping error-log appends or schema updates."""
+	@wraps(function)
+	def write(*args, **kwargs):
+		with observation_write_lock:
+			return function(*args, **kwargs)
+	return write
+
+
+@_serialize_error_write
 def log_error_to_file(
 	error_file_path: str,
 	additional_data: dict,
@@ -36,13 +51,12 @@ def log_error_to_file(
 	"""
 	additional_data = dict(additional_data)
 	variant = additional_data.get("variant")
-	if variant and not additional_data.get("prompt_version"):
+	if variant and not additional_data.get("prompt_id"):
 		# Import locally to keep this low-level logger usable without loading the
 		# prompt module unless an LLM prompt error is actually being recorded.
 		from scripts.candidate_generation.translation_prompts import get_prompt_metadata
 
-		prompt_metadata = get_prompt_metadata(str(variant))
-		additional_data.update(prompt_metadata)
+		additional_data["prompt_id"] = get_prompt_metadata(str(variant))["prompt_id"]
 	observed_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 	error_service = Path(error_file_path).stem.removesuffix("_translation_errors")
 	payload = {

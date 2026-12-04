@@ -1,14 +1,14 @@
 """
 Translation prompt variants for comparative testing.
 
-Version 2 independent variants run in this fixed order:
+Revised independent variants run in this fixed order:
 1. minimal: bare instruction, no system prompt, no scaffolding (baseline)
 2. fluent_scholar: combines disciplinary and target-language authority
 3. github_searcher: frames translation as studying GitHub communities across many languages
 
 The historical fluent_speaker variant remains importable for provenance but is
-not part of future default runs. The judge remains pending until the source-label
-and source-description experiment determines its version 2 wording.
+not part of future default runs. The production judge uses the revised
+source-description prompt under its own registry ID.
 
 System prompts
 --------------
@@ -22,6 +22,12 @@ Per-provider handling for `minimal` (None system prompt):
 
 The point is that 'no system prompt' should be an actual absence, not an empty string, since providers handle empty-string system prompts differently (some apply defaults, some treat as a real signal). Always omit the parameter.
 """
+
+from scripts.candidate_generation.prompt_registry import (
+    get_active_prompt_record,
+    get_prompt_metadata,
+    render_prompt_template,
+)
 
 # ── Source categorisation for the judge prompt ───────────────────────────────
 # Three epistemic stances on "what is a translation":
@@ -37,26 +43,7 @@ PROMPT_VARIANT_DESCRIPTIONS = {
     'github_searcher': 'LLM framed as a researcher studying communities on GitHub across many languages',
 }
 
-PROMPT_VERSION_BY_VARIANT = {
-    'minimal': '2',
-    'fluent_speaker': '1',
-    'fluent_scholar': '2',
-    'github_searcher': '2',
-    'judge': '1',
-}
-
 DEFAULT_INDEPENDENT_VARIANTS = ('minimal', 'fluent_scholar', 'github_searcher')
-
-
-def get_prompt_metadata(variant: str) -> dict[str, str]:
-    """Return the immutable identifier and version for an active prompt variant."""
-    if variant not in PROMPT_VERSION_BY_VARIANT:
-        raise ValueError(f"Unknown prompt variant: {variant!r}")
-    version = PROMPT_VERSION_BY_VARIANT[variant]
-    return {
-        'prompt_id': f'candidate_{variant}_v{version}',
-        'prompt_version': version,
-    }
 
 # Descriptions for the machine translation baseline services.
 MT_SERVICE_DESCRIPTIONS = {
@@ -129,22 +116,6 @@ _HISTORICAL_SCHOLAR_SYSTEM_PROMPT = (
     "You are a {term_source} scholar who speaks many languages."
 )
 
-_FLUENT_SCHOLAR_SYSTEM_PROMPT = (
-    "You are a {term_source} scholar and a fluent {language_name} speaker."
-)
-
-# Goal-oriented system prompt for github_searcher. Frames the model as a
-# corpus-builder rather than a scholar. The contrast with _SCHOLAR_SYSTEM_PROMPT
-# is the variant's core test: does goal-orientation (translate-to-find) shape
-# translation choices differently than scholarly framing (translate-for-accuracy)?
-_GITHUB_SEARCHER_SYSTEM_PROMPT = (
-    "You are a researcher studying {term_source} coding communities on GitHub. "
-    "Because GitHub is a global platform, you need to translate {term_source} "
-    "into {language_name} for use as a search query to identify relevant "
-    "activity across repositories, users, issues, and topics."
-)
-
-
 def get_system_prompt(
     variant: str,
     term_source: str,
@@ -174,17 +145,19 @@ def get_system_prompt(
         )
     if variant == 'minimal':
         return None
-    if variant == 'github_searcher':
+    if variant in {'github_searcher', 'judge'}:
         if language_name is None:
-            raise ValueError("github_searcher requires language_name")
-        return _GITHUB_SEARCHER_SYSTEM_PROMPT.format(
+            raise ValueError(f"{variant} requires language_name")
+        return render_prompt_template(
+            get_active_prompt_record(variant)['system_prompt_template'],
             term_source=term_source,
             language_name=language_name,
         )
     if variant == 'fluent_scholar':
         if language_name is None:
             raise ValueError("fluent_scholar requires language_name")
-        return _FLUENT_SCHOLAR_SYSTEM_PROMPT.format(
+        return render_prompt_template(
+            get_active_prompt_record(variant)['system_prompt_template'],
             term_source=term_source,
             language_name=language_name,
         )
@@ -213,11 +186,11 @@ def get_minimal_prompt(term_source: str, language_name: str, language_code: str)
     str		 The formatted user prompt for the minimal variant.
 
     """
-    return (
-        f"Translate '{term_source}' into {language_name} (ISO {language_code}). "
-        f"Provide your translation and rationale. Return ONLY valid JSON with no "
-        f"other text: "
-        f'{{"candidate_term": "...", "candidate_rationale": "..."}}'
+    return render_prompt_template(
+        get_active_prompt_record('minimal')['user_prompt_template'],
+        term_source=term_source,
+        language_name=language_name,
+        language_code=language_code,
     )
 
 
@@ -242,11 +215,11 @@ def get_fluent_scholar_prompt(
     language_code: str,
 ) -> str:
     """Return the matched version 2 request for the combined authority role."""
-    return (
-        f"Translate '{term_source}' into {language_name} (ISO {language_code}). "
-        f"Provide your translation and rationale in {language_name}. Return ONLY "
-        f"valid JSON with no other text: "
-        f'{{"candidate_term": "...", "candidate_rationale": "..."}}'
+    return render_prompt_template(
+        get_active_prompt_record('fluent_scholar')['user_prompt_template'],
+        term_source=term_source,
+        language_name=language_name,
+        language_code=language_code,
     )
 
 
@@ -258,15 +231,15 @@ def get_github_searcher_prompt(term_source: str, language_name: str, language_co
     will be used as a search query) shapes translation choices differently than
     scholarly framing.
     """
-    return (
-        f"Translate '{term_source}' into {language_name} (ISO {language_code}). "
-        f"Provide your translation and rationale. Return ONLY valid JSON with no "
-        f"other text: "
-        f'{{"candidate_term": "...", "candidate_rationale": "..."}}'
+    return render_prompt_template(
+        get_active_prompt_record('github_searcher')['user_prompt_template'],
+        term_source=term_source,
+        language_name=language_name,
+        language_code=language_code,
     )
 
 
-def get_judge_prompt(
+def get_historical_judge_prompt(
     term_source: str,
     language_name: str,
     language_code: str,
@@ -370,6 +343,56 @@ def get_judge_prompt(
         "{\"candidate_term\": \"...\", \"candidate_rationale\": \"...\"}"
     )
     return prompt
+
+
+def get_judge_prompt(
+    term_source: str,
+    language_name: str,
+    language_code: str,
+    existing_translations: dict | None = None,
+) -> str:
+    """Render the active judge prompt with ordered candidates and source provenance."""
+    evidence = (existing_translations or {}).get("unique_translations", [])
+    if not evidence:
+        raise ValueError(f"No supplied judge candidates for {term_source} ({language_code})")
+    service_notes = {
+        "claude": "hosted LLM by Anthropic",
+        "openai": "hosted LLM by OpenAI",
+        "gemini": "hosted LLM by Google",
+        "deepseek": "hosted LLM by DeepSeek",
+        **dict.fromkeys(("llama", "gemma", "qwen", "mistral"), "open-weight LLM running locally through Ollama"),
+        "Google Translate": "automated machine translation by Google",
+        "EasyNMT": "neural machine translation using Helsinki-NLP models",
+        "Lingvanex": "automated machine translation by Lingvanex",
+        "Wikipedia": "label obtained from an interlanguage link to the Wikipedia article on the source concept, rather than generated by a translation service in this pipeline.",
+    }
+    role_notes = {
+        "minimal": "bare instruction with no system-role framing",
+        "fluent_scholar": "model asked to respond as both a scholar and a fluent speaker",
+        "github_searcher": "model framed as a researcher constructing multilingual GitHub searches",
+    }
+    notes = []
+    for source in sorted({label for item in evidence for label in item["sources"]}, key=str.casefold):
+        service, separator, role = source.partition("/")
+        if separator:
+            description = f"{service_notes[service]}; {role_notes[role]}"
+        else:
+            description = service_notes[service]
+            if service == "Wikipedia" and term_source == "Digital Humanities":
+                description = description.replace("the source concept", "Digital Humanities")
+        notes.append(f"- {source}: {description}")
+    candidates = [
+        f"{i}. {item['translation']} - Sources: {', '.join(item['sources'])}"
+        for i, item in enumerate(evidence, 1)
+    ]
+    return render_prompt_template(
+        get_active_prompt_record("judge")["user_prompt_template"].replace("\r\n", "\n"),
+        term_source=term_source,
+        language_name=language_name,
+        language_code=language_code,
+        source_descriptions="\n".join(notes),
+        ordered_candidates="\n".join(candidates),
+    )
 
 
 # Ordered dict — judge must always be last.

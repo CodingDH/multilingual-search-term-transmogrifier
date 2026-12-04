@@ -60,3 +60,7 @@ Article-specific visual materials are stored with this guide:
 Shared pipeline diagrams that may support more than one publication are stored
 in the repository-level [`diagrams/`](../../../diagrams/) directory.
 
+
+## Historical Analysis Notebooks
+
+See the [DHQ notebook snapshot](notebooks/README.md) for the pinned inputs, notebook links, and private search-export requirements.

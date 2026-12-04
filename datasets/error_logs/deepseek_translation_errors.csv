@@ -1,33 +1,392 @@
-error_date,error_url,status_code,error_message,term_source,language_code,variant,deepseek_translated_term
-2026-05-11,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""Nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà ",Digital Humanities,bqv,minimal,
-2026-05-11,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""Aɖaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋa",Digital Humanities,bsc,minimal,
-2026-05-11,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""N̄kwa-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-n",Digital Humanities,eka,minimal,
+error_date,error_url,status_code,error_message,term_source,language_code,variant,deepseek_translated_term,prompt_id,error_observation_id,error_service,coding_dh_generated_at_utc
+2026-05-11,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""Nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà kà nɛ̀ nɛ̀ kà ",Digital Humanities,bqv,minimal,,p_min_01,,,
+2026-05-11,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""Aɖaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋa",Digital Humanities,bsc,minimal,,p_min_01,,,
+2026-05-11,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""N̄kwa-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-nti-n",Digital Humanities,eka,minimal,,p_min_01,,,
 2026-05-11,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: ```json
 {
-  ""translated_term"": ""Ntxiab Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib",Digital Humanities,hmd,minimal,
-2026-05-11,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó",Digital Humanities,bvb,minimal,
-2026-05-11,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""Mɛdʉ̄ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ",Digital Humanities,ybb,minimal,
-2026-05-11,deepseek.chat.completions.create - General Exception,500,"Could not parse translation response: {""translated_term"": ""Mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfô",Digital Humanities,fan,minimal,
-2026-05-11,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""Sɔkɔrɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔn",Digital Humanities,lcp,minimal,
-2026-05-11,deepseek.chat.completions.create - General Exception,500,"Could not parse translation response: {""translated_term"": ""Númɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́",Digital Humanities,yav,minimal,
+  ""translated_term"": ""Ntxiab Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib Nzhib",Digital Humanities,hmd,minimal,,p_min_01,,,
+2026-05-11,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó Bóó",Digital Humanities,bvb,minimal,,p_min_01,,,
+2026-05-11,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""Mɛdʉ̄ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ Ŋkʉ̄ʼ Ŋgʉ̄ʼ",Digital Humanities,ybb,minimal,,p_min_01,,,
+2026-05-11,deepseek.chat.completions.create - General Exception,500,"Could not parse translation response: {""translated_term"": ""Mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfôlôgô mfô",Digital Humanities,fan,minimal,,p_min_01,,,
+2026-05-11,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""Sɔkɔrɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔn",Digital Humanities,lcp,minimal,,p_min_01,,,
+2026-05-11,deepseek.chat.completions.create - General Exception,500,"Could not parse translation response: {""translated_term"": ""Númɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́ nɛ́ kɛ́lɛ́ ɛ́",Digital Humanities,yav,minimal,,p_min_01,,,
 2026-05-11,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {
-  ""translated_term"": ""⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛",Digital Humanities,zbl,minimal,
-2026-05-11,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""Mɛtɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛn",Digital Humanities,bkm,minimal,
+  ""translated_term"": ""⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛",Digital Humanities,zbl,minimal,,p_min_01,,,
+2026-05-11,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""Mɛtɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛn",Digital Humanities,bkm,minimal,,p_min_01,,,
 2026-05-11,deepseek.chat.completions.create - General Exception,500,"Could not parse translation response: ```json
 {
-  ""translated_term"": ""Peskotomuhkati-wolastoqey naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka na",Digital Humanities,pqm,minimal,
-2026-05-11,deepseek.chat.completions.create - General Exception,500,"Could not parse translation response: {""translated_term"": ""Adesaa Nɔ́ Ní Náá Ní Kɛ́ Ní Náá Ní Kɛ́ Ní Náá Ní Kɛ́ Ní Náá Ní Kɛ́ Ní Náá Ní Kɛ́ Ní Náá Ní Kɛ́ Ní Náá Ní Kɛ́ Ní Náá Ní Kɛ́ Ní Náá Ní Kɛ́ Ní Náá Ní Kɛ́ Ní Náá Ní Kɛ́ Ní Náá Ní Kɛ́ ",Digital Humanities,ada,minimal,
-2026-05-11,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""Mbaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋa",Digital Humanities,mua,minimal,
+  ""translated_term"": ""Peskotomuhkati-wolastoqey naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka naka na",Digital Humanities,pqm,minimal,,p_min_01,,,
+2026-05-11,deepseek.chat.completions.create - General Exception,500,"Could not parse translation response: {""translated_term"": ""Adesaa Nɔ́ Ní Náá Ní Kɛ́ Ní Náá Ní Kɛ́ Ní Náá Ní Kɛ́ Ní Náá Ní Kɛ́ Ní Náá Ní Kɛ́ Ní Náá Ní Kɛ́ Ní Náá Ní Kɛ́ Ní Náá Ní Kɛ́ Ní Náá Ní Kɛ́ Ní Náá Ní Kɛ́ Ní Náá Ní Kɛ́ Ní Náá Ní Kɛ́ ",Digital Humanities,ada,minimal,,p_min_01,,,
+2026-05-11,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""Mbaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋaŋa",Digital Humanities,mua,minimal,,p_min_01,,,
 2026-05-11,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: ```json
 {
-""translated_term"": ""s7í7a7 k̓s7í7a7 k̓a7 k̓s7í7a7 k̓a7 k̓s7í7a7 k̓a7 k̓s7í7a7 k̓a7 k̓s7í7a7 k̓a7 k̓s7í7a7 k̓a7 k̓s7í7a7 k̓a7 k̓s7í7a7 k̓a7 k̓s7í7a7 k̓a7 k̓s7í7a7 k̓a7 k̓s7í7a7 k̓a7 k̓s7í7a7 ",Digital Humanities,lil,minimal,
-2026-05-11,deepseek.chat.completions.create - General Exception,500,"Could not parse translation response: {""translated_term"": ""𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐",Digital Humanities,vai,minimal,
-2026-05-11,deepseek.chat.completions.create - General Exception,500,"Could not parse translation response: {""translated_term"": ""Dene K’ę̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́",Digital Humanities,chp,minimal,
-2026-05-20,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""Kpɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔ",Digital Humanities,kro,fluent_speaker,
-2026-05-20,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""Adesua a Ɛfa Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔd",Digital Humanities,ak,github_searcher,
-2026-05-20,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""ᑎᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃ",Digital Humanities,cr,github_searcher,
-2026-05-20,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""ᑎᑎᐧᐋᐧᐱᐦᐃᑫᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃ",Digital Humanities,cwd,github_searcher,
-2026-05-20,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""𐼸𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴",Digital Humanities,sog,github_searcher,
-2026-05-20,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""𐊭𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲",Digital Humanities,xcr,github_searcher,
-2026-05-20,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""Aŋkɔrɔkɔrɔ mɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛ",Digital Humanities,bsc,fluent_speaker,
-2026-05-20,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""𐪃𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚",Digital Humanities,xna,github_searcher,
+""translated_term"": ""s7í7a7 k̓s7í7a7 k̓a7 k̓s7í7a7 k̓a7 k̓s7í7a7 k̓a7 k̓s7í7a7 k̓a7 k̓s7í7a7 k̓a7 k̓s7í7a7 k̓a7 k̓s7í7a7 k̓a7 k̓s7í7a7 k̓a7 k̓s7í7a7 k̓a7 k̓s7í7a7 k̓a7 k̓s7í7a7 k̓a7 k̓s7í7a7 ",Digital Humanities,lil,minimal,,p_min_01,,,
+2026-05-11,deepseek.chat.completions.create - General Exception,500,"Could not parse translation response: {""translated_term"": ""𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐𗤁𗥦𗤁𗥐",Digital Humanities,vai,minimal,,p_min_01,,,
+2026-05-11,deepseek.chat.completions.create - General Exception,500,"Could not parse translation response: {""translated_term"": ""Dene K’ę̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨̨́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́",Digital Humanities,chp,minimal,,p_min_01,,,
+2026-05-20,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""Kpɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔnɔ",Digital Humanities,kro,fluent_speaker,,p_fsp_01,,,
+2026-05-20,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""Adesua a Ɛfa Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔde Nsɛm a Wɔd",Digital Humanities,ak,github_searcher,,p_ghs_01,,,
+2026-05-20,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""ᑎᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃᑲᓇᐦᐃᑭᐦᐃ",Digital Humanities,cr,github_searcher,,p_ghs_01,,,
+2026-05-20,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""ᑎᑎᐧᐋᐧᐱᐦᐃᑫᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃᐧᓂᐦᐃᐧᐁᐧᐃ",Digital Humanities,cwd,github_searcher,,p_ghs_01,,,
+2026-05-20,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""𐼸𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴𐼰𐼳𐼰𐼴",Digital Humanities,sog,github_searcher,,p_ghs_01,,,
+2026-05-20,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""𐊭𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲𐊰𐊲",Digital Humanities,xcr,github_searcher,,p_ghs_01,,,
+2026-05-20,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""Aŋkɔrɔkɔrɔ mɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛnɛ",Digital Humanities,bsc,fluent_speaker,,p_fsp_01,,,
+2026-05-20,deepseek.chat.completions.create - ParseError,400,"Could not parse translation response: {""translated_term"": ""𐪃𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚𐪁𐪑𐪃𐪗𐪑𐪉𐪚",Digital Humanities,xna,github_searcher,,p_ghs_01,,,
+2026-11-24,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,aro,minimal,,p_min_02,err_e2b56198619cbf55dd9d,deepseek,2026-11-24T23:27:39.506402Z
+2026-11-24,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,ccr,minimal,,p_min_02,err_5885237b04b19b79d25e,deepseek,2026-11-24T23:36:42.534541Z
+2026-11-24,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,ecy,minimal,,p_min_02,err_51134ad0a62885f2f8a0,deepseek,2026-11-24T23:43:20.699420Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,ria,minimal,,p_min_02,err_d27e42038a3e15a60383,deepseek,2026-11-25T00:25:17.503118Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,tce,minimal,,p_min_02,err_099e6ed2e0e80bfbe983,deepseek,2026-11-25T00:36:56.207845Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,tgx,minimal,,p_min_02,err_3be2281847bcf1b9fba1,deepseek,2026-11-25T00:37:53.407904Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,tht,minimal,,p_min_02,err_cf40fe879284df06a29a,deepseek,2026-11-25T00:38:19.767250Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 5031 [type=json_invalid, input_value='{""candidate_term"": ""Ava ...kafa iskerapa isu sielk', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,avk,fluent_scholar,,p_fsc_01,err_bdd1d61e43498626e5f1,deepseek,2026-11-25T01:34:28.508140Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing an object at line 1 column 104 [type=json_invalid, input_value='{""candidate_term"": ""Egbe...e Ọmwan-Ọkpọmwan""', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,bin,fluent_scholar,,p_fsc_01,err_826b3ccdbf0dd77a6758,deepseek,2026-11-25T01:41:57.364265Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2150 [type=json_invalid, input_value='{""candidate_term"": ""ꪒ...ꪊꪸꪒ ꪵꪣꪙꪈ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,blt,fluent_scholar,,p_fsc_01,err_252d6864f9c821df46e6,deepseek,2026-11-25T01:43:40.374737Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 4146 [type=json_invalid, input_value='{""candidate_term"": ""Digi...yolo\'na riyolo\'na riy', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,bug,fluent_scholar,,p_fsc_01,err_2bff1fb698af9e72d4f7,deepseek,2026-11-25T01:47:06.548348Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2160 [type=json_invalid, input_value='{""candidate_term"": ""𑄓...𑄟𑄴 𑄇𑄧𑄢', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,ccp,fluent_scholar,,p_fsc_01,err_e02548c0bf66ded9386d,deepseek,2026-11-25T01:49:25.148039Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2176 [type=json_invalid, input_value='{""candidate_term"": ""ᒪ... ᒪᓯᓇᐦᐄᑭᐧ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,crj,fluent_scholar,,p_fsc_01,err_bdee014e0f3c3fb10296,deepseek,2026-11-25T01:57:12.812157Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2165 [type=json_invalid, input_value='{""candidate_term"": ""ᒪ...ᔨᒥᐦᐆᐧᐃᓐ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,crl,fluent_scholar,,p_fsc_01,err_c235712f2da68e29e059,deepseek,2026-11-25T01:57:56.165086Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2179 [type=json_invalid, input_value='{""candidate_term"": ""ᑭ...ᐣ ᐊᓂᑕ ᐅᑎᓯ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,crm,fluent_scholar,,p_fsc_01,err_3336edea61589020ad48,deepseek,2026-11-25T01:58:28.417116Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2166 [type=json_invalid, input_value='{""candidate_term"": ""ᑭ...ᓇᒧᐃᐧᐣ ᐊᔭ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,csw,fluent_scholar,,p_fsc_01,err_e2e76f5b1949a5494c16,deepseek,2026-11-25T01:59:14.495329Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2298 [type=json_invalid, input_value='{""candidate_term"": ""Digi...ꠛꠣꠄ ꠀꠄ ꠛꠥ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,eky,fluent_scholar,,p_fsc_01,err_d5db1838b7cbe2ecb739,deepseek,2026-11-25T02:04:59.056089Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 4633 [type=json_invalid, input_value='{""candidate_term"": ""Digi...n̄kpọ n̄kpọ n̄kp', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,ibb,fluent_scholar,,p_fsc_01,err_f42ca4e4b4cca956c222,deepseek,2026-11-25T02:20:54.231660Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2312 [type=json_invalid, input_value='{""candidate_term"": ""ᥖ...ᥰ ᥐᥣᥢᥰ ᥓᥧ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,kht,fluent_scholar,,p_fsc_01,err_7005cb39804ac2773c79,deepseek,2026-11-25T02:28:36.598311Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2725 [type=json_invalid, input_value='{""candidate_term"": ""𐘀... 𐡭𐡮𐡯𐡰𐡱', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,lab,fluent_scholar,,p_fsc_01,err_2f6c1fbde8965c291041,deepseek,2026-11-25T02:35:27.311487Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2347 [type=json_invalid, input_value='{""candidate_term"": ""ꓝ...ꓲ ꓟꓬꓱꓸ ꓐꓯ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,lis,fluent_scholar,,p_fsc_01,err_074cd517f5a081aff1db,deepseek,2026-11-25T02:38:08.505303Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2211 [type=json_invalid, input_value='{""candidate_term"": ""ᒪ... ᑲᐃᓯ ᐃᑕᐧᐃ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,ojs,fluent_scholar,,p_fsc_01,err_f380d259a44b5f7b4b8d,deepseek,2026-11-25T02:59:16.704356Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2731 [type=json_invalid, input_value='{""candidate_term"": ""𐒰... 𐓈𐓂𐓄𐓎𐓊', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,osa,fluent_scholar,,p_fsc_01,err_23a4a4b9651a8f14ab51,deepseek,2026-11-25T03:00:01.648218Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2415 [type=json_invalid, input_value='{""candidate_term"": ""ꕪ...ꕒ ꕪꕮ ꕯꕮ ꕶ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,vai,fluent_scholar,,p_fsc_01,err_a2f920c442e8b5cacd06,deepseek,2026-11-25T03:33:01.018219Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2734 [type=json_invalid, input_value='{""candidate_term"": ""𐤣...𐤦 𐤠𐤭𐤯𐤦', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,xld,fluent_scholar,,p_fsc_01,err_6604ab611c9efc61e0b0,deepseek,2026-11-25T03:37:09.098640Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2708 [type=json_invalid, input_value='{""candidate_term"": ""𐫅...𐫃 𐫀𐫝 𐫤𐫇', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,xmn,fluent_scholar,,p_fsc_01,err_86607399862e74f1d6a4,deepseek,2026-11-25T03:37:37.065402Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 3132 [type=json_invalid, input_value='{""candidate_term"": ""Diji...ŋaŋaŋaŋaŋaŋaŋaŋ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,zag,fluent_scholar,,p_fsc_01,err_71fbbb2f659c4ec6ad69,deepseek,2026-11-25T03:40:50.807207Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,aro,minimal,,p_min_02,err_ba0bc14c69a905cd8387,deepseek,2026-11-25T14:52:40.532791Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,ccr,minimal,,p_min_02,err_3a90ba1058acefade229,deepseek,2026-11-25T14:52:43.882115Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,ecy,minimal,,p_min_02,err_681aaf5d4cdae1676e9e,deepseek,2026-11-25T14:52:49.645863Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,ria,minimal,,p_min_02,err_1721960eee1942406cc0,deepseek,2026-11-25T14:52:54.285524Z
+2026-11-25,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795618377' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,tce,minimal,,p_min_02,err_63df4706713cd7c608ac,deepseek,2026-11-25T14:52:59.141888Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,tgx,minimal,,p_min_02,err_319609f2d74aea0af560,deepseek,2026-11-25T14:53:03.840484Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,tht,minimal,,p_min_02,err_85bf67c346ffe73e46ab,deepseek,2026-11-25T14:53:09.065697Z
+2026-11-25,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795629118' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,avk,fluent_scholar,,p_fsc_01,err_eb4f52ef0f27cc9dc53f,deepseek,2026-11-25T17:52:01.146578Z
+2026-11-25,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795629122' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,bin,fluent_scholar,,p_fsc_01,err_2aa873d935837a6a1875,deepseek,2026-11-25T17:52:04.840320Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2276 [type=json_invalid, input_value='{""candidate_term"": ""ꪒ...꪿ꪮꪙ ꪜꪴ꪿ ꪹ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,blt,fluent_scholar,,p_fsc_01,err_2a2ef5128dc8de7cd638,deepseek,2026-11-25T17:52:13.445258Z
+2026-11-25,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795629136' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,bug,fluent_scholar,,p_fsc_01,err_93c8524ce6a58b82d240,deepseek,2026-11-25T17:52:19.529583Z
+2026-11-25,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795629142' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,ccp,fluent_scholar,,p_fsc_01,err_79464bcd3102c08d6161,deepseek,2026-11-25T17:52:28.211463Z
+2026-11-25,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795629151' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,crj,fluent_scholar,,p_fsc_01,err_cf04ad420e3f36c5e251,deepseek,2026-11-25T17:52:35.306388Z
+2026-11-25,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795629158' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,crl,fluent_scholar,,p_fsc_01,err_c9d3912b809fe5731422,deepseek,2026-11-25T17:52:43.249886Z
+2026-11-25,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795629166' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,crm,fluent_scholar,,p_fsc_01,err_910f50d482636dde605d,deepseek,2026-11-25T17:52:52.313075Z
+2026-11-25,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795629175' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,csw,fluent_scholar,,p_fsc_01,err_04ace4633540755aa794,deepseek,2026-11-25T17:52:59.067135Z
+2026-11-25,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795629180' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,eky,fluent_scholar,,p_fsc_01,err_4ed9832959ea25857af8,deepseek,2026-11-25T17:53:03.414843Z
+2026-11-25,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795629185' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,ibb,fluent_scholar,,p_fsc_01,err_c9c65c7b995381768af9,deepseek,2026-11-25T17:53:08.018148Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2312 [type=json_invalid, input_value='{""candidate_term"": ""ᥖ...ᥰ ᥐᥣᥢᥰ ᥓᥧ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,kht,fluent_scholar,,p_fsc_01,err_e3e4b031cfa4edb9ec77,deepseek,2026-11-25T17:53:17.483591Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2714 [type=json_invalid, input_value='{""candidate_term"": ""𐘀...𐡤 𐡥𐡦𐡧𐡨', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,lab,fluent_scholar,,p_fsc_01,err_8e83ea1875c7afe614bd,deepseek,2026-11-25T17:53:27.068976Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2270 [type=json_invalid, input_value='{""candidate_term"": ""ꓝ...ꓲꓔꓲꓡ ꓦꓲꓟ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,lis,fluent_scholar,,p_fsc_01,err_5af8efba209d66dab7fb,deepseek,2026-11-25T17:53:38.649490Z
+2026-11-25,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795629221' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,ojs,fluent_scholar,,p_fsc_01,err_863d80e64c3ec832b416,deepseek,2026-11-25T17:53:45.883528Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2727 [type=json_invalid, input_value='{""candidate_term"": ""𐒰...𐓊𐓎𐓓𐓎 𐓄', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,osa,fluent_scholar,,p_fsc_01,err_09f92e0a245f775d725d,deepseek,2026-11-25T17:53:55.210628Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2413 [type=json_invalid, input_value='{""candidate_term"": ""ꕪ...ꕮ ꕪꕮ ꕮꕮ ꕶ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,vai,fluent_scholar,,p_fsc_01,err_0c3ac227765d7ac148d9,deepseek,2026-11-25T17:54:04.754813Z
+2026-11-25,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2736 [type=json_invalid, input_value='{""candidate_term"": ""𐤣...𐤩 𐤶𐤠𐤭𐤠', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,xld,fluent_scholar,,p_fsc_01,err_2c08f0230bc16c1649de,deepseek,2026-11-25T17:54:14.119714Z
+2026-11-25,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795629256' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,xmn,fluent_scholar,,p_fsc_01,err_d33e45b7a14a17bfa75d,deepseek,2026-11-25T17:54:19.191683Z
+2026-11-25,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795629261' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,zag,fluent_scholar,,p_fsc_01,err_6042baf41b52da5d2be2,deepseek,2026-11-25T17:54:23.391368Z
+2026-11-26,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795661210' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,ak,github_searcher,,p_ghs_02,err_2910b991294ed682ebd3,deepseek,2026-11-26T02:46:51.954780Z
+2026-11-26,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795661214' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,akk,github_searcher,,p_ghs_02,err_0db2ca637fc724d1faa6,deepseek,2026-11-26T02:46:56.906893Z
+2026-11-26,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795661219' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,akz,github_searcher,,p_ghs_02,err_5e040d6ae6e697075e52,deepseek,2026-11-26T02:47:02.976839Z
+2026-11-26,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795661229' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,ale,github_searcher,,p_ghs_02,err_a49d15497623c371e0f4,deepseek,2026-11-26T02:47:16.211559Z
+2026-11-26,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795661244' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,aln,github_searcher,,p_ghs_02,err_f408ba7c5a6a3e5de5e0,deepseek,2026-11-26T02:47:29.737766Z
+2026-11-26,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795661256' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,als,github_searcher,,p_ghs_02,err_380a452e391d8e4e5d56,deepseek,2026-11-26T02:47:42.642291Z
+2026-11-26,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795661272' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,alt,github_searcher,,p_ghs_02,err_903a93cf630cff08ef52,deepseek,2026-11-26T02:47:54.606085Z
+2026-11-26,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795661276' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,am,github_searcher,,p_ghs_02,err_7066ef00f7e74035b391,deepseek,2026-11-26T02:48:01.515547Z
+2026-11-26,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795661284' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,amo,github_searcher,,p_ghs_02,err_123d3f86d88c9b2aa654,deepseek,2026-11-26T02:48:05.830781Z
+2026-11-26,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795707825' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,aro,minimal,,p_min_02,err_eecb0d2644e781eac7be,deepseek,2026-11-26T15:43:46.915981Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,ccr,minimal,,p_min_02,err_25a35b15c447dae03b3c,deepseek,2026-11-26T15:43:50.131091Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,ecy,minimal,,p_min_02,err_f86b9e4f5745b6239729,deepseek,2026-11-26T15:44:09.858139Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,ria,minimal,,p_min_02,err_59734d6a8948556255d3,deepseek,2026-11-26T15:44:34.083137Z
+2026-11-26,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795707884' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,tce,minimal,,p_min_02,err_7aeafe2f0ff56d8a4c75,deepseek,2026-11-26T15:44:49.762461Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,tgx,minimal,,p_min_02,err_6c1b7e4c7cbed9febdd2,deepseek,2026-11-26T15:45:07.938058Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,tht,minimal,,p_min_02,err_dee953328a3288abde01,deepseek,2026-11-26T15:45:42.278923Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,aro,minimal,,p_min_02,err_10d9af3dc2bb432bc87b,deepseek,2026-11-26T15:59:50.628895Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,ccr,minimal,,p_min_02,err_221a5a4e23832d2dd47b,deepseek,2026-11-26T15:59:53.585094Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,ecy,minimal,,p_min_02,err_3ddeb7c3087733e9b92d,deepseek,2026-11-26T15:59:56.900513Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,ria,minimal,,p_min_02,err_294a3a5f03e56aa042f4,deepseek,2026-11-26T16:00:01.456485Z
+2026-11-26,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795708803' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,tce,minimal,,p_min_02,err_2dde1a5d03be64c2f292,deepseek,2026-11-26T16:00:09.406674Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,tgx,minimal,,p_min_02,err_415ad1c66ef93faf8d9b,deepseek,2026-11-26T16:00:14.960518Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,tht,minimal,,p_min_02,err_b41b6d5c3eba10ab06e0,deepseek,2026-11-26T16:00:19.765758Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,aro,minimal,,p_min_02,err_4a103e1829372141866d,deepseek,2026-11-26T16:56:51.551193Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,ccr,minimal,,p_min_02,err_25fcd666380980d7d595,deepseek,2026-11-26T16:56:54.727071Z
+2026-11-26,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795712216' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,ecy,minimal,,p_min_02,err_f99f8be07e98618f501f,deepseek,2026-11-26T16:56:59.811904Z
+2026-11-26,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795712222' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,ria,minimal,,p_min_02,err_4089986a10f8946434cb,deepseek,2026-11-26T16:57:03.574949Z
+2026-11-26,deepseek.chat.completions.create - General Exception,500,"Invalid value '1795712226' for dtype 'str'. Value should be a string or missing value, got 'int' instead.",Digital Humanities,tce,minimal,,p_min_02,err_b6cfe7a6ef5ca9bf2e36,deepseek,2026-11-26T16:57:08.495117Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,tgx,minimal,,p_min_02,err_199c0ddf7161d14bbd39,deepseek,2026-11-26T16:57:12.504689Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,tht,minimal,,p_min_02,err_fc452a190bf65ba79176,deepseek,2026-11-26T16:57:19.684270Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,ccr,minimal,,p_min_02,err_d67160457d4ce1c1c6b2,deepseek,2026-11-26T17:41:58.126873Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,tgx,minimal,,p_min_02,err_dfa3808776829efccdba,deepseek,2026-11-26T17:42:15.114427Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,tht,minimal,,p_min_02,err_5479fbe0c75e12e310f6,deepseek,2026-11-26T17:42:20.258615Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2161 [type=json_invalid, input_value='{""candidate_term"": ""ꪒ...ꪚꪸꪉꪹꪊꪸꪉ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,blt,fluent_scholar,,p_fsc_01,err_1afc15b7b46fb58aa078,deepseek,2026-11-26T20:04:58.133101Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2222 [type=json_invalid, input_value='{""candidate_term"": ""ᑭ... ᐊᔮᒥᐦᐊᐧᐠ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,csw,fluent_scholar,,p_fsc_01,err_c1dcc2901fc03652c2e9,deepseek,2026-11-26T20:05:49.708162Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2231 [type=json_invalid, input_value='{""candidate_term"": ""Digi...ꠞ ꠛꠦꠟꠣꠁꠘ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,eky,fluent_scholar,,p_fsc_01,err_4fd3c6ba5bf03a854432,deepseek,2026-11-26T20:05:59.843233Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2265 [type=json_invalid, input_value='{""candidate_term"": ""ᥖ...ᥰ ᥑᥣᥛᥰ ᥟᥣ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,kht,fluent_scholar,,p_fsc_01,err_707cbb05862a4b81cf56,deepseek,2026-11-26T20:06:15.511530Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2392 [type=json_invalid, input_value='{""candidate_term"": ""ꓝ...ꓪ ꓬꓲꓸ ꓟ ꓔ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,lis,fluent_scholar,,p_fsc_01,err_daf1326e3b09f480657c,deepseek,2026-11-26T20:06:39.510692Z
+2026-11-26,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+  Invalid JSON: EOF while parsing a string at line 1 column 2415 [type=json_invalid, input_value='{""candidate_term"": ""ꕪ...ꕮ ꕮꕞ ꕪꕮ ꕮ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid; salvage validation: No complete object was found in the response",Digital Humanities,vai,fluent_scholar,,p_fsc_01,err_60f1f6384bc043996b32,deepseek,2026-11-26T20:07:01.601146Z
+2026-11-27,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,ccr,github_searcher,,p_ghs_02,err_dd05b1287c6002e5009a,deepseek,2026-11-27T04:22:52.514549Z
+2026-11-27,deepseek.chat.completions.create - ParseError,400,"Strict validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short; salvage validation: 1 validation error for CandidateResponse
+candidate_term
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short",Digital Humanities,ecy,github_searcher,,p_ghs_02,err_5da371f3f3a4de4632f6,deepseek,2026-11-27T04:30:21.568122Z

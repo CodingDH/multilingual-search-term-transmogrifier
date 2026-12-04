@@ -41,7 +41,11 @@ from scripts.candidate_generation.translation_prompts import (
 	LLM_SERVICE_LABELS,
 )
 from scripts.utils import get_data_directory_path
-from scripts.candidate_generation.translation_versions import load_translation_versions
+from scripts.candidate_generation.prompt_registry import get_active_prompt_record
+from scripts.candidate_generation.translation_versions import (
+	load_prompt_service_versions,
+	load_translation_versions,
+)
 
 console = Console()
 
@@ -74,22 +78,28 @@ def aggregate_variant_translations(
 
 		# LLM variant outputs
 		for variant in NON_JUDGE_VARIANTS:
-			for svc_key, svc_label in LLM_SERVICE_LABELS.items():
-				fpath = os.path.join(prompt_dir, f"{svc_key}_{variant}_translations.csv")
+			for svc_key in LLM_SERVICE_LABELS:
+				fpath = os.path.join(prompt_dir, f"{svc_key}_translations.csv")
 				if not os.path.exists(fpath):
 					continue
 				col = f"{svc_key}_translated_term"
 				try:
-					df = load_translation_versions(fpath, mode="latest")
+					df = load_prompt_service_versions(
+						prompt_dir, svc_key, mode="latest",
+						prompt_id=get_active_prompt_record(variant)["prompt_id"],
+					)
 				except Exception:
 					continue
 				if col not in df.columns:
 					continue
-				source_label = f"{variant} — {svc_label}"
+				source_label = f"{svc_key}/{variant}"
 				for _, row in df.iterrows():
 					key = (term, str(row.get('language_code', '')))
 					val = row.get(col)
-					if pd.notna(val) and str(val).strip() not in ('', 'nan', 'None'):
+					validated = row.get(
+						f"{svc_key}_parse_status"
+					) in {'strict_parse_success', 'salvaged_parse_success'}
+					if validated and pd.notna(val) and str(val).strip() not in ('', 'nan', 'None'):
 						contexts[key][str(val).strip()].append(source_label)
 					else:
 						missing[key].append(source_label)
@@ -123,10 +133,10 @@ def aggregate_variant_translations(
 	result: dict = {}
 	for (term_source, language_code), translation_sources in contexts.items():
 		unique_list = [
-			{'translation': t, 'sources': srcs}
+			{'translation': t, 'sources': sorted(set(srcs))}
 			for t, srcs in translation_sources.items()
 		]
-		unique_list.sort(key=lambda x: len(x['sources']), reverse=True)
+		unique_list.sort(key=lambda x: (-len(x['sources']), x['translation'].casefold()))
 		result.setdefault(term_source, {})[language_code] = {
 			'unique_translations': unique_list,
 			'missing_sources': list(dict.fromkeys(missing[(term_source, language_code)])),

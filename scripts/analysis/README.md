@@ -45,3 +45,13 @@ Rerun steps 1-2 when candidate files or pairing rules change. Rerun steps 3-5 wh
 Population and historic builders do not depend on the disagreement sequence. Rationale classification should follow candidate review so excluded or unpaired responses are handled consistently.
 
 All generated analytical CSVs live under the relevant term's `evaluation/` directory unless a script documents a shared metadata destination.
+
+## Selecting Prompt Versions
+
+The within- and across-variant confidence scripts accept `--prompt-set historical` or `--prompt-set revised` for Digital Humanities, or `--prompt-ids` with one exact registry ID per role. Add `--as-of` with a UTC timestamp to select the latest saved observation at or before that cutoff. Supply a separate `--output-dir` for these evaluations to avoid overwriting the default exports.
+
+```bash
+python -m scripts.analysis.explore_confidence_within_variant --prompt-set revised --output-dir analysis_outputs/dh_revised
+```
+
+For one prompt, `load_variant_df(..., prompt_id="p_jdg_02", observation_ids=[...])` selects exact saved LLM observations. The wide loader retains per-service prompt IDs, observation IDs, and timestamps. Direct-service inputs are prompt-invariant; exact LLM ID selection does not pin them. For publication reproduction, use the pinned DHQ checkout rather than a live selection.

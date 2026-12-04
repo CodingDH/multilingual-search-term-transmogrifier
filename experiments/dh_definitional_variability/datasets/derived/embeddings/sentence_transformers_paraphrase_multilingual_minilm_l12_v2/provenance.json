@@ -1,6 +1,9 @@
 {
-  "generated_at_utc": "2026-11-23T21:23:03.595670Z",
+  "generated_at_utc": "2026-11-29T19:29:53.650037Z",
   "experiment_id": "dh_definitional_variability_v1",
+  "target_language_codes": [
+    "en"
+  ],
   "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
   "embedding_dimension": 384,
   "model_max_sequence_length": 128,
@@ -8,6 +11,6 @@
   "top_k": 5,
   "heppler_source_file": "experiments/dh_definitional_variability/datasets/dayofquotes_full.csv",
   "heppler_source_sha256": "a990d707d8f2c661ace60a8eff18b14c4d5886833d14cb76aec0433a6a823e49",
-  "rationale_rows": 1120,
+  "rationale_rows": 640,
   "heppler_rows": 791
 }
