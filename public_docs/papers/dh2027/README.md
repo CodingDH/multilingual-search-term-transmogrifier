@@ -1,6 +1,11 @@
 # DH2027 Paper Materials
 
-This directory contains public-facing figures and supporting materials prepared for the DH2027 submission. Experimental configuration, observation data, and analysis notebooks live under [`experiments/dh_definitional_variability/`](../../../experiments/dh_definitional_variability/).
+This directory contains public-facing figures and supporting materials prepared for the DH2027 submission. The study configuration, saved observations, and paper-specific analyses are kept here, separate from production candidate history. See the [experiment workflow](experiment_workflow.md) and [study scripts](scripts/README.md).
+
+- [01: Prompt Version Comparisons](notebooks/01_Prompt_Version_Comparisons.ipynb)
+- [02: Repeatability and Prompt Sensitivity](notebooks/02_Repeatability_and_Prompt_Sensitivity.ipynb)
+- [03: Fixed-Evidence Judge Pilot](notebooks/03_Production_Judge_Pilot.ipynb)
+- [04: Translation Rationales and Historical Definitions](notebooks/04_From_Translating_to_Defining_DH.ipynb)
 
 Figures intended for the paper should be saved under `figures/` with captions and alt text documented here once the final figure order is established.
 

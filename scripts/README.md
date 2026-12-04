@@ -100,4 +100,4 @@ Rebuild the export whenever `manual_exclusions.csv`, disagreement analysis, or t
 
 ## Maintenance and Experiment Scripts
 
-[Candidate data migrations](candidate_generation/migrations/README.md) are on-demand tools for older dataset layouts, not routine pipeline steps. Shared experiment code lives under [scripts/experiments](experiments/); the publication-specific judge pilot is documented with the [DH experiment scripts](../experiments/dh_definitional_variability/scripts/README.md). The [Prompt Comparison Explorer](../html_files/prompt_comparison_explorer.md) and its exporter are part of the core review workflow.
+[Candidate data migrations](candidate_generation/migrations/README.md) are on-demand tools for older dataset layouts, not routine pipeline steps. Shared experiment code lives under [scripts/experiments](experiments/); the publication-specific judge pilot is documented with the [DH experiment scripts](../public_docs/papers/dh2027/scripts/README.md). The [Prompt Comparison Explorer](../html_files/prompt_comparison_explorer.md) and its exporter are part of the core review workflow.

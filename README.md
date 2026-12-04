@@ -85,6 +85,8 @@ This shared repository supports multiple publications and analyses. Publication-
 
 ## Documentation
 
+The main [notebooks](notebooks/README.md) are a living analysis of the production pipeline and are being updated for versioned DH observations. Notebook 02 now compares historical and revised prompt sets. Use the [pinned DHQ paper notebooks](public_docs/papers/translation-to-transmogrification/notebooks/README.md) to reproduce the original analysis, and the [DH2027 paper notebooks and workflow](public_docs/papers/dh2027/README.md) for the repeatability, judge, and Heppler studies.
+
 | Resource | Contents |
 | --- | --- |
 | [Project documentation](public_docs/README.md) | Shared methods, publication materials, and documentation boundaries |
@@ -214,11 +216,11 @@ Repository-level citation metadata will be added with the first versioned public
 
 ## Future Updates
 
-### Historical Bridge for Candidate Observations To Search-Term Review
+### Preserving Search-Term Provenance Across Runs
 
-The current `search_term_id`–`transmogrifier_id` bridge records the candidate observations supporting the reviewed *Digital Humanities* search-term export used for the present GitHub collection. A future historical-snapshot workflow will make this selection explicit when candidate generation is repeated. The planned intermediate review will allow a reviewer to choose a dated candidate snapshot, inspect which candidate observations support each grouped search string, and export the selected links without attaching later observations retroactively to an earlier review. This step will likely use a dedicated HTML interface between candidate generation and final search-term review.
+Several saved candidate observations can produce the same search string. For example, two models might both propose `humanités numériques`. Each response has its own `transmogrifier_id`, but the grouped search string has one `search_term_id`. The bridge records which observations supported that string in the reviewed export, but does not record whether the string retrieved relevant GitHub results.
 
-That historical bridge reviewer is not required to reproduce or continue the current collection. Development is therefore deferred while the initial, first-pass, and final-pass GitHub collection stages are completed and evaluated.
+Rerunning candidate generation creates new observations even when the wording stays the same. If we rebuilt the bridge using every observation that matches a search string, a later response could appear to have supported a review that happened before the response existed. A future workflow will let reviewers choose which dated candidate observations to consider, inspect their links to grouped search strings, and save those links for a new export without changing the earlier one. This selection happens before search-result relevance review. We are developing this workflow through the updated DuckDB pipeline and a dedicated HTML interface.
 
 ### Ongoing Terminology Migration
 
