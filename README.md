@@ -246,3 +246,5 @@ This migration is intentionally incremental. Renaming every file, column, notebo
 | Notebook 05: translation projection | candidate-form projection | Proposed notebook-title change; embedding analyses remain valid without presuming linguistic correctness. |
 
 The word *translation* remains appropriate when describing the requested task, dedicated translation services, translation-studies scholarship, independently validated forms, quoted source language, and historical filenames required for reproducibility. Publication titles and archived materials will not be silently rewritten.
+
+For paper-specific model versions and settings, see the [DHQ appendix](public_docs/papers/translation-to-transmogrification/appendix_llm_prompts_and_settings.md) and the [DH2027 model provenance record](public_docs/papers/dh2027/model_provenance.md).

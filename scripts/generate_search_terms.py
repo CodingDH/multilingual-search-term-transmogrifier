@@ -64,6 +64,8 @@ from scripts.candidate_generation.translation_versions import (
     load_translation_versions,
 )
 
+from scripts.candidate_query_identity import search_term_id as make_search_term_id, normalize_identity
+
 try:
     from scripts.utils import get_data_directory_path
     from scripts.review.apply_review_filters import load_manual_exclusions
@@ -86,18 +88,13 @@ CONSTRUCTED_SCRIPT_LANGS = frozenset({"zbl", "lab", "elx", "xmr"})
 
 def _search_term_identity(value: object) -> str:
     """Normalize a value only for stable identity comparison."""
-    return " ".join(unicodedata.normalize("NFKC", str(value)).casefold().split())
+    return normalize_identity(value)
 
 
 def _search_term_id(row: pd.Series) -> str:
     """Identify one source concept and reviewed GitHub search string."""
-    payload = "\x1f".join(
-        [
-            _search_term_identity(row.get("search_term_source", "")),
-            _search_term_identity(row.get("search_term", "")),
-        ]
-    )
-    return f"st_{hashlib.sha256(payload.encode('utf-8')).hexdigest()[:24]}"
+    return make_search_term_id(row.get("search_term_source", ""), row.get("search_term", ""))
+
 
 # Quality-flag columns that indicate the translated TERM itself is unreliable.
 # The paired *_services column lists which service(s) triggered the flag.
@@ -723,6 +720,13 @@ def enrich_reviewed_search_term_provenance(
     bridge = pd.DataFrame(links).drop_duplicates().sort_values(
         ["search_term_id", "transmogrifier_id"]
     )
+    derived_at = datetime.now(timezone.utc).isoformat()
+    # Export candidate membership; dated search occasions are owned by Coding DH.
+    membership = bridge.groupby('search_term_id')['transmogrifier_id'].agg(lambda ids: json.dumps(sorted(set(ids)), ensure_ascii=False, separators=(',', ':')))
+    reviewed['transmogrifier_ids'] = reviewed['search_term_id'].map(membership)
+    reviewed['candidate_selection_mode'] = 'all_history'
+    reviewed['candidate_selection_as_of'] = None
+    reviewed['candidate_provenance_status'] = 'reconstructed_matching_history'
     bridge_path = os.path.join(os.path.dirname(path), "reviewed_candidate_term_provenance.csv")
 
     reviewed_bytes = reviewed.to_csv(index=False).encode("utf-8")
@@ -731,8 +735,13 @@ def enrich_reviewed_search_term_provenance(
     bridge_sha256 = hashlib.sha256(bridge_bytes).hexdigest()
     metadata = {
         "selection_mode": "selected",
+        "search_term_identity_version": 1,
+        "identity_status": "candidate_query_group",
+        "candidate_selection_mode": "all_history",
+        "candidate_selection_as_of": None,
+        "candidate_provenance_status": "reconstructed_matching_history",
         "selection_as_of": None,
-        "coding_dh_derived_at_utc": datetime.now(timezone.utc).isoformat(),
+        "coding_dh_derived_at_utc": derived_at,
         "reviewed_search_term_rows": int(len(reviewed)),
         "provenance_link_rows": int(len(bridge)),
         "linked_search_term_rows": int(bridge["search_term_id"].nunique()),

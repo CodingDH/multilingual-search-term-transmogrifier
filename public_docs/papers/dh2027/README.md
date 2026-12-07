@@ -20,3 +20,5 @@ The [prompt supplement](prompt_supplement.md) provides the complete historical a
 [Figure 2: Repeatability and definition experiments](figures/repeatability_and_definitions_publication.svg). The shared English–French design yielded 400 successful independent observations per task. The cross-task analysis pairs English-target rationales; the historical comparison instead reads English-target generated definitions against Heppler’s Day of DH corpus.
 
 **Alt text:** A shared design branches into 400 candidate-generation observations and 400 definition observations. Both tasks feed a matched comparison of English-target rationales. A separate branch compares English-target generated definitions with 791 historical Day of DH definitions.
+
+The [model provenance record](model_provenance.md) lists requested and recorded model identifiers, local digests, and inference settings for DH2027.
