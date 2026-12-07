@@ -218,9 +218,11 @@ Repository-level citation metadata will be added with the first versioned public
 
 ### Preserving Search-Term Provenance Across Runs
 
-Several saved candidate observations can produce the same search string. For example, two models might both propose `humanités numériques`. Each response has its own `transmogrifier_id`, but the grouped search string has one `search_term_id`. The bridge records which observations supported that string in the reviewed export, but does not record whether the string retrieved relevant GitHub results.
+Several saved candidate observations can produce the same search string. For example, two models might both propose `humanités numériques`. Each response has its own `transmogrifier_id`, but the grouped source concept and normalized search string have one stable export `search_term_id`. This is a candidate-query key, not a dated search occasion. The bridge records matching candidate observations. Current enrichment uses all-history matching and labels it reconstructed; it does not establish historical selection or GitHub use.
 
 Rerunning candidate generation creates new observations even when the wording stays the same. If we rebuilt the bridge using every observation that matches a search string, a later response could appear to have supported a review that happened before the response existed. A future workflow will let reviewers choose which dated candidate observations to consider, inspect their links to grouped search strings, and save those links for a new export without changing the earlier one. This selection happens before search-result relevance review. We are developing this workflow through the updated DuckDB pipeline and a dedicated HTML interface.
+
+Dated search-input IDs are assigned in `searching_for_DH`, which freezes the membership and selection instant for collection and retains this export's key as `legacy_search_term_id`. This repository owns candidate generation, grouping, and membership exports. See the [script export guide](scripts/README.md#candidate-grouping-and-downstream-search-ids).
 
 ### Ongoing Terminology Migration
 

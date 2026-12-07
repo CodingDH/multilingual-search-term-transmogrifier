@@ -98,6 +98,20 @@ python scripts/generate_search_terms.py --term "Digital Humanities"
 
 Rebuild the export whenever `manual_exclusions.csv`, disagreement analysis, or term corrections change. Grouped rows record `coding_dh_derived_at_utc`; the browser-reviewed export also records `coding_dh_reviewed_at_utc`.
 
+### Candidate grouping and downstream search IDs
+
+After exporting the browser-reviewed file, refresh its candidate links:
+
+```bash
+python scripts/generate_search_terms.py --term "Digital Humanities" --enrich-reviewed
+```
+
+`candidate_query_identity.py` supplies stable keys for the reviewed export's `search_term_id`: source concept plus normalized query text. It does not create search occasions or call GitHub. `generate_search_terms.py` exports the query rows, the `search_term_id` / `transmogrifier_id` bridge, and metadata hashes and coverage counts. Newly enriched rows also include a JSON `transmogrifier_ids` list and candidate selection/basis labels.
+
+Current bridge construction matches reviewed query/language rows against candidate **all-history** records. It is labeled `reconstructed_matching_history`; it is not proof of which candidates supported an earlier review or actual search. Export `selection_mode=selected` describes the reviewed query list, not a recorded historical candidate selection.
+
+The separate `searching_for_DH` project freezes the supplied membership for a search occasion, assigns its dated `search_term_id`, and preserves this export's key as `legacy_search_term_id`. It owns preparation, resume, HTTP requests, and result storage. See its [dated ID documentation](../../searching_for_DH/docs/dated_search_term_ids.md). Candidate generation, export materialization, review, input selection, and HTTP request times describe separate events. Existing exports are not rewritten by this documentation update.
+
 ## Maintenance and Experiment Scripts
 
 [Candidate data migrations](candidate_generation/migrations/README.md) are on-demand tools for older dataset layouts, not routine pipeline steps. Shared experiment code lives under [scripts/experiments](experiments/); the publication-specific judge pilot is documented with the [DH experiment scripts](../public_docs/papers/dh2027/scripts/README.md). The [Prompt Comparison Explorer](../html_files/prompt_comparison_explorer.md) and its exporter are part of the core review workflow.

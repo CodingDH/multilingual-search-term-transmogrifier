@@ -185,16 +185,18 @@ for the complete evaluation inventory and normalization assumptions.
 
 | Column | Meaning |
 | --- | --- |
-| `search_term_id` | Stable identifier for one source concept and normalized GitHub search string. Language provenance and directionality do not alter this identifier. |
+| `search_term_id` | Stable candidate-query export key for one source concept and normalized query string; not a dated search occasion. Language provenance and directionality do not alter it. |
 | `coding_dh_derived_at_utc` | Time this grouped query snapshot was materialized from candidate observations. |
 | `search_term` | Deduplicated reviewed query string. |
 | `natural_language` | Language-code provenance associated with the query. |
 | `counts` | Contributing candidate records before grouping. |
 | `directionality` | Display/search direction. |
-| `search_term_source` | Services and prompt conditions that supplied the term. |
+| `search_term_source` | Source concept, such as Digital Humanities. Candidate services and prompt conditions are resolved through linked observations. |
 | `comparison_status` | Upstream candidate-comparison category. |
 | `keep_term` | Reviewed inclusion decision. |
 | `coding_dh_reviewed_at_utc` | Time the reviewer changed the row or confirmed it through the finalized export. |
+
+Newly enriched query exports also carry `transmogrifier_ids` (a JSON list), `candidate_selection_mode`, `candidate_selection_as_of`, and `candidate_provenance_status`. Current membership is reconstructed all-history matching, not recorded historical selection. Older saved exports can lack these columns. `searching_for_DH` assigns the dated input ID and retains the export key as `legacy_search_term_id`; selection and request clocks are owned downstream.
 
 ### `reviewed_candidate_term_provenance.csv`
 
@@ -202,7 +204,7 @@ Long-form bridge between `search_term_id` and its supporting `transmogrifier_id`
 
 ### `reviewed_candidate_term_export_metadata.json`
 
-Export-level temporal and integrity metadata, including `selection_mode`, optional `selection_as_of`, artifact hashes, and coverage counts. These values are not repeated on every reviewed search-term row. New exports record `coding_dh_derived_at_utc`; legacy metadata may use `generated_at`.
+Export-level temporal and integrity metadata, including `selection_mode`, optional `selection_as_of`, artifact hashes, and coverage counts. Artifact hashes and coverage counts are export-level. Newly enriched query rows additionally carry candidate membership and selection/basis labels. New exports record `coding_dh_derived_at_utc`; legacy metadata may use `generated_at`.
 
 ### Private external `search_result_relevance_reviewed.csv`
 

@@ -12,7 +12,7 @@ The collector and complete exports are intentionally withheld to avoid releasing
 | --- | --- | --- | --- |
 | `grouped_translated_terms.csv` | Generated intermediate | One normalized query grouped across language/source rows | Output of `scripts/generate_search_terms.py` before final browser review. |
 | `reviewed_grouped_translated_terms.csv` | Reviewed artifact | One reviewed query-language grouping | Canonical query input to GitHub search. |
-| `reviewed_candidate_term_provenance.csv` | Provenance bridge | One query-to-candidate-observation link | Joins reviewed queries to candidate history without embedding ID lists in query rows. |
+| `reviewed_candidate_term_provenance.csv` | Provenance bridge | One query-to-candidate-observation link | Joins reviewed queries to candidate history; newly enriched query rows also expose the same membership as a JSON list. |
 | `reviewed_candidate_term_export_metadata.json` | Export metadata | One reviewed export snapshot | Stores selection mode, export ID, hashes, and provenance coverage counts. |
 | `search_result_relevance_review.csv` | Private generated review queue | One productive query | Stored externally with representative retrieval samples and provisional assessments. |
 | `search_result_relevance_reviewed.csv` | Private reviewed artifact | One productive query | Stored externally as the canonical downstream relevance decisions. |
@@ -34,7 +34,7 @@ The collector and complete exports are intentionally withheld to avoid releasing
 | `directionality_conflict` | Whether contributing language rows disagreed on directionality; present in the generated queue. |
 | `ltr_languages`, `rtl_languages` | Language provenance used to resolve directionality conflicts; present in the generated queue. |
 
-The reviewed query CSV retains `search_term_id` and the human-readable query and review columns. Candidate provenance is normalized into the bridge rather than stored as comma-separated lists.
+The reviewed query CSV retains `search_term_id` and the human-readable query and review columns. The bridge records candidate membership; newly enriched query rows also include the same IDs as a JSON `transmogrifier_ids` list and explicit candidate selection/basis labels. Older saved exports can lack those inline columns.
 
 | Bridge column | Meaning |
 | --- | --- |
@@ -43,7 +43,7 @@ The reviewed query CSV retains `search_term_id` and the human-readable query and
 
 The metadata JSON stores `selection_mode`, optional `selection_as_of`, generation time, row counts, and SHA-256 hashes for both tabular artifacts, including the number of reviewed queries linked to source observations. Run `generate_search_terms.py --enrich-reviewed` after each browser export to rebuild and validate this normalized provenance package.
 
-The reviewed file can contain more rows than a newly generated queue when a review reconciles or carries forward terms from earlier reviewed snapshots. Treat the reviewed file as the canonical search input and document any future merge rather than assuming row counts must match.
+The reviewed file can contain more rows than a newly generated queue when a review reconciles or carries forward terms from earlier reviewed snapshots. Treat the reviewed file as the canonical upstream query export and document any future merge rather than assuming row counts must match.
 
 ## Private Relevance-Review Columns
 
@@ -116,3 +116,9 @@ Overlap does not establish semantic equivalence. GitHub tokenization, broad phra
 - A productive term can be linguistically incorrect but retrieve many objects.
 - A credible low-resource term can return nothing because the scholarship is absent from GitHub, indexed under another term, or hosted elsewhere.
 - Language provenance belongs to the query; it does not guarantee that every retrieved object is written in that language.
+
+## Boundary with search collection
+
+The export's `search_term_id` is a stable candidate-query key, maintained by `scripts/candidate_query_identity.py`. `searching_for_DH` assigns a separate dated input `search_term_id` when freezing a search occasion and keeps this key as `legacy_search_term_id`. Dated preparation, resume and API requests belong there.
+
+Current `--enrich-reviewed` membership is reconstructed all-history matching, explicitly labeled `candidate_selection_mode=all_history` and `candidate_provenance_status=reconstructed_matching_history`. Query-list `selection_mode=selected` does not establish historical candidate selection. Neither the bridge nor its inline copy proves that an observation was used in an earlier review or search. Artifact hashes attest to the export's contents, not to GitHub collection. See the [script guide](../../../../scripts/README.md#candidate-grouping-and-downstream-search-ids).
